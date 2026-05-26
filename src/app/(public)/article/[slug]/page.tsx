@@ -7,6 +7,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { articleLd, breadcrumbLd } from "@/lib/jsonld";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PhotoFrame } from "@/components/PhotoFrame";
+import { AdSlot } from "@/components/AdSlot";
+import { splitAfterParagraph } from "@/lib/split-html";
 import { DESK_NAMES, type DeskSlug } from "@/lib/desks";
 import { absoluteUrl } from "@/lib/site";
 
@@ -43,6 +45,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const a = await getArticleBySlug(slug);
   if (!a) notFound();
   const html = renderMarkdown(a.body_md);
+  // Split the body so we can drop an MPU after the second paragraph (NYT-style).
+  const [bodyTop, bodyBottom] = splitAfterParagraph(html, 2);
   const related = await getRelatedArticles(a, 4);
   const gallery = parseGallery(a.gallery_json);
   const deskName = DESK_NAMES[a.desk as DeskSlug] || a.desk;
@@ -102,8 +106,25 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <div
         className="prose-article font-serif-read max-w-prose mx-auto drop-cap"
-        dangerouslySetInnerHTML={{ __html: html }}
+        dangerouslySetInnerHTML={{ __html: bodyTop }}
       />
+
+      {bodyBottom && (
+        <div className="max-w-prose mx-auto">
+          <AdSlot size="mpu" />
+        </div>
+      )}
+
+      {bodyBottom && (
+        <div
+          className="prose-article font-serif-read max-w-prose mx-auto"
+          dangerouslySetInnerHTML={{ __html: bodyBottom }}
+        />
+      )}
+
+      <div className="max-w-prose mx-auto mt-10">
+        <AdSlot size="leaderboard" />
+      </div>
 
       {gallery.length > 0 && (
         <section className="mt-14 max-w-5xl mx-auto">

@@ -5,6 +5,7 @@ import { NewsletterBanner } from "@/components/NewsletterSignup";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { TrendingStrip } from "@/components/TrendingStrip";
 import { DeskBadge } from "@/components/DeskBadge";
+import { NativeAdCard } from "@/components/NativeAdCard";
 import {
   getCoverStory,
   getInConversation,
@@ -110,9 +111,12 @@ export default async function HomePage() {
           <p className="text-neutral-500 font-sans-ui">No more articles.</p>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
-            {latest.map((a) => (
-              <ArticleCard key={a.id} a={a} size="medium" />
-            ))}
+            {latest.flatMap((a, idx) => {
+              const cells = [<ArticleCard key={`art-${a.id}`} a={a} size="medium" />];
+              // Drop a sponsored card mid-grid (after 4 organic stories) — IAB native standard
+              if (idx === 3) cells.push(<NativeAdCard key="native-ad-1" />);
+              return cells;
+            })}
           </div>
         )}
       </section>

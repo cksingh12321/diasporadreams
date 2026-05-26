@@ -162,6 +162,51 @@ scripts/
 - `newsletter_subscribers` — email (unique), name, source, subscribed_at, unsubscribed_at
 - `articles_fts` — FTS5 virtual table, kept in sync by triggers
 
+## Advertising
+
+Reserved IAB-standard ad space, dignified and clearly labelled. No autoplay, no pop-ups.
+
+| Slot | Size (IAB) | Location | Component |
+|---|---|---|---|
+| Leaderboard | 728×90 | Below masthead nav, every page | `<AdSlot size="leaderboard" />` in `(public)/layout.tsx` |
+| MPU | 300×250 | After the 2nd paragraph of every article body | Article page |
+| End-of-article leaderboard | 728×90 | Below article body, above the gallery | Article page |
+| Native card | responsive | Inside the homepage **Latest** grid, after 4 organic stories — "Sponsored" disclosure label | `<NativeAdCard />` |
+| Billboard | 970×250 | Above the footer, every page | `<AdSlot size="billboard" />` in `(public)/layout.tsx` |
+
+### Plugging in real ads
+
+Every slot accepts `children` — pass your network's snippet and the dev placeholder disappears:
+
+```tsx
+// Google AdSense example
+<AdSlot size="mpu">
+  <ins
+    className="adsbygoogle"
+    style={{ display: "block" }}
+    data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+    data-ad-slot="1234567890"
+    data-ad-format="auto"
+    data-full-width-responsive="true"
+  />
+</AdSlot>
+```
+
+Add the AdSense loader script once in `src/app/layout.tsx` (or use `next/script`).
+
+To hide every slot site-wide (e.g. for premium subscribers):
+
+```bash
+NEXT_PUBLIC_ADS_ENABLED=false
+```
+
+### A note on what advertises
+
+This is an editorial publication for the Indian diaspora. Keep ads relevant
+to the audience and the editorial tone: immigration-law firms, remittance,
+travel to India, university programmes, cultural goods, financial services
+for cross-border families. Avoid clickbait and tabloid ad formats.
+
 ## Editorial flow
 
 1. `/admin/authors/new` → create yourself as a byline
