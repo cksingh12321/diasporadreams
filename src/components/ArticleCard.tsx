@@ -6,6 +6,8 @@ import { DeskBadge } from "./DeskBadge";
 type Size = "lead" | "medium" | "small";
 
 export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size?: Size }) {
+  const sponsored = !!a.is_sponsored;
+
   const titleClass =
     size === "lead"
       ? "font-display font-black text-3xl md:text-4xl leading-[1.05]"
@@ -16,7 +18,14 @@ export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size
   const aspect = size === "small" ? "4/3" : "16/10";
 
   return (
-    <article className="group">
+    <article className="group relative">
+      {/* Sponsored ribbon (placed over the image, matches IAB native disclosure) */}
+      {sponsored && (
+        <span className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 rounded-full bg-amber-700 text-paper px-2 py-0.5 text-[10px] font-sans-ui font-semibold uppercase tracking-[0.15em] shadow-sm">
+          Paid Post
+        </span>
+      )}
+
       <Link href={`/article/${a.slug}`} className="block overflow-hidden mb-3 rounded-md">
         <div className="overflow-hidden">
           {a.hero_image_url ? (
@@ -32,7 +41,13 @@ export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size
         </div>
       </Link>
 
-      <DeskBadge desk={a.desk} />
+      {sponsored ? (
+        <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-sans-ui font-semibold uppercase tracking-wider bg-amber-100 text-amber-800">
+          Sponsored · {a.sponsor_name || "Partner content"}
+        </span>
+      ) : (
+        <DeskBadge desk={a.desk} />
+      )}
 
       <h3 className={`${titleClass} mt-2`}>
         <Link href={`/article/${a.slug}`} className="group-hover:text-accent transition-colors">
@@ -45,24 +60,30 @@ export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size
       )}
 
       <div className="mt-3 text-xs font-sans-ui text-neutral-500 flex flex-wrap items-center gap-x-2">
-        {a.author_name && (
+        {sponsored ? (
+          <span>Paid post by <span className="font-medium text-neutral-700">{a.sponsor_name || "Partner"}</span></span>
+        ) : (
           <>
-            <span>By </span>
-            {a.author_slug ? (
-              <Link href={`/author/${a.author_slug}`} className="hover:text-accent font-medium text-neutral-700">
-                {a.author_name}
-              </Link>
-            ) : (
-              <span className="font-medium text-neutral-700">{a.author_name}</span>
+            {a.author_name && (
+              <>
+                <span>By </span>
+                {a.author_slug ? (
+                  <Link href={`/author/${a.author_slug}`} className="hover:text-accent font-medium text-neutral-700">
+                    {a.author_name}
+                  </Link>
+                ) : (
+                  <span className="font-medium text-neutral-700">{a.author_name}</span>
+                )}
+              </>
             )}
-          </>
-        )}
-        {a.published_at && (
-          <>
-            {a.author_name && <span aria-hidden>·</span>}
-            <time dateTime={a.published_at}>
-              {new Date(a.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-            </time>
+            {a.published_at && (
+              <>
+                {a.author_name && <span aria-hidden>·</span>}
+                <time dateTime={a.published_at}>
+                  {new Date(a.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                </time>
+              </>
+            )}
           </>
         )}
       </div>

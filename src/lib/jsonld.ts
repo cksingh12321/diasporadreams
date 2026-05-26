@@ -34,9 +34,20 @@ export function articleLd(article: ArticleWithAuthor) {
     article.hero_image_url ? absoluteUrl(article.hero_image_url) : null,
     ...galleryUrls,
   ].filter((x): x is string => !!x);
+  const sponsored = !!article.is_sponsored;
   return {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    // Sponsored content uses generic Article (Google's policy for paid posts)
+    "@type": sponsored ? "Article" : "NewsArticle",
+    ...(sponsored
+      ? {
+          sponsor: {
+            "@type": "Organization",
+            name: article.sponsor_name || "Sponsor",
+            ...(article.sponsor_url ? { url: article.sponsor_url } : {}),
+          },
+        }
+      : {}),
     headline: article.title,
     description: article.excerpt || undefined,
     image: images.length ? images : undefined,

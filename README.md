@@ -162,6 +162,38 @@ scripts/
 - `newsletter_subscribers` — email (unique), name, source, subscribed_at, unsubscribed_at
 - `articles_fts` — FTS5 virtual table, kept in sync by triggers
 
+## Sponsored articles (paid posts)
+
+Full articles paid for by a sponsor — like NYT's *Paid Post*, Atlantic *Re:Think*, Guardian Labs.
+Written in markdown like any other article but explicitly disclosed and segregated from editorial feeds.
+
+**How to publish one** (in `/admin/articles/new` or edit):
+
+1. Write the article as usual (title, hero, body, gallery).
+2. Tick **This is a paid post** in the *Sponsored content* fieldset.
+3. Fill in **Sponsor name** (e.g. *Acme Visa Services*) and **Sponsor URL**.
+4. Save & publish.
+
+**Where sponsored articles appear:**
+
+- **"From our partners" rail** on the homepage — only renders when at least one sponsored article exists; sits below Hall of Fame, above In Conversation
+- **Desk pages** alongside editorial content (with clear "Paid Post" badge)
+- **Search results** (labelled)
+- **Article detail** with full "Paid post by X" disclosure at top + ethics statement at bottom
+
+**Where they don't appear:**
+
+- Cover Story (editorial flagship only)
+- In Conversation rail (editorial interviews only)
+- Latest feed (editorial only)
+- Related articles (editorial only)
+
+**SEO compliance:**
+
+- `<a rel="sponsored noopener">` on every outbound link to the sponsor (per Google's [paid-link guidance](https://developers.google.com/search/blog/2019/09/evolving-nofollow-new-ways-to-identify))
+- JSON-LD `@type: Article` (not `NewsArticle`) with `sponsor` field
+- Excluded from Google News (`NewsArticle` schema reserved for editorial)
+
 ## Advertising
 
 Reserved IAB-standard ad space, dignified and clearly labelled. No autoplay, no pop-ups.

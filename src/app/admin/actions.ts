@@ -67,6 +67,9 @@ const ArticleSchema = z.object({
   status: z.enum(["draft", "published"]),
   is_cover: z.coerce.number().default(0),
   is_in_conversation: z.coerce.number().default(0),
+  is_sponsored: z.coerce.number().default(0),
+  sponsor_name: z.string().max(200).optional().nullable(),
+  sponsor_url: z.string().url().or(z.literal("")).optional().nullable(),
   slug: z.string().optional(),
 });
 
@@ -75,6 +78,7 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
   const raw = Object.fromEntries(formData.entries());
   raw.is_cover = formData.get("is_cover") ? "1" : "0";
   raw.is_in_conversation = formData.get("is_in_conversation") ? "1" : "0";
+  raw.is_sponsored = formData.get("is_sponsored") ? "1" : "0";
 
   const parsed = ArticleSchema.safeParse(raw);
   if (!parsed.success) {
@@ -118,15 +122,18 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
     await run(
       `UPDATE articles SET
         title=?, slug=?, desk=?, author_id=?, hero_image_url=?, hero_caption=?,
-        excerpt=?, body_md=?, body_html=?, gallery_json=?, status=?, is_cover=?, is_in_conversation=?,
+        excerpt=?, body_md=?, body_html=?, gallery_json=?,
+        is_sponsored=?, sponsor_name=?, sponsor_url=?,
+        status=?, is_cover=?, is_in_conversation=?,
         published_at = CASE WHEN ? = 'published' AND published_at IS NULL THEN ? ELSE published_at END,
         updated_at=?
        WHERE id=?`,
       [
         data.title, slug, data.desk, data.author_id || null,
         data.hero_image_url || null, data.hero_caption || null,
-        excerpt, data.body_md, bodyHtml, galleryJson, data.status,
-        data.is_cover, data.is_in_conversation,
+        excerpt, data.body_md, bodyHtml, galleryJson,
+        data.is_sponsored, data.is_sponsored ? (data.sponsor_name || null) : null, data.is_sponsored ? (data.sponsor_url || null) : null,
+        data.status, data.is_cover, data.is_in_conversation,
         data.status, now, now, data.id,
       ]
     );
@@ -140,13 +147,14 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
       exists(`SELECT 1 FROM articles WHERE slug = ?`, [s])
     );
     const result = await run(
-      `INSERT INTO articles (title, slug, desk, author_id, hero_image_url, hero_caption, excerpt, body_md, body_html, gallery_json, status, is_cover, is_in_conversation, published_at, created_at, updated_at)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      `INSERT INTO articles (title, slug, desk, author_id, hero_image_url, hero_caption, excerpt, body_md, body_html, gallery_json, is_sponsored, sponsor_name, sponsor_url, status, is_cover, is_in_conversation, published_at, created_at, updated_at)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       [
         data.title, slug, data.desk, data.author_id || null,
         data.hero_image_url || null, data.hero_caption || null,
-        excerpt, data.body_md, bodyHtml, galleryJson, data.status,
-        data.is_cover, data.is_in_conversation,
+        excerpt, data.body_md, bodyHtml, galleryJson,
+        data.is_sponsored, data.is_sponsored ? (data.sponsor_name || null) : null, data.is_sponsored ? (data.sponsor_url || null) : null,
+        data.status, data.is_cover, data.is_in_conversation,
         data.status === "published" ? now : null, now, now,
       ]
     );

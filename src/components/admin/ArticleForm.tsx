@@ -129,6 +129,49 @@ export function ArticleForm({
         </label>
       </div>
 
+      {/* Sponsored content block — IAB native ad standards require clear disclosure */}
+      <fieldset className="border border-rule rounded-md p-4 bg-[#fffaf0]">
+        <legend className="px-2 text-xs font-sans-ui font-semibold uppercase tracking-wider text-amber-700">
+          Sponsored content
+        </legend>
+        <label className="inline-flex items-center gap-2">
+          <input
+            type="checkbox"
+            name="is_sponsored"
+            defaultChecked={!!article?.is_sponsored}
+            className="accent-amber-600"
+          />
+          <span className="text-sm">
+            This is a <strong>paid post</strong> by a sponsor (excluded from Cover, Latest, In Conversation and Related; shown in &ldquo;From our partners&rdquo;)
+          </span>
+        </label>
+        <div className="grid sm:grid-cols-2 gap-4 mt-3">
+          <label className="block">
+            <span className="text-xs text-neutral-600">Sponsor name</span>
+            <input
+              name="sponsor_name"
+              defaultValue={article?.sponsor_name || ""}
+              placeholder="e.g. Acme Visa Services"
+              className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent"
+            />
+          </label>
+          <label className="block">
+            <span className="text-xs text-neutral-600">Sponsor URL</span>
+            <input
+              name="sponsor_url"
+              defaultValue={article?.sponsor_url || ""}
+              type="url"
+              placeholder="https://sponsor.example"
+              className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent"
+            />
+          </label>
+        </div>
+        <p className="mt-2 text-xs text-neutral-600">
+          Outbound links to the sponsor are tagged <code className="bg-rule px-1">rel=&quot;sponsored noopener&quot;</code> for SEO compliance.
+          A &ldquo;Paid post&rdquo; banner and disclosure are auto-added to the article.
+        </p>
+      </fieldset>
+
       {state?.error && <p className="text-sm text-accent">{state.error}</p>}
 
       <div className="flex gap-3">

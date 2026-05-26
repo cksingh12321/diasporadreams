@@ -66,6 +66,9 @@ export type Article = {
   body_md: string;
   body_html: string | null;
   gallery_json: string | null;
+  is_sponsored: number;
+  sponsor_name: string | null;
+  sponsor_url: string | null;
   status: "draft" | "published";
   is_cover: number;
   is_in_conversation: number;
@@ -128,13 +131,13 @@ const ARTICLE_JOIN = `
 
 export function getCoverStory() {
   return one<ArticleWithAuthor>(
-    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_cover = 1 ORDER BY a.published_at DESC LIMIT 1`
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_sponsored = 0 AND a.is_cover = 1 ORDER BY a.published_at DESC LIMIT 1`
   );
 }
 
 export function getInConversation(limit = 3) {
   return many<ArticleWithAuthor>(
-    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_in_conversation = 1 ORDER BY a.published_at DESC LIMIT ?`,
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_sponsored = 0 AND a.is_in_conversation = 1 ORDER BY a.published_at DESC LIMIT ?`,
     [limit]
   );
 }
@@ -142,8 +145,16 @@ export function getInConversation(limit = 3) {
 export function getLatestArticles(limit = 12, excludeIds: number[] = []) {
   const placeholders = excludeIds.length ? `AND a.id NOT IN (${excludeIds.map(() => "?").join(",")})` : "";
   return many<ArticleWithAuthor>(
-    `${ARTICLE_JOIN} WHERE a.status = 'published' ${placeholders} ORDER BY a.published_at DESC LIMIT ?`,
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_sponsored = 0 ${placeholders} ORDER BY a.published_at DESC LIMIT ?`,
     [...excludeIds, limit]
+  );
+}
+
+/** Sponsored articles for the "From our partners" rail. Always include `sponsor_name` & `sponsor_url`. */
+export function getSponsoredArticles(limit = 3) {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_sponsored = 1 ORDER BY a.published_at DESC LIMIT ?`,
+    [limit]
   );
 }
 
@@ -163,7 +174,7 @@ export function getArticleBySlug(slug: string) {
 
 export function getRelatedArticles(article: ArticleWithAuthor, limit = 4) {
   return many<ArticleWithAuthor>(
-    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.id != ? AND a.desk = ? ORDER BY a.published_at DESC LIMIT ?`,
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_sponsored = 0 AND a.id != ? AND a.desk = ? ORDER BY a.published_at DESC LIMIT ?`,
     [article.id, article.desk, limit]
   );
 }

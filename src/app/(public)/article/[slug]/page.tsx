@@ -51,6 +51,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const gallery = parseGallery(a.gallery_json);
   const deskName = DESK_NAMES[a.desk as DeskSlug] || a.desk;
 
+  const sponsored = !!a.is_sponsored;
+
   return (
     <article>
       <JsonLd
@@ -64,8 +66,44 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         ]}
       />
 
+      {sponsored && (
+        <aside
+          role="note"
+          aria-label="Paid post disclosure"
+          className="max-w-3xl mx-auto mb-8 bg-amber-50 border border-amber-200 rounded-md px-5 py-3 flex flex-wrap items-baseline justify-between gap-2"
+        >
+          <p className="text-sm font-sans-ui">
+            <span className="inline-block rounded-full bg-amber-700 text-paper px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.15em] mr-2 align-middle">
+              Paid Post
+            </span>
+            <span className="text-amber-900">
+              Sponsored by{" "}
+              {a.sponsor_url ? (
+                <a
+                  href={a.sponsor_url}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  className="font-semibold underline underline-offset-2 hover:text-accent"
+                >
+                  {a.sponsor_name || "our partner"}
+                </a>
+              ) : (
+                <strong>{a.sponsor_name || "our partner"}</strong>
+              )}
+              . Diaspora Dreams editorial staff was not involved in its creation.
+            </span>
+          </p>
+        </aside>
+      )}
+
       <header className="max-w-prose mx-auto text-center mb-8">
-        <Link href={`/desk/${a.desk}`} className="eyebrow">{deskName}</Link>
+        {sponsored ? (
+          <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-sans-ui font-semibold uppercase tracking-wider bg-amber-100 text-amber-800">
+            Sponsored · {a.sponsor_name || "Partner content"}
+          </span>
+        ) : (
+          <Link href={`/desk/${a.desk}`} className="eyebrow">{deskName}</Link>
+        )}
         <h1 className="font-display font-black text-4xl md:text-5xl leading-[1.05] mt-2">{a.title}</h1>
         {a.excerpt && <p className="mt-4 text-lg text-neutral-700 leading-relaxed">{a.excerpt}</p>}
         <p className="mt-5 text-sm font-sans-ui text-neutral-500">
@@ -120,6 +158,31 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           className="prose-article font-serif-read max-w-prose mx-auto"
           dangerouslySetInnerHTML={{ __html: bodyBottom }}
         />
+      )}
+
+      {sponsored && (
+        <aside
+          role="note"
+          className="max-w-prose mx-auto mt-10 mb-4 bg-amber-50 border-l-4 border-amber-300 px-4 py-3"
+        >
+          <p className="text-xs font-sans-ui text-amber-900 leading-relaxed">
+            This article was paid for by{" "}
+            {a.sponsor_url ? (
+              <a
+                href={a.sponsor_url}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                className="font-semibold underline underline-offset-2"
+              >
+                {a.sponsor_name || "our partner"}
+              </a>
+            ) : (
+              <strong>{a.sponsor_name || "our partner"}</strong>
+            )}
+            . The Diaspora Dreams newsroom is independent of all advertisers and sponsors.
+            Paid posts are clearly labelled and excluded from our editorial feeds.
+          </p>
+        </aside>
       )}
 
       <div className="max-w-prose mx-auto mt-10">

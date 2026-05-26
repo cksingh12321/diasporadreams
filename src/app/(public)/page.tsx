@@ -6,21 +6,24 @@ import { PhotoFrame } from "@/components/PhotoFrame";
 import { TrendingStrip } from "@/components/TrendingStrip";
 import { DeskBadge } from "@/components/DeskBadge";
 import { NativeAdCard } from "@/components/NativeAdCard";
+import { PartnersRail } from "@/components/PartnersRail";
 import {
   getCoverStory,
   getInConversation,
   getLatestArticles,
   getHallOfFameSlice,
+  getSponsoredArticles,
 } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [cover, conversations, hof, trending] = await Promise.all([
+  const [cover, conversations, hof, trending, sponsored] = await Promise.all([
     getCoverStory(),
     getInConversation(3),
     getHallOfFameSlice(6),
     getLatestArticles(4),
+    getSponsoredArticles(3),
   ]);
   const excludeIds = [cover?.id, ...conversations.map((c) => c.id)].filter(
     (id): id is number => typeof id === "number"
@@ -84,6 +87,9 @@ export default async function HomePage() {
 
       {/* Hall of Fame — horizontal rail, promoted high */}
       <HallOfFameRail inductees={hof} />
+
+      {/* From our partners — sponsored articles only renders if any exist */}
+      <PartnersRail articles={sponsored} />
 
       {/* In Conversation */}
       <section>

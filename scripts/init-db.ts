@@ -45,6 +45,9 @@ const ddl: string[] = [
     body_md TEXT NOT NULL,
     body_html TEXT,
     gallery_json TEXT,
+    is_sponsored INTEGER NOT NULL DEFAULT 0,
+    sponsor_name TEXT,
+    sponsor_url TEXT,
     status TEXT NOT NULL DEFAULT 'draft',
     is_cover INTEGER NOT NULL DEFAULT 0,
     is_in_conversation INTEGER NOT NULL DEFAULT 0,
@@ -121,6 +124,18 @@ async function main() {
   if (!cols.includes("gallery_json")) {
     await db.execute(`ALTER TABLE articles ADD COLUMN gallery_json TEXT`);
     console.log("  + added articles.gallery_json");
+  }
+  if (!cols.includes("is_sponsored")) {
+    await db.execute(`ALTER TABLE articles ADD COLUMN is_sponsored INTEGER NOT NULL DEFAULT 0`);
+    console.log("  + added articles.is_sponsored");
+  }
+  if (!cols.includes("sponsor_name")) {
+    await db.execute(`ALTER TABLE articles ADD COLUMN sponsor_name TEXT`);
+    console.log("  + added articles.sponsor_name");
+  }
+  if (!cols.includes("sponsor_url")) {
+    await db.execute(`ALTER TABLE articles ADD COLUMN sponsor_url TEXT`);
+    console.log("  + added articles.sponsor_url");
   }
 
   console.log("Schema applied.");
