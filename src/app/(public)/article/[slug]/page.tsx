@@ -186,7 +186,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       )}
 
       <div className="max-w-prose mx-auto mt-10">
-        <AdSlot size="leaderboard" />
+        <div className="sm:hidden"><AdSlot size="mobile-banner" /></div>
+        <div className="hidden sm:block"><AdSlot size="leaderboard" /></div>
       </div>
 
       {gallery.length > 0 && (

@@ -12,24 +12,24 @@ export function Header() {
           <Link href="/admin" className="hover:text-accent">Editor</Link>
         </div>
       </div>
-      <div className="max-w-6xl mx-auto px-4 pt-8 pb-5 text-center">
+      <div className="max-w-6xl mx-auto px-4 pt-6 pb-4 sm:pt-8 sm:pb-5 text-center">
         <Link href="/" className="inline-block group" aria-label="Diaspora Dreams — home">
-          {/* Wordmark */}
-          <h1 className="font-display font-black flex items-baseline justify-center gap-4 md:gap-8 leading-none">
-            <span className="text-5xl md:text-7xl tracking-tight">Diaspora</span>
+          {/* Wordmark — sized for the viewport (375 → 640 → 768+) */}
+          <h1 className="font-display font-black flex items-baseline justify-center gap-2 sm:gap-4 md:gap-8 leading-none">
+            <span className="text-[2rem] sm:text-5xl md:text-7xl tracking-tight">Diaspora</span>
             <span
               aria-hidden
-              className="text-accent text-2xl md:text-3xl translate-y-[-0.15em] inline-block group-hover:rotate-180 group-hover:scale-110 transition-transform duration-700"
+              className="text-accent text-base sm:text-2xl md:text-3xl translate-y-[-0.15em] inline-block group-hover:rotate-180 group-hover:scale-110 transition-transform duration-700"
             >
               ✦
             </span>
-            <span className="text-5xl md:text-7xl tracking-tight italic">Dreams</span>
+            <span className="text-[2rem] sm:text-5xl md:text-7xl tracking-tight italic">Dreams</span>
           </h1>
           {/* Rule + tagline */}
-          <div className="mt-4 flex items-center justify-center gap-3">
-            <span className="flex-1 max-w-[90px] border-t border-rule" aria-hidden />
-            <p className="eyebrow text-neutral-700 whitespace-nowrap">{SITE_TAGLINE}</p>
-            <span className="flex-1 max-w-[90px] border-t border-rule" aria-hidden />
+          <div className="mt-3 sm:mt-4 flex items-center justify-center gap-2 sm:gap-3">
+            <span className="flex-1 max-w-[60px] sm:max-w-[90px] border-t border-rule" aria-hidden />
+            <p className="eyebrow text-neutral-700 whitespace-nowrap text-[10px] sm:text-xs">{SITE_TAGLINE}</p>
+            <span className="flex-1 max-w-[60px] sm:max-w-[90px] border-t border-rule" aria-hidden />
           </div>
         </Link>
       </div>
