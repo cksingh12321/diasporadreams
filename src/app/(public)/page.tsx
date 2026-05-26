@@ -88,9 +88,6 @@ export default async function HomePage() {
       {/* Hall of Fame — horizontal rail, promoted high */}
       <HallOfFameRail inductees={hof} />
 
-      {/* From our partners — sponsored articles only renders if any exist */}
-      <PartnersRail articles={sponsored} />
-
       {/* In Conversation */}
       <section>
         <div className="flex items-baseline justify-between border-b-2 border-ink pb-2 mb-6">
@@ -126,6 +123,9 @@ export default async function HomePage() {
           </div>
         )}
       </section>
+
+      {/* From our partners — sponsored articles, below all editorial sections */}
+      <PartnersRail articles={sponsored} />
 
       {/* Newsletter signup */}
       <NewsletterBanner source="homepage" />
