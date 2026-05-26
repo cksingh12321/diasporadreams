@@ -1,16 +1,42 @@
 import { marked } from "marked";
-import DOMPurify from "isomorphic-dompurify";
+import sanitizeHtml from "sanitize-html";
 
 marked.setOptions({
   gfm: true,
   breaks: false,
 });
 
+const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
+  allowedTags: sanitizeHtml.defaults.allowedTags.concat([
+    "img", "figure", "figcaption", "h1", "h2", "h3", "mark", "del", "sub", "sup",
+  ]),
+  allowedAttributes: {
+    ...sanitizeHtml.defaults.allowedAttributes,
+    a: ["href", "name", "target", "rel", "title"],
+    img: ["src", "alt", "title", "width", "height", "loading"],
+    code: ["class"],
+    pre: ["class"],
+    span: ["class"],
+  },
+  allowedSchemes: ["http", "https", "mailto", "data"],
+  transformTags: {
+    // Open links to external sites in a new tab
+    a: (tagName, attribs) => {
+      const href = attribs.href || "";
+      const external = /^https?:\/\//.test(href);
+      return {
+        tagName,
+        attribs: external
+          ? { ...attribs, target: "_blank", rel: "noopener noreferrer" }
+          : attribs,
+      };
+    },
+  },
+};
+
 export function renderMarkdown(md: string): string {
   const raw = marked.parse(md, { async: false }) as string;
-  return DOMPurify.sanitize(raw, {
-    ADD_ATTR: ["target", "rel"],
-  });
+  return sanitizeHtml(raw, SANITIZE_OPTIONS);
 }
 
 export function stripMarkdown(md: string, max = 280): string {
