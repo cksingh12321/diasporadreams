@@ -168,7 +168,6 @@ Reserved IAB-standard ad space, dignified and clearly labelled. No autoplay, no 
 
 | Slot | Size (IAB) | Location | Component |
 |---|---|---|---|
-| Leaderboard | 728×90 | Below masthead nav, every page | `<AdSlot size="leaderboard" />` in `(public)/layout.tsx` |
 | MPU | 300×250 | After the 2nd paragraph of every article body | Article page |
 | End-of-article leaderboard | 728×90 | Below article body, above the gallery | Article page |
 | Native card | responsive | Inside the homepage **Latest** grid, after 4 organic stories — "Sponsored" disclosure label | `<NativeAdCard />` |
