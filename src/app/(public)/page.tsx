@@ -1,0 +1,124 @@
+import Link from "next/link";
+import { ArticleCard } from "@/components/ArticleCard";
+import { HallOfFameRail } from "@/components/HallOfFameRail";
+import { NewsletterBanner } from "@/components/NewsletterSignup";
+import { PhotoFrame } from "@/components/PhotoFrame";
+import { TrendingStrip } from "@/components/TrendingStrip";
+import { DeskBadge } from "@/components/DeskBadge";
+import {
+  getCoverStory,
+  getInConversation,
+  getLatestArticles,
+  getHallOfFameSlice,
+} from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const [cover, conversations, hof, trending] = await Promise.all([
+    getCoverStory(),
+    getInConversation(3),
+    getHallOfFameSlice(6),
+    getLatestArticles(4),
+  ]);
+  const excludeIds = [cover?.id, ...conversations.map((c) => c.id)].filter(
+    (id): id is number => typeof id === "number"
+  );
+  const latest = await getLatestArticles(12, excludeIds);
+
+  return (
+    <div className="space-y-14">
+      {/* Trending now strip */}
+      <TrendingStrip articles={trending} />
+
+      {/* Cover story */}
+      {cover ? (
+        <section className="rule-bottom pb-10">
+          <div className="grid md:grid-cols-12 gap-8 items-start">
+            <div className="md:col-span-7">
+              <Link href={`/article/${cover.slug}`} className="block">
+                {cover.hero_image_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={cover.hero_image_url} alt={cover.title} className="w-full aspect-[4/3] object-cover" />
+                ) : (
+                  <PhotoFrame aspect="4/3" label="Cover Photo" />
+                )}
+              </Link>
+            </div>
+            <div className="md:col-span-5">
+              <DeskBadge desk={cover.desk} prefix="The Cover Story ·" />
+              <h2 className="font-display font-black text-4xl md:text-5xl leading-[1.05] mt-3 tracking-tight">
+                <Link href={`/article/${cover.slug}`} className="hover:text-accent">{cover.title}</Link>
+              </h2>
+              {cover.excerpt && <p className="mt-4 text-lg text-neutral-700 leading-relaxed">{cover.excerpt}</p>}
+              <p className="mt-4 text-sm font-sans-ui text-neutral-500">
+                {cover.author_name && (
+                  <>
+                    By{" "}
+                    {cover.author_slug ? (
+                      <Link href={`/author/${cover.author_slug}`} className="hover:text-accent">{cover.author_name}</Link>
+                    ) : (
+                      cover.author_name
+                    )}
+                  </>
+                )}
+                {cover.published_at && (
+                  <>
+                    {cover.author_name && " · "}
+                    <time dateTime={cover.published_at}>
+                      {new Date(cover.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+                    </time>
+                  </>
+                )}
+              </p>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="rule-bottom pb-10 text-center">
+          <p className="eyebrow">No cover story yet</p>
+          <p className="mt-2 text-neutral-600 font-sans-ui">Set one from <Link href="/admin" className="underline">/admin</Link>.</p>
+        </section>
+      )}
+
+      {/* Hall of Fame — horizontal rail, promoted high */}
+      <HallOfFameRail inductees={hof} />
+
+      {/* In Conversation */}
+      <section>
+        <div className="flex items-baseline justify-between border-b-2 border-ink pb-2 mb-6">
+          <h2 className="font-display font-black text-2xl">In Conversation</h2>
+          <Link href="/desk/interviews" className="eyebrow">All interviews →</Link>
+        </div>
+        {conversations.length === 0 ? (
+          <p className="text-neutral-500 font-sans-ui">No interviews tagged yet.</p>
+        ) : (
+          <div className="grid md:grid-cols-3 gap-8">
+            {conversations.map((c) => (
+              <ArticleCard key={c.id} a={c} size="medium" />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Latest — full width */}
+      <section>
+        <div className="flex items-baseline justify-between border-b-2 border-ink pb-2 mb-6">
+          <h2 className="font-display font-black text-2xl">Latest</h2>
+        </div>
+        {latest.length === 0 ? (
+          <p className="text-neutral-500 font-sans-ui">No more articles.</p>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+            {latest.map((a) => (
+              <ArticleCard key={a.id} a={a} size="medium" />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Newsletter signup */}
+      <NewsletterBanner source="homepage" />
+    </div>
+  );
+}

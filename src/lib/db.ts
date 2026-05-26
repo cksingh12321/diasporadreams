@@ -1,0 +1,318 @@
+import { createClient, type Client, type InValue } from "@libsql/client";
+import path from "node:path";
+import fs from "node:fs";
+
+export { parseGallery, type GalleryItem } from "./gallery";
+
+// --- Client ---------------------------------------------------------------
+
+declare global {
+  // eslint-disable-next-line no-var
+  var __dd_libsql: Client | undefined;
+}
+
+function buildClient(): Client {
+  const url = process.env.TURSO_DATABASE_URL;
+  const token = process.env.TURSO_AUTH_TOKEN;
+
+  if (url && url.startsWith("libsql:")) {
+    return createClient({ url, authToken: token });
+  }
+
+  // Local / dev: embedded file. Default path keeps backwards compat with the
+  // original SQLite database file used by the project before migration.
+  const filePath =
+    (url && url.startsWith("file:") && url.slice("file:".length)) ||
+    process.env.DB_PATH ||
+    path.join(process.cwd(), "data", "diasporadream.db");
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+
+  return createClient({ url: `file:${filePath}` });
+}
+
+export const db: Client = global.__dd_libsql ?? buildClient();
+if (process.env.NODE_ENV !== "production") global.__dd_libsql = db;
+
+// --- Helpers --------------------------------------------------------------
+
+async function one<T>(sql: string, args: InValue[] = []): Promise<T | undefined> {
+  const rs = await db.execute({ sql, args });
+  const row = rs.rows[0];
+  if (!row) return undefined;
+  return { ...(row as unknown as T) };
+}
+
+async function many<T>(sql: string, args: InValue[] = []): Promise<T[]> {
+  const rs = await db.execute({ sql, args });
+  return rs.rows.map((r) => ({ ...(r as unknown as T) }));
+}
+
+export async function run(sql: string, args: InValue[] = []) {
+  return db.execute({ sql, args });
+}
+
+// --- Types ----------------------------------------------------------------
+
+export type Article = {
+  id: number;
+  title: string;
+  slug: string;
+  desk: string;
+  author_id: number | null;
+  hero_image_url: string | null;
+  hero_caption: string | null;
+  excerpt: string | null;
+  body_md: string;
+  body_html: string | null;
+  gallery_json: string | null;
+  status: "draft" | "published";
+  is_cover: number;
+  is_in_conversation: number;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ArticleWithAuthor = Article & {
+  author_name: string | null;
+  author_slug: string | null;
+};
+
+export type Author = {
+  id: number;
+  name: string;
+  slug: string;
+  bio: string | null;
+  photo_url: string | null;
+  created_at: string;
+};
+
+export type HallOfFame = {
+  id: number;
+  name: string;
+  slug: string;
+  honorific: string | null;
+  country: string | null;
+  bio: string | null;
+  photo_url: string | null;
+  inducted_at: string;
+  display_order: number;
+};
+
+export type AdminUser = {
+  id: number;
+  email: string;
+  password_hash: string;
+  name: string | null;
+  created_at: string;
+};
+
+export type NewsletterSubscriber = {
+  id: number;
+  email: string;
+  name: string | null;
+  source: string | null;
+  subscribed_at: string;
+  confirmed: number;
+  unsubscribed_at: string | null;
+};
+
+const ARTICLE_JOIN = `
+  SELECT a.*, au.name AS author_name, au.slug AS author_slug
+  FROM articles a
+  LEFT JOIN authors au ON au.id = a.author_id
+`;
+
+// --- Article queries -------------------------------------------------------
+
+export function getCoverStory() {
+  return one<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_cover = 1 ORDER BY a.published_at DESC LIMIT 1`
+  );
+}
+
+export function getInConversation(limit = 3) {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_in_conversation = 1 ORDER BY a.published_at DESC LIMIT ?`,
+    [limit]
+  );
+}
+
+export function getLatestArticles(limit = 12, excludeIds: number[] = []) {
+  const placeholders = excludeIds.length ? `AND a.id NOT IN (${excludeIds.map(() => "?").join(",")})` : "";
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' ${placeholders} ORDER BY a.published_at DESC LIMIT ?`,
+    [...excludeIds, limit]
+  );
+}
+
+export function getArticlesByDesk(desk: string, limit = 20) {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.desk = ? ORDER BY a.published_at DESC LIMIT ?`,
+    [desk, limit]
+  );
+}
+
+export function getArticleBySlug(slug: string) {
+  return one<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.slug = ? AND a.status = 'published'`,
+    [slug]
+  );
+}
+
+export function getRelatedArticles(article: ArticleWithAuthor, limit = 4) {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.id != ? AND a.desk = ? ORDER BY a.published_at DESC LIMIT ?`,
+    [article.id, article.desk, limit]
+  );
+}
+
+export function getAllPublishedSlugs() {
+  return many<{ slug: string; updated_at: string; desk: string }>(
+    `SELECT slug, updated_at, desk FROM articles WHERE status = 'published'`
+  );
+}
+
+// --- Author queries --------------------------------------------------------
+
+export function getAllAuthors() {
+  return many<Author>(`SELECT * FROM authors ORDER BY name ASC`);
+}
+
+export function getAuthorBySlug(slug: string) {
+  return one<Author>(`SELECT * FROM authors WHERE slug = ?`, [slug]);
+}
+
+export function getAuthor(id: number) {
+  return one<Author>(`SELECT * FROM authors WHERE id = ?`, [id]);
+}
+
+export function getArticlesByAuthor(authorId: number, limit = 50) {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.author_id = ? ORDER BY a.published_at DESC LIMIT ?`,
+    [authorId, limit]
+  );
+}
+
+// --- Hall of Fame queries --------------------------------------------------
+
+export function getAllHallOfFame() {
+  return many<HallOfFame>(`SELECT * FROM hall_of_fame ORDER BY display_order ASC, name ASC`);
+}
+
+export function getHallOfFameSlice(limit = 6) {
+  return many<HallOfFame>(
+    `SELECT * FROM hall_of_fame ORDER BY display_order ASC, name ASC LIMIT ?`,
+    [limit]
+  );
+}
+
+export function getHallOfFameBySlug(slug: string) {
+  return one<HallOfFame>(`SELECT * FROM hall_of_fame WHERE slug = ?`, [slug]);
+}
+
+export function getHallOfFame(id: number) {
+  return one<HallOfFame>(`SELECT * FROM hall_of_fame WHERE id = ?`, [id]);
+}
+
+// --- Admin queries ---------------------------------------------------------
+
+export function getAllArticlesAdmin() {
+  return many<ArticleWithAuthor>(`${ARTICLE_JOIN} ORDER BY a.updated_at DESC`);
+}
+
+export function getArticleAdmin(id: number) {
+  return one<Article>(`SELECT * FROM articles WHERE id = ?`, [id]);
+}
+
+export function getUserByEmail(email: string) {
+  return one<AdminUser>(`SELECT * FROM users WHERE email = ?`, [email]);
+}
+
+// --- Newsletter ------------------------------------------------------------
+
+export function getAllSubscribers() {
+  return many<NewsletterSubscriber>(
+    `SELECT * FROM newsletter_subscribers WHERE unsubscribed_at IS NULL ORDER BY subscribed_at DESC`
+  );
+}
+
+export async function getSubscriberCount(): Promise<number> {
+  const row = await one<{ c: number }>(
+    `SELECT COUNT(*) AS c FROM newsletter_subscribers WHERE unsubscribed_at IS NULL`
+  );
+  return row?.c ?? 0;
+}
+
+export function getSubscriberByEmail(email: string) {
+  return one<NewsletterSubscriber>(`SELECT * FROM newsletter_subscribers WHERE email = ?`, [email]);
+}
+
+export function insertSubscriber(email: string, name: string | null, source: string | null) {
+  return run(
+    `INSERT INTO newsletter_subscribers (email, name, source) VALUES (?,?,?)
+     ON CONFLICT(email) DO UPDATE SET
+       name = COALESCE(excluded.name, newsletter_subscribers.name),
+       source = COALESCE(newsletter_subscribers.source, excluded.source),
+       unsubscribed_at = NULL`,
+    [email, name, source]
+  );
+}
+
+export function deleteSubscriber(id: number) {
+  return run(`DELETE FROM newsletter_subscribers WHERE id = ?`, [id]);
+}
+
+// --- Search ----------------------------------------------------------------
+
+export type SearchHit = {
+  id: number;
+  slug: string;
+  title: string;
+  desk: string;
+  published_at: string | null;
+  snippet: string;
+};
+
+export async function searchArticles(query: string, limit = 30): Promise<SearchHit[]> {
+  if (!query.trim()) return [];
+  const cleaned = query
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((t) => `${t}*`)
+    .join(" ");
+  if (!cleaned) return [];
+  return many<SearchHit>(
+    `SELECT a.id, a.slug, a.title, a.desk, a.published_at,
+            snippet(articles_fts, -1, '<mark>', '</mark>', '…', 18) AS snippet
+     FROM articles_fts
+     JOIN articles a ON a.id = articles_fts.rowid
+     WHERE articles_fts MATCH ?
+       AND a.status = 'published'
+     ORDER BY rank
+     LIMIT ?`,
+    [cleaned, limit]
+  );
+}
+
+// --- Admin counts (used on dashboard) -------------------------------------
+
+export async function getDashboardCounts() {
+  const [articles, published, authors, hof, subs] = await Promise.all([
+    one<{ c: number }>(`SELECT COUNT(*) AS c FROM articles`),
+    one<{ c: number }>(`SELECT COUNT(*) AS c FROM articles WHERE status='published'`),
+    one<{ c: number }>(`SELECT COUNT(*) AS c FROM authors`),
+    one<{ c: number }>(`SELECT COUNT(*) AS c FROM hall_of_fame`),
+    one<{ c: number }>(`SELECT COUNT(*) AS c FROM newsletter_subscribers WHERE unsubscribed_at IS NULL`),
+  ]);
+  return {
+    articleCount: articles?.c ?? 0,
+    publishedCount: published?.c ?? 0,
+    authorCount: authors?.c ?? 0,
+    hofCount: hof?.c ?? 0,
+    subCount: subs?.c ?? 0,
+  };
+}

@@ -1,0 +1,59 @@
+import type { MetadataRoute } from "next";
+import { getAllPublishedSlugs, getAllAuthors, getAllHallOfFame } from "@/lib/db";
+import { DESKS } from "@/lib/desks";
+import { absoluteUrl } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
+  const entries: MetadataRoute.Sitemap = [
+    { url: absoluteUrl("/"), lastModified: now, changeFrequency: "daily", priority: 1 },
+    { url: absoluteUrl("/hall-of-fame"), lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: absoluteUrl("/search"), lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+  ];
+
+  for (const d of DESKS) {
+    entries.push({
+      url: absoluteUrl(`/desk/${d.slug}`),
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.8,
+    });
+  }
+
+  const [articles, authors, hof] = await Promise.all([
+    getAllPublishedSlugs(),
+    getAllAuthors(),
+    getAllHallOfFame(),
+  ]);
+
+  for (const a of articles) {
+    entries.push({
+      url: absoluteUrl(`/article/${a.slug}`),
+      lastModified: new Date(a.updated_at),
+      changeFrequency: "weekly",
+      priority: 0.6,
+    });
+  }
+
+  for (const au of authors) {
+    entries.push({
+      url: absoluteUrl(`/author/${au.slug}`),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    });
+  }
+
+  for (const h of hof) {
+    entries.push({
+      url: absoluteUrl(`/hall-of-fame/${h.slug}`),
+      lastModified: new Date(h.inducted_at),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    });
+  }
+
+  return entries;
+}

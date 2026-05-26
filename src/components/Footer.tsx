@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { DESKS } from "@/lib/desks";
+import { NewsletterMini } from "./NewsletterSignup";
+
+export function Footer() {
+  return (
+    <footer className="rule-top mt-16 pt-8 pb-12 bg-paper">
+      <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8 text-sm font-sans-ui">
+        <div>
+          <p className="font-display font-black mb-1 flex items-baseline gap-2 leading-none">
+            <span className="text-2xl">Diaspora</span>
+            <span className="text-accent text-sm" aria-hidden>✦</span>
+            <span className="text-2xl italic">Dreams</span>
+          </p>
+          <p className="eyebrow text-neutral-500 mb-3">Building Bridges Across Nations</p>
+          <p className="text-neutral-600 leading-relaxed">
+            An editorial publication for the Indian diaspora. Long-form reporting, interviews,
+            and dispatches from desks around the world.
+          </p>
+        </div>
+        <div>
+          <p className="eyebrow mb-2">Desks</p>
+          <ul className="grid grid-cols-2 gap-y-1">
+            {DESKS.map((d) => (
+              <li key={d.slug}>
+                <Link href={`/desk/${d.slug}`} className="hover:text-accent">{d.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow mb-2">More</p>
+          <ul className="space-y-1">
+            <li><Link href="/hall-of-fame" className="hover:text-accent">Hall of Fame</Link></li>
+            <li><Link href="/search" className="hover:text-accent">Search</Link></li>
+            <li><Link href="/admin" className="hover:text-accent">Editor login</Link></li>
+            <li><Link href="/sitemap.xml" className="hover:text-accent">Sitemap</Link></li>
+          </ul>
+        </div>
+        <div>
+          <NewsletterMini source="footer" />
+        </div>
+      </div>
+      <div className="max-w-6xl mx-auto px-4 mt-10 pt-4 rule-top text-xs text-neutral-500 font-sans-ui flex flex-wrap justify-between gap-2">
+        <span>© {new Date().getFullYear()} Diaspora Dreams. All rights reserved.</span>
+        <span>Built for the diaspora, by the diaspora.</span>
+      </div>
+    </footer>
+  );
+}

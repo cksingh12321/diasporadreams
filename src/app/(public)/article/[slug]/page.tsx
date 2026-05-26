@@ -1,0 +1,153 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getArticleBySlug, getRelatedArticles, parseGallery } from "@/lib/db";
+import { renderMarkdown } from "@/lib/markdown";
+import { JsonLd } from "@/components/JsonLd";
+import { articleLd, breadcrumbLd } from "@/lib/jsonld";
+import { ArticleCard } from "@/components/ArticleCard";
+import { PhotoFrame } from "@/components/PhotoFrame";
+import { DESK_NAMES, type DeskSlug } from "@/lib/desks";
+import { absoluteUrl } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const a = await getArticleBySlug(slug);
+  if (!a) return {};
+  return {
+    title: a.title,
+    description: a.excerpt || undefined,
+    alternates: { canonical: `/article/${a.slug}` },
+    openGraph: {
+      type: "article",
+      title: a.title,
+      description: a.excerpt || undefined,
+      url: absoluteUrl(`/article/${a.slug}`),
+      images: a.hero_image_url ? [absoluteUrl(a.hero_image_url)] : undefined,
+      publishedTime: a.published_at || undefined,
+      authors: a.author_name ? [a.author_name] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: a.title,
+      description: a.excerpt || undefined,
+      images: a.hero_image_url ? [absoluteUrl(a.hero_image_url)] : undefined,
+    },
+  };
+}
+
+export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const a = await getArticleBySlug(slug);
+  if (!a) notFound();
+  const html = renderMarkdown(a.body_md);
+  const related = await getRelatedArticles(a, 4);
+  const gallery = parseGallery(a.gallery_json);
+  const deskName = DESK_NAMES[a.desk as DeskSlug] || a.desk;
+
+  return (
+    <article>
+      <JsonLd
+        data={[
+          articleLd(a),
+          breadcrumbLd([
+            { name: "Home", url: "/" },
+            { name: deskName, url: `/desk/${a.desk}` },
+            { name: a.title, url: `/article/${a.slug}` },
+          ]),
+        ]}
+      />
+
+      <header className="max-w-prose mx-auto text-center mb-8">
+        <Link href={`/desk/${a.desk}`} className="eyebrow">{deskName}</Link>
+        <h1 className="font-display font-black text-4xl md:text-5xl leading-[1.05] mt-2">{a.title}</h1>
+        {a.excerpt && <p className="mt-4 text-lg text-neutral-700 leading-relaxed">{a.excerpt}</p>}
+        <p className="mt-5 text-sm font-sans-ui text-neutral-500">
+          {a.author_name && (
+            <>
+              By{" "}
+              {a.author_slug ? (
+                <Link href={`/author/${a.author_slug}`} className="hover:text-accent underline underline-offset-2">
+                  {a.author_name}
+                </Link>
+              ) : (
+                a.author_name
+              )}
+            </>
+          )}
+          {a.published_at && (
+            <>
+              {a.author_name && " · "}
+              <time dateTime={a.published_at}>
+                {new Date(a.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+              </time>
+            </>
+          )}
+        </p>
+      </header>
+
+      <figure className="mb-10">
+        {a.hero_image_url ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={a.hero_image_url} alt={a.title} className="w-full max-h-[600px] object-cover" />
+        ) : (
+          <PhotoFrame aspect="16/10" label="Hero Photo" />
+        )}
+        {a.hero_caption && (
+          <figcaption className="text-center text-sm font-sans-ui text-neutral-500 mt-2">{a.hero_caption}</figcaption>
+        )}
+      </figure>
+
+      <div
+        className="prose-article font-serif-read max-w-prose mx-auto drop-cap"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+
+      {gallery.length > 0 && (
+        <section className="mt-14 max-w-5xl mx-auto">
+          <div className="flex items-center gap-3 mb-4">
+            <h2 className="font-display font-black text-2xl">More from this story</h2>
+            <span className="flex-1 border-t border-rule" aria-hidden />
+            <span className="text-xs font-sans-ui text-neutral-500">
+              {gallery.length} {gallery.length === 1 ? "photo" : "photos"}
+            </span>
+          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {gallery.map((g, i) => (
+              <li key={g.url + i} className="group">
+                <figure>
+                  <a href={g.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-md">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={g.url}
+                      alt={g.caption || `Photo ${i + 1}`}
+                      className="w-full aspect-[16/10] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </a>
+                  {g.caption && (
+                    <figcaption className="mt-2 text-xs font-sans-ui text-neutral-600 leading-snug">
+                      {g.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section className="mt-16 rule-top pt-8">
+          <h2 className="font-display font-black text-2xl mb-6">Related from {deskName}</h2>
+          <div className="grid md:grid-cols-4 gap-6">
+            {related.map((r) => (
+              <ArticleCard key={r.id} a={r} size="small" />
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}

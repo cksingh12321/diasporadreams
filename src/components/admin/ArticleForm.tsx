@@ -1,0 +1,146 @@
+"use client";
+
+import { useActionState } from "react";
+import { saveArticle } from "@/app/admin/actions";
+import { DESKS } from "@/lib/desks";
+import { ImageUploader } from "./ImageUploader";
+import { BodyEditor } from "./BodyEditor";
+import { GalleryEditor } from "./GalleryEditor";
+import { parseGallery } from "@/lib/gallery";
+import type { Article, Author } from "@/lib/db";
+
+export function ArticleForm({
+  article,
+  authors,
+}: {
+  article?: Article;
+  authors: Author[];
+}) {
+  const [state, action, pending] = useActionState(saveArticle, {});
+  const editing = !!article;
+
+  return (
+    <form action={action} className="space-y-5 font-sans-ui">
+      {editing && <input type="hidden" name="id" value={article!.id} />}
+
+      <label className="block">
+        <span className="text-sm">Title</span>
+        <input
+          name="title"
+          defaultValue={article?.title}
+          required
+          className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent font-display text-lg"
+        />
+      </label>
+
+      <div className="grid sm:grid-cols-3 gap-4">
+        <label className="block sm:col-span-1">
+          <span className="text-sm">Desk</span>
+          <select
+            name="desk"
+            defaultValue={article?.desk || "news"}
+            className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent bg-paper"
+          >
+            {DESKS.map((d) => (
+              <option key={d.slug} value={d.slug}>{d.name}</option>
+            ))}
+          </select>
+        </label>
+
+        <label className="block sm:col-span-1">
+          <span className="text-sm">Author</span>
+          <select
+            name="author_id"
+            defaultValue={article?.author_id ?? ""}
+            className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent bg-paper"
+          >
+            <option value="">— No byline —</option>
+            {authors.map((a) => (
+              <option key={a.id} value={a.id}>{a.name}</option>
+            ))}
+          </select>
+        </label>
+
+        <label className="block sm:col-span-1">
+          <span className="text-sm">Status</span>
+          <select
+            name="status"
+            defaultValue={article?.status || "draft"}
+            className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent bg-paper"
+          >
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+        </label>
+      </div>
+
+      <label className="block">
+        <span className="text-sm">URL slug <span className="text-neutral-500">(optional — auto-generated from title)</span></span>
+        <input
+          name="slug"
+          defaultValue={article?.slug || ""}
+          className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent"
+        />
+      </label>
+
+      <ImageUploader name="hero_image_url" defaultValue={article?.hero_image_url} label="Hero image" />
+
+      <label className="block">
+        <span className="text-sm">Hero caption</span>
+        <input
+          name="hero_caption"
+          defaultValue={article?.hero_caption || ""}
+          className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent"
+        />
+      </label>
+
+      <label className="block">
+        <span className="text-sm">Excerpt / dek <span className="text-neutral-500">(optional — first 240 chars used if blank)</span></span>
+        <textarea
+          name="excerpt"
+          defaultValue={article?.excerpt || ""}
+          rows={3}
+          className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent"
+        />
+      </label>
+
+      <BodyEditor name="body_md" defaultValue={article?.body_md} />
+
+      <GalleryEditor name="gallery_json" defaultValue={parseGallery(article?.gallery_json || null)} />
+
+      <div className="flex flex-wrap items-center gap-6">
+        <label className="inline-flex items-center gap-2">
+          <input
+            type="checkbox"
+            name="is_cover"
+            defaultChecked={!!article?.is_cover}
+            className="accent-accent"
+          />
+          <span className="text-sm">Cover story <span className="text-neutral-500">(replaces any current cover)</span></span>
+        </label>
+        <label className="inline-flex items-center gap-2">
+          <input
+            type="checkbox"
+            name="is_in_conversation"
+            defaultChecked={!!article?.is_in_conversation}
+            className="accent-accent"
+          />
+          <span className="text-sm">In Conversation</span>
+        </label>
+      </div>
+
+      {state?.error && <p className="text-sm text-accent">{state.error}</p>}
+
+      <div className="flex gap-3">
+        <button
+          type="submit"
+          disabled={pending}
+          className="bg-ink text-paper px-5 py-2 hover:bg-accent disabled:opacity-60"
+        >
+          {pending ? "Saving…" : editing ? "Save changes" : "Create article"}
+        </button>
+        <a href="/admin/articles" className="px-5 py-2 border border-rule hover:border-accent">Cancel</a>
+      </div>
+    </form>
+  );
+}
