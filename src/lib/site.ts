@@ -10,11 +10,11 @@ export const SITE_DESCRIPTION =
  * everywhere (header, footer, "Follow us" rail). Update here in one place.
  */
 export const SOCIAL = {
-  x: "",          // e.g. "https://x.com/diasporadreams"
-  instagram: "",  // e.g. "https://instagram.com/diasporadreams"
-  facebook: "",   // e.g. "https://facebook.com/diasporadreams"
-  linkedin: "",   // e.g. "https://linkedin.com/company/diasporadreams"
-  youtube: "",    // e.g. "https://youtube.com/@diasporadreams"
+  x: "",
+  instagram: "https://www.instagram.com/diaspora.dream/",
+  facebook: "",
+  linkedin: "",
+  youtube: "",
 };
 export type SocialPlatform = keyof typeof SOCIAL;
 
