@@ -13,7 +13,7 @@ export const SOCIAL = {
   x: "",
   instagram: "https://www.instagram.com/diaspora.dream/",
   facebook: "",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/company/diasporadream/",
   youtube: "",
 };
 export type SocialPlatform = keyof typeof SOCIAL;
