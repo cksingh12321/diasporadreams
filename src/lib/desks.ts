@@ -6,8 +6,7 @@ export type DeskSlug =
   | "interviews"
   | "culture"
   | "travel"
-  | "study-abroad"
-  | "girmitiya";
+  | "study-abroad";
 
 export type DeskMeta = {
   slug: DeskSlug;
@@ -28,7 +27,6 @@ export const DESKS: DeskMeta[] = [
   { slug: "culture",      name: "Culture",      tagline: "Music, film, food, faith, and identity",                   badgeBg: "bg-pink-100",    badgeText: "text-pink-800" },
   { slug: "travel",       name: "Travel",       tagline: "Home, away, and the routes in between",                    badgeBg: "bg-teal-100",    badgeText: "text-teal-800" },
   { slug: "study-abroad", name: "Study Abroad", tagline: "Universities, scholarships, and the student experience",   badgeBg: "bg-sky-100",     badgeText: "text-sky-800" },
-  { slug: "girmitiya",    name: "Girmitiya",    tagline: "The lineage, history, and archives of Girmitiya descendants worldwide", badgeBg: "bg-orange-100",  badgeText: "text-orange-900" },
 ];
 
 export const DESK_BY_SLUG: Record<DeskSlug, DeskMeta> = Object.fromEntries(
