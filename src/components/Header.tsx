@@ -1,15 +1,19 @@
 import Link from "next/link";
 import { DESKS } from "@/lib/desks";
 import { SearchBox } from "./SearchBox";
+import { SocialLinks } from "./SocialLinks";
 import { SITE_TAGLINE } from "@/lib/site";
 
 export function Header() {
   return (
     <header className="bg-paper">
       <div className="border-b border-rule">
-        <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between text-xs font-sans-ui text-neutral-600">
+        <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between gap-3 text-xs font-sans-ui text-neutral-600">
           <span>{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
-          <Link href="/admin" className="hover:text-accent">Editor</Link>
+          <div className="flex items-center gap-4">
+            <SocialLinks size="sm" />
+            <Link href="/admin" className="hover:text-accent">Editor</Link>
+          </div>
         </div>
       </div>
       <div className="max-w-6xl mx-auto px-4 pt-6 pb-4 sm:pt-8 sm:pb-5 text-center">

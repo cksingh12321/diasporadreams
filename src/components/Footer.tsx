@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DESKS } from "@/lib/desks";
 import { NewsletterMini } from "./NewsletterSignup";
+import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   return (
@@ -32,10 +33,14 @@ export function Footer() {
           <p className="eyebrow mb-2">More</p>
           <ul className="space-y-1">
             <li><Link href="/hall-of-fame" className="hover:text-accent">Hall of Fame</Link></li>
+            <li><Link href="/sponsored" className="hover:text-accent">Sponsored content</Link></li>
             <li><Link href="/search" className="hover:text-accent">Search</Link></li>
             <li><Link href="/admin" className="hover:text-accent">Editor login</Link></li>
             <li><Link href="/sitemap.xml" className="hover:text-accent">Sitemap</Link></li>
           </ul>
+          <div className="mt-4">
+            <SocialLinks />
+          </div>
         </div>
         <div>
           <NewsletterMini source="footer" />

@@ -158,6 +158,13 @@ export function getSponsoredArticles(limit = 3) {
   );
 }
 
+/** Full archive of every sponsored article — for /sponsored page. */
+export function getAllSponsoredArticles() {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_sponsored = 1 ORDER BY a.published_at DESC`
+  );
+}
+
 export function getArticlesByDesk(desk: string, limit = 20) {
   return many<ArticleWithAuthor>(
     `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.desk = ? ORDER BY a.published_at DESC LIMIT ?`,
