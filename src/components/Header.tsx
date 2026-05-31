@@ -10,10 +10,7 @@ export function Header() {
       <div className="border-b border-rule">
         <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between gap-3 text-xs font-sans-ui text-neutral-600">
           <span>{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
-          <div className="flex items-center gap-4">
-            <SocialLinks size="sm" />
-            <Link href="/admin" className="hover:text-accent">Editor</Link>
-          </div>
+          <SocialLinks size="sm" />
         </div>
       </div>
       <div className="max-w-6xl mx-auto px-4 pt-6 pb-4 sm:pt-8 sm:pb-5 text-center">
