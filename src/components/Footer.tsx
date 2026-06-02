@@ -32,6 +32,8 @@ export function Footer() {
         <div>
           <p className="eyebrow mb-2">More</p>
           <ul className="space-y-1">
+            <li><Link href="/about" className="hover:text-accent">About</Link></li>
+            <li><Link href="/contact" className="hover:text-accent">Contact</Link></li>
             <li><Link href="/hall-of-fame" className="hover:text-accent">Hall of Fame</Link></li>
             <li><Link href="/sponsored" className="hover:text-accent">Sponsored content</Link></li>
             <li><Link href="/search" className="hover:text-accent">Search</Link></li>

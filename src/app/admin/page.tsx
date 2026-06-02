@@ -4,13 +4,14 @@ import { getDashboardCounts } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
-  const { articleCount, publishedCount, authorCount, hofCount, subCount } = await getDashboardCounts();
+  const { articleCount, publishedCount, authorCount, hofCount, subCount, inquiryCount, unreadInquiryCount } = await getDashboardCounts();
 
   const cards = [
     { label: "Articles", value: `${publishedCount} / ${articleCount}`, hint: "published / total", href: "/admin/articles" },
     { label: "Authors", value: String(authorCount), hint: "in the byline directory", href: "/admin/authors" },
     { label: "Hall of Fame", value: String(hofCount), hint: "inductees", href: "/admin/hall-of-fame" },
     { label: "Subscribers", value: String(subCount), hint: "on The Monthly", href: "/admin/subscribers" },
+    { label: "Inbox", value: `${unreadInquiryCount} / ${inquiryCount}`, hint: "unread / total", href: "/admin/inquiries" },
   ];
 
   return (

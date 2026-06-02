@@ -121,6 +121,18 @@ export type NewsletterSubscriber = {
   unsubscribed_at: string | null;
 };
 
+export type Inquiry = {
+  id: number;
+  name: string | null;
+  email: string;
+  subject: string | null;
+  message: string;
+  category: string | null;
+  source: string | null;
+  is_read: number;
+  created_at: string;
+};
+
 const ARTICLE_JOIN = `
   SELECT a.*, au.name AS author_name, au.slug AS author_slug
   FROM articles a
@@ -282,6 +294,42 @@ export function deleteSubscriber(id: number) {
   return run(`DELETE FROM newsletter_subscribers WHERE id = ?`, [id]);
 }
 
+// --- Inquiries (contact form) ----------------------------------------------
+
+export function getAllInquiries() {
+  return many<Inquiry>(`SELECT * FROM inquiries ORDER BY created_at DESC`);
+}
+
+export async function getInquiryCounts() {
+  const [unread, total] = await Promise.all([
+    one<{ c: number }>(`SELECT COUNT(*) AS c FROM inquiries WHERE is_read = 0`),
+    one<{ c: number }>(`SELECT COUNT(*) AS c FROM inquiries`),
+  ]);
+  return { unread: unread?.c ?? 0, total: total?.c ?? 0 };
+}
+
+export function insertInquiry(
+  name: string | null,
+  email: string,
+  subject: string | null,
+  message: string,
+  category: string | null,
+  source: string | null
+) {
+  return run(
+    `INSERT INTO inquiries (name, email, subject, message, category, source) VALUES (?,?,?,?,?,?)`,
+    [name, email, subject, message, category, source]
+  );
+}
+
+export function markInquiryRead(id: number, read: boolean) {
+  return run(`UPDATE inquiries SET is_read = ? WHERE id = ?`, [read ? 1 : 0, id]);
+}
+
+export function deleteInquiry(id: number) {
+  return run(`DELETE FROM inquiries WHERE id = ?`, [id]);
+}
+
 // --- Search ----------------------------------------------------------------
 
 export type SearchHit = {
@@ -319,12 +367,14 @@ export async function searchArticles(query: string, limit = 30): Promise<SearchH
 // --- Admin counts (used on dashboard) -------------------------------------
 
 export async function getDashboardCounts() {
-  const [articles, published, authors, hof, subs] = await Promise.all([
+  const [articles, published, authors, hof, subs, inq, unread] = await Promise.all([
     one<{ c: number }>(`SELECT COUNT(*) AS c FROM articles`),
     one<{ c: number }>(`SELECT COUNT(*) AS c FROM articles WHERE status='published'`),
     one<{ c: number }>(`SELECT COUNT(*) AS c FROM authors`),
     one<{ c: number }>(`SELECT COUNT(*) AS c FROM hall_of_fame`),
     one<{ c: number }>(`SELECT COUNT(*) AS c FROM newsletter_subscribers WHERE unsubscribed_at IS NULL`),
+    one<{ c: number }>(`SELECT COUNT(*) AS c FROM inquiries`),
+    one<{ c: number }>(`SELECT COUNT(*) AS c FROM inquiries WHERE is_read = 0`),
   ]);
   return {
     articleCount: articles?.c ?? 0,
@@ -332,5 +382,7 @@ export async function getDashboardCounts() {
     authorCount: authors?.c ?? 0,
     hofCount: hof?.c ?? 0,
     subCount: subs?.c ?? 0,
+    inquiryCount: inq?.c ?? 0,
+    unreadInquiryCount: unread?.c ?? 0,
   };
 }

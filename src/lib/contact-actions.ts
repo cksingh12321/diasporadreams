@@ -1,0 +1,89 @@
+"use server";
+
+import { z } from "zod";
+import { insertInquiry, markInquiryRead, deleteInquiry } from "./db";
+import { auth } from "./auth";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+
+const CATEGORIES = ["editorial", "advertising", "general", "press", "tip", "other"] as const;
+
+const InquirySchema = z.object({
+  name: z.string().trim().max(120).optional().nullable(),
+  email: z.string().trim().toLowerCase().email("Please enter a valid email"),
+  subject: z.string().trim().max(200).optional().nullable(),
+  message: z.string().trim().min(10, "Please write at least 10 characters").max(5000),
+  category: z.enum(CATEGORIES).optional().default("general"),
+  source: z.string().max(40).optional().nullable(),
+  // honeypot — bots fill hidden fields, humans don't
+  website: z.string().max(0, "spam").optional().nullable().or(z.literal("")),
+});
+
+export type ContactState = {
+  ok?: boolean;
+  error?: string;
+  message?: string;
+};
+
+export async function submitInquiry(
+  _prev: ContactState | undefined,
+  formData: FormData
+): Promise<ContactState> {
+  const raw = {
+    name: (formData.get("name") as string) || null,
+    email: String(formData.get("email") || ""),
+    subject: (formData.get("subject") as string) || null,
+    message: String(formData.get("message") || ""),
+    category: (formData.get("category") as string) || "general",
+    source: (formData.get("source") as string) || null,
+    website: (formData.get("website") as string) || "",
+  };
+
+  const parsed = InquirySchema.safeParse(raw);
+  if (!parsed.success) {
+    return { error: parsed.error.issues[0]?.message || "Invalid input" };
+  }
+  const data = parsed.data;
+
+  // Honeypot tripped — pretend it worked, don't insert
+  if (data.website && data.website.length > 0) {
+    return { ok: true, message: "Thanks — we'll be in touch." };
+  }
+
+  await insertInquiry(
+    data.name || null,
+    data.email,
+    data.subject || null,
+    data.message,
+    data.category || "general",
+    data.source || null
+  );
+
+  return {
+    ok: true,
+    message: "Thanks — we've received your message and will be in touch.",
+  };
+}
+
+async function requireAdmin() {
+  const session = await auth();
+  if (!session?.user) redirect("/admin/login");
+}
+
+export async function setInquiryRead(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const read = formData.get("read") === "1";
+  if (!id) return;
+  await markInquiryRead(id, read);
+  revalidatePath("/admin/inquiries");
+}
+
+export async function removeInquiry(formData: FormData) {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  if (!id) return;
+  await deleteInquiry(id);
+  revalidatePath("/admin/inquiries");
+  redirect("/admin/inquiries");
+}

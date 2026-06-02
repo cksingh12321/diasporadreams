@@ -91,6 +91,20 @@ const ddl: string[] = [
   )`,
   `CREATE INDEX IF NOT EXISTS idx_newsletter_email ON newsletter_subscribers(email)`,
 
+  `CREATE TABLE IF NOT EXISTS inquiries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    email TEXT NOT NULL,
+    subject TEXT,
+    message TEXT NOT NULL,
+    category TEXT,
+    source TEXT,
+    is_read INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_inquiries_created ON inquiries(created_at DESC)`,
+  `CREATE INDEX IF NOT EXISTS idx_inquiries_unread ON inquiries(is_read, created_at DESC)`,
+
   `CREATE VIRTUAL TABLE IF NOT EXISTS articles_fts USING fts5(
     title, excerpt, body_md,
     content='articles', content_rowid='id',

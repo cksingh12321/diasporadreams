@@ -29,6 +29,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               <Link href="/admin/authors" className="hover:text-accent shrink-0">Authors</Link>
               <Link href="/admin/hall-of-fame" className="hover:text-accent shrink-0">Hall of Fame</Link>
               <Link href="/admin/subscribers" className="hover:text-accent shrink-0">Subscribers</Link>
+              <Link href="/admin/inquiries" className="hover:text-accent shrink-0">Inbox</Link>
               <form action={logoutAction} className="shrink-0">
                 <button className="hover:text-accent">
                   <span className="md:hidden">Logout</span>
