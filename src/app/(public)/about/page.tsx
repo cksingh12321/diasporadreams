@@ -5,6 +5,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: `About — ${SITE_NAME}`,
   description:

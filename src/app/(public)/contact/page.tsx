@@ -5,6 +5,8 @@ import { breadcrumbLd } from "@/lib/jsonld";
 import { ContactForm } from "@/components/ContactForm";
 import { SITE_NAME } from "@/lib/site";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: `Contact — ${SITE_NAME}`,
   description:
