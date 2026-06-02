@@ -127,6 +127,17 @@ export function ArticleForm({
           />
           <span className="text-sm">In Conversation</span>
         </label>
+        <label className="inline-flex items-center gap-2">
+          <input
+            type="checkbox"
+            name="is_brief"
+            defaultChecked={!!article?.is_brief}
+            className="accent-neutral-600"
+          />
+          <span className="text-sm">
+            <strong>News in Brief</strong> <span className="text-neutral-500">(wire-style summary of other publications&apos; reporting — kept out of the news sitemap and clearly labelled to readers)</span>
+          </span>
+        </label>
       </div>
 
       {/* Sponsored content block — IAB native ad standards require clear disclosure */}

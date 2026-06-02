@@ -7,6 +7,7 @@ type Size = "lead" | "medium" | "small";
 
 export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size?: Size }) {
   const sponsored = !!a.is_sponsored;
+  const brief = !!a.is_brief;
 
   const titleClass =
     size === "lead"
@@ -46,7 +47,14 @@ export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size
           Sponsored · {a.sponsor_name || "Partner content"}
         </span>
       ) : (
-        <DeskBadge desk={a.desk} />
+        <span className="inline-flex items-center gap-2 flex-wrap">
+          <DeskBadge desk={a.desk} />
+          {brief && (
+            <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-sans-ui font-semibold uppercase tracking-wider bg-neutral-200 text-neutral-700">
+              News in Brief
+            </span>
+          )}
+        </span>
       )}
 
       <h3 className={`${titleClass} mt-2`}>

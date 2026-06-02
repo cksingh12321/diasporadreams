@@ -27,11 +27,15 @@ function escapeXml(s: string): string {
 export async function GET() {
   const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
 
+  // Google News policy excludes both paid posts and aggregation. We treat our
+  // wire-style "News in Brief" summaries as aggregation (is_brief = 1) and
+  // keep them OUT of the news sitemap — only original reporting goes here.
   const rs = await db.execute({
     sql: `SELECT slug, title, published_at
           FROM articles
           WHERE status = 'published'
             AND is_sponsored = 0
+            AND is_brief = 0
             AND published_at IS NOT NULL
             AND published_at >= ?
           ORDER BY published_at DESC

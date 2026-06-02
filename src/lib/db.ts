@@ -69,6 +69,7 @@ export type Article = {
   is_sponsored: number;
   sponsor_name: string | null;
   sponsor_url: string | null;
+  is_brief: number;
   status: "draft" | "published";
   is_cover: number;
   is_in_conversation: number;

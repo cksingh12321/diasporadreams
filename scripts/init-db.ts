@@ -48,6 +48,7 @@ const ddl: string[] = [
     is_sponsored INTEGER NOT NULL DEFAULT 0,
     sponsor_name TEXT,
     sponsor_url TEXT,
+    is_brief INTEGER NOT NULL DEFAULT 0,
     status TEXT NOT NULL DEFAULT 'draft',
     is_cover INTEGER NOT NULL DEFAULT 0,
     is_in_conversation INTEGER NOT NULL DEFAULT 0,
@@ -150,6 +151,10 @@ async function main() {
   if (!cols.includes("sponsor_url")) {
     await db.execute(`ALTER TABLE articles ADD COLUMN sponsor_url TEXT`);
     console.log("  + added articles.sponsor_url");
+  }
+  if (!cols.includes("is_brief")) {
+    await db.execute(`ALTER TABLE articles ADD COLUMN is_brief INTEGER NOT NULL DEFAULT 0`);
+    console.log("  + added articles.is_brief");
   }
 
   console.log("Schema applied.");
