@@ -28,6 +28,21 @@ export function websiteLd() {
   };
 }
 
+function approxWordCount(md: string | null | undefined): number | undefined {
+  if (!md) return undefined;
+  // Strip code blocks, links syntax, headings/markers, then count whitespace-separated tokens.
+  const text = md
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/!\[[^\]]*]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)]\([^)]*\)/g, "$1")
+    .replace(/[#>*_~\-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) return undefined;
+  return text.split(/\s+/).length;
+}
+
 export function articleLd(article: ArticleWithAuthor) {
   const galleryUrls = parseGallery(article.gallery_json).map((g) => absoluteUrl(g.url));
   const images = [
@@ -35,6 +50,9 @@ export function articleLd(article: ArticleWithAuthor) {
     ...galleryUrls,
   ].filter((x): x is string => !!x);
   const sponsored = !!article.is_sponsored;
+  const deskName = DESK_NAMES[article.desk as DeskSlug] || article.desk;
+  const wordCount = approxWordCount(article.body_md);
+
   return {
     "@context": "https://schema.org",
     // Sponsored content uses generic Article (Google's policy for paid posts)
@@ -53,7 +71,11 @@ export function articleLd(article: ArticleWithAuthor) {
     image: images.length ? images : undefined,
     datePublished: article.published_at || article.created_at,
     dateModified: article.updated_at,
-    articleSection: DESK_NAMES[article.desk as DeskSlug] || article.desk,
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    articleSection: deskName,
+    keywords: [deskName, "Indian diaspora", "NRI"].join(", "),
+    ...(wordCount ? { wordCount } : {}),
     author: article.author_name
       ? {
           "@type": "Person",
@@ -62,9 +84,15 @@ export function articleLd(article: ArticleWithAuthor) {
         }
       : undefined,
     publisher: {
-      "@type": "Organization",
+      "@type": "NewsMediaOrganization",
       name: SITE_NAME,
-      logo: { "@type": "ImageObject", url: absoluteUrl("/logo.png") },
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: absoluteUrl("/logo.png"),
+        width: 600,
+        height: 60,
+      },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(`/article/${article.slug}`) },
   };
