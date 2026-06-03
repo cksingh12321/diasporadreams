@@ -12,6 +12,11 @@ const nextConfig = {
       { source: "/about/",      destination: "/about",   permanent: true },
       { source: "/contact-us",  destination: "/contact", permanent: true },
       { source: "/contact-us/", destination: "/contact", permanent: true },
+
+      // Removed desks → homepage (individual articles preserved their URLs)
+      { source: "/desk/news",       destination: "/", permanent: true },
+      { source: "/desk/travel",     destination: "/", permanent: true },
+      { source: "/desk/interviews", destination: "/", permanent: true },
     ];
   },
 };
