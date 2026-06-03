@@ -135,7 +135,7 @@ export function ArticleForm({
             className="accent-neutral-600"
           />
           <span className="text-sm">
-            <strong>News in Brief</strong> <span className="text-neutral-500">(wire-style summary of other publications&apos; reporting — kept out of the news sitemap and clearly labelled to readers)</span>
+            <strong>In Brief</strong> <span className="text-neutral-500">(wire-style summary of other publications&apos; reporting — kept out of the news sitemap and clearly labelled to readers)</span>
           </span>
         </label>
       </div>

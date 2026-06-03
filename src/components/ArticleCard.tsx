@@ -51,7 +51,7 @@ export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size
           <DeskBadge desk={a.desk} />
           {brief && (
             <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-sans-ui font-semibold uppercase tracking-wider bg-neutral-200 text-neutral-700">
-              News in Brief
+              In Brief
             </span>
           )}
         </span>

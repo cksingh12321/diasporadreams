@@ -28,7 +28,7 @@ export async function GET() {
   const cutoff = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
 
   // Google News policy excludes both paid posts and aggregation. We treat our
-  // wire-style "News in Brief" summaries as aggregation (is_brief = 1) and
+  // wire-style "In Brief" summaries as aggregation (is_brief = 1) and
   // keep them OUT of the news sitemap — only original reporting goes here.
   const rs = await db.execute({
     sql: `SELECT slug, title, published_at

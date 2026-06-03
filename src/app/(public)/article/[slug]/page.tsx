@@ -70,12 +70,12 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {brief && !sponsored && (
         <aside
           role="note"
-          aria-label="News in Brief disclosure"
+          aria-label="In Brief disclosure"
           className="max-w-3xl mx-auto mb-8 bg-neutral-100 border border-neutral-200 rounded-md px-5 py-3"
         >
           <p className="text-sm font-sans-ui leading-relaxed">
             <span className="inline-block rounded-full bg-neutral-700 text-paper px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.15em] mr-2 align-middle">
-              News in Brief
+              In Brief
             </span>
             <span className="text-neutral-800">
               A short, wire-style summary of reporting from the publications cited at the
@@ -126,7 +126,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <Link href={`/desk/${a.desk}`} className="eyebrow">{deskName}</Link>
             {brief && (
               <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-sans-ui font-semibold uppercase tracking-wider bg-neutral-700 text-paper">
-                News in Brief
+                In Brief
               </span>
             )}
           </span>
