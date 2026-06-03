@@ -35,6 +35,7 @@ export function Footer() {
             <li><Link href="/about" className="hover:text-accent">About</Link></li>
             <li><Link href="/contact" className="hover:text-accent">Contact</Link></li>
             <li><Link href="/hall-of-fame" className="hover:text-accent">Hall of Fame</Link></li>
+            <li><Link href="/commission" className="hover:text-accent">Work with us</Link></li>
             <li><Link href="/sponsored" className="hover:text-accent">Sponsored content</Link></li>
             <li><Link href="/search" className="hover:text-accent">Search</Link></li>
             <li><Link href="/sitemap.xml" className="hover:text-accent">Sitemap</Link></li>

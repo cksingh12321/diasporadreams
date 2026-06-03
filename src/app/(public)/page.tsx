@@ -127,6 +127,42 @@ export default async function HomePage() {
       {/* From our partners — sponsored articles, below all editorial sections */}
       <PartnersRail articles={sponsored} />
 
+      {/* Commission with us — visible homepage entry to the rate-card / pitch page */}
+      <section
+        aria-label="Commission a profile or feature"
+        className="border border-rule rounded-xl px-6 py-8 md:px-10 md:py-10 bg-stone-50"
+      >
+        <div className="grid md:grid-cols-12 gap-6 items-center">
+          <div className="md:col-span-8">
+            <p className="eyebrow text-amber-700">Work with us</p>
+            <h2 className="font-display font-black text-2xl md:text-3xl mt-1 leading-tight">
+              Commission a profile, interview, or cover feature on an eminent diaspora figure.
+            </h2>
+            <p className="mt-3 text-neutral-700 leading-relaxed text-[15px]">
+              From short community profiles to book-length legacy pieces, Diaspora Dreams takes
+              paid commissions for founders, authors, community leaders, and family milestones —
+              reported and written to our editorial standard, and clearly labelled as paid posts.
+            </p>
+          </div>
+          <div className="md:col-span-4 flex md:justify-end">
+            <div className="flex flex-col gap-2 w-full md:w-auto">
+              <Link
+                href="/commission"
+                className="inline-block text-center bg-ink text-paper px-5 py-2.5 font-sans-ui font-semibold hover:bg-accent transition-colors rounded-md"
+              >
+                See the rate card →
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-block text-center text-sm font-sans-ui text-neutral-600 hover:text-accent underline underline-offset-2"
+              >
+                Or start a conversation
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Newsletter signup */}
       <NewsletterBanner source="homepage" />
     </div>

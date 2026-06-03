@@ -35,8 +35,8 @@ export function PartnersRail({ articles }: { articles: ArticleWithAuthor[] }) {
       <p className="mt-4 text-xs font-sans-ui text-amber-900/70 text-center max-w-xl mx-auto">
         Paid posts are written by or for our advertising partners and are clearly
         labelled. The Diaspora Dreams newsroom is independent of all sponsors.
-        <Link href="/about/advertising" className="ml-1 underline hover:text-accent">
-          Learn more
+        <Link href="/commission" className="ml-1 underline hover:text-accent">
+          Work with us →
         </Link>
       </p>
     </section>
