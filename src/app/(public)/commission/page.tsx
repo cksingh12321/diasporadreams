@@ -7,9 +7,9 @@ import { SITE_NAME } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: `Commissioned features & sponsored profiles — ${SITE_NAME}`,
+  title: `Commissioned features & private legacy projects — ${SITE_NAME}`,
   description:
-    "Commission a profile, interview, or sponsored feature on Diaspora Dreams. Rate card, editorial standards, and what we will and won't take money for. Reach diaspora readers in the US, UK, Canada, Australia and beyond.",
+    "Commission a profile, interview, or sponsored feature on Diaspora Dreams — or a private legacy book for family circulation. Rate card, editorial standards, and what we will and won't take money for. For diaspora founders, families, and milestone moments.",
   alternates: { canonical: "/commission" },
 };
 
@@ -75,7 +75,7 @@ const TIERS: Tier[] = [
       "Anniversary republish window written into the agreement",
       "Optional embargoed launch event coverage",
     ],
-    best: "Family-commissioned tributes, founder retrospectives, milestone anniversaries, memorial pieces.",
+    best: "Public-facing milestone moments — eminent diaspora figures, anniversary tributes, retrospective profiles intended for the historical record.",
   },
 ];
 
@@ -111,8 +111,12 @@ export default function CommissionPage() {
           Canada, Australia, the Gulf, and across the diaspora.
         </p>
         <p className="mt-3 text-sm font-sans-ui text-neutral-500">
-          Every commissioned piece is clearly labelled as a Paid Post and kept
-          editorially separate from our newsroom.
+          Every commissioned piece <em>published on the site</em> is clearly labelled as a
+          Paid Post and kept editorially separate from our newsroom. For private projects
+          that won&apos;t be published, see our{" "}
+          <a href="#private-legacy" className="underline underline-offset-2 hover:text-accent">
+            Private Legacy Commission
+          </a>.
         </p>
       </header>
 
@@ -166,6 +170,76 @@ export default function CommissionPage() {
         <p className="text-sm font-sans-ui text-neutral-600">
           Same editorial standards apply: clearly labelled, factually edited, and ours to write.
         </p>
+      </section>
+
+      {/* Private Legacy Commission — non-published, off-site, work-for-hire */}
+      <section id="private-legacy" className="mb-16 border-2 border-ink rounded-lg overflow-hidden scroll-mt-20">
+        <div className="bg-ink text-paper px-6 md:px-8 py-5">
+          <p className="text-[10px] font-sans-ui font-semibold uppercase tracking-[0.2em] text-paper/70">
+            Off-site · Private commission
+          </p>
+          <h2 className="font-display font-black text-2xl md:text-3xl mt-1">
+            Private Legacy Commission
+          </h2>
+          <p className="mt-2 text-paper/85 leading-relaxed">
+            For families and individuals who want the writing, photography, and a designed
+            artifact — but don&apos;t need the piece published on the site.
+          </p>
+        </div>
+        <div className="bg-paper px-6 md:px-8 py-6 md:py-8">
+          <div className="grid md:grid-cols-12 gap-6 items-start">
+            <div className="md:col-span-7">
+              <p className="font-display font-black text-2xl">From £8,000</p>
+              <p className="text-sm font-sans-ui text-neutral-500 mt-1">
+                Typical range: £8,000–£20,000 depending on length, photography, and travel.
+              </p>
+              <ul className="mt-4 space-y-2 text-sm font-sans-ui text-neutral-800">
+                <li className="flex gap-2">
+                  <span className="text-ink flex-shrink-0" aria-hidden>✦</span>
+                  <span>Same reporting, writing, and editorial standard as our Cover Story tier</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-ink flex-shrink-0" aria-hidden>✦</span>
+                  <span>Original photography of subject, family, and significant places</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-ink flex-shrink-0" aria-hidden>✦</span>
+                  <span>Family-archive digitisation (old photos, letters, certificates) on request</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-ink flex-shrink-0" aria-hidden>✦</span>
+                  <span>Designed PDF in print-ready format — hardcover, softcover, or commemorative book</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-ink flex-shrink-0" aria-hidden>✦</span>
+                  <span>Full copyright assigned to the commissioning party on delivery</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-ink flex-shrink-0" aria-hidden>✦</span>
+                  <span>
+                    <strong>Not published on Diaspora Dreams.</strong> No site appearance, no
+                    label, no public visibility. Yours entirely.
+                  </span>
+                </li>
+              </ul>
+            </div>
+            <div className="md:col-span-5 bg-stone-50 border border-rule rounded-md p-5">
+              <p className="eyebrow mb-2">Best for</p>
+              <ul className="space-y-2 text-sm text-neutral-700 leading-relaxed">
+                <li>Family memorial books and tributes</li>
+                <li>Founder retrospectives for board or investor circulation</li>
+                <li>Milestone anniversary commemorative editions</li>
+                <li>Private heritage projects — diaspora families documenting their own story</li>
+                <li>Subject-circulated biographies that won&apos;t live online</li>
+              </ul>
+              <p className="mt-4 text-xs font-sans-ui text-neutral-500 leading-relaxed border-t border-rule pt-3">
+                Because nothing is published, this is straightforward work-for-hire —
+                no Paid Post label, no editorial separation, no public archive. The
+                quality bar is identical; the destination is your shelf, not ours.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Editorial standards */}
