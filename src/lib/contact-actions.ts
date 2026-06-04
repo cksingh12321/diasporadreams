@@ -6,7 +6,16 @@ import { auth } from "./auth";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
-const CATEGORIES = ["editorial", "advertising", "general", "press", "tip", "other"] as const;
+const CATEGORIES = [
+  "editorial",
+  "advertising",
+  "general",
+  "press",
+  "tip",
+  "ask-newsroom",
+  "grievance",
+  "other",
+] as const;
 
 const InquirySchema = z.object({
   name: z.string().trim().max(120).optional().nullable(),
