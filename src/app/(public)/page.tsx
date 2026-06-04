@@ -9,6 +9,7 @@ import { NativeAdCard } from "@/components/NativeAdCard";
 import { PartnersRail } from "@/components/PartnersRail";
 import { EditorsNote } from "@/components/EditorsNote";
 import { SeriesRail } from "@/components/SeriesRail";
+import { PullQuote } from "@/components/PullQuote";
 import {
   getCoverStory,
   getInConversation,
@@ -113,21 +114,62 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* Latest — full width */}
+      {/* Newsletter — elevated to mid-page, where engaged readers still are */}
+      <NewsletterBanner source="homepage" />
+
+      {/* Latest — magazine-style mixed grid (replaced uniform 3-column) */}
       <section>
-        <div className="flex items-baseline justify-between border-b-2 border-ink pb-2 mb-6">
+        <div className="flex items-baseline justify-between border-b-2 border-ink pb-2 mb-8">
           <h2 className="font-display font-black text-2xl">Latest</h2>
         </div>
+
         {latest.length === 0 ? (
           <p className="text-neutral-500 font-sans-ui">No more articles.</p>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
-            {latest.flatMap((a, idx) => {
-              const cells = [<ArticleCard key={`art-${a.id}`} a={a} size="medium" />];
-              // Drop a sponsored card mid-grid (after 4 organic stories) — IAB native standard
-              if (idx === 3) cells.push(<NativeAdCard key="native-ad-1" />);
-              return cells;
-            })}
+          <div className="space-y-12">
+            {/* Row 1: lead feature (2/3) + 2 small cards stacked (1/3) */}
+            {latest[0] && (
+              <div className="grid md:grid-cols-3 gap-x-8 gap-y-10">
+                <div className="md:col-span-2">
+                  <ArticleCard a={latest[0]} size="lead" />
+                </div>
+                <div className="md:col-span-1 flex flex-col gap-y-8">
+                  {latest[1] && <ArticleCard a={latest[1]} size="small" />}
+                  {latest[2] && <ArticleCard a={latest[2]} size="small" />}
+                </div>
+              </div>
+            )}
+
+            {/* Row 2: 3 medium cards */}
+            {latest.slice(3, 6).length > 0 && (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+                {latest.slice(3, 6).map((a) => (
+                  <ArticleCard key={a.id} a={a} size="medium" />
+                ))}
+              </div>
+            )}
+
+            {/* Pull quote — magazine-style interstitial */}
+            <PullQuote />
+
+            {/* Row 3: 2 cards + native ad */}
+            {latest.slice(6, 8).length > 0 && (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+                {latest.slice(6, 8).map((a) => (
+                  <ArticleCard key={a.id} a={a} size="medium" />
+                ))}
+                <NativeAdCard />
+              </div>
+            )}
+
+            {/* Row 4: remaining cards */}
+            {latest.slice(8).length > 0 && (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+                {latest.slice(8).map((a) => (
+                  <ArticleCard key={a.id} a={a} size="medium" />
+                ))}
+              </div>
+            )}
           </div>
         )}
       </section>
@@ -171,8 +213,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Newsletter signup */}
-      <NewsletterBanner source="homepage" />
     </div>
   );
 }
