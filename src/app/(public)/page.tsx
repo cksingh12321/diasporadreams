@@ -7,6 +7,8 @@ import { TrendingStrip } from "@/components/TrendingStrip";
 import { DeskBadge } from "@/components/DeskBadge";
 import { NativeAdCard } from "@/components/NativeAdCard";
 import { PartnersRail } from "@/components/PartnersRail";
+import { EditorsNote } from "@/components/EditorsNote";
+import { SeriesRail } from "@/components/SeriesRail";
 import {
   getCoverStory,
   getInConversation,
@@ -34,6 +36,9 @@ export default async function HomePage() {
     <div className="space-y-14">
       {/* Trending now strip */}
       <TrendingStrip articles={trending} />
+
+      {/* Editor's note — voice signal before the lead piece */}
+      <EditorsNote />
 
       {/* Cover story */}
       {cover ? (
@@ -87,6 +92,9 @@ export default async function HomePage() {
 
       {/* Hall of Fame — horizontal rail, promoted high */}
       <HallOfFameRail inductees={hof} />
+
+      {/* Editorial series module — surfaces multi-part reference works */}
+      <SeriesRail />
 
       {/* In Conversation */}
       <section>
