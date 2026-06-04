@@ -11,6 +11,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { splitAfterParagraph } from "@/lib/split-html";
 import { DESK_NAMES, type DeskSlug } from "@/lib/desks";
 import { absoluteUrl } from "@/lib/site";
+import { findSeriesContextForArticle } from "@/lib/series";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +54,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   const sponsored = !!a.is_sponsored;
   const brief = !!a.is_brief;
+  const seriesContext = findSeriesContextForArticle(`/article/${a.slug}`);
 
   return (
     <article>
@@ -113,6 +115,31 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               . Diaspora Dreams editorial staff was not involved in its creation.
             </span>
           </p>
+        </aside>
+      )}
+
+      {seriesContext && (
+        <aside
+          aria-label={`Part of the ${seriesContext.series.name} series`}
+          className="max-w-3xl mx-auto mb-8 bg-ink text-paper rounded-md px-5 py-3 flex flex-wrap items-baseline justify-between gap-2"
+        >
+          <p className="font-sans-ui text-sm">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-paper/70 mr-2">
+              Part {seriesContext.part.number} of {seriesContext.series.parts.length}
+            </span>
+            <Link
+              href={`/series/${seriesContext.series.slug}`}
+              className="font-semibold hover:text-accent transition-colors"
+            >
+              {seriesContext.series.name}
+            </Link>
+          </p>
+          <Link
+            href={`/series/${seriesContext.series.slug}`}
+            className="text-[10px] uppercase tracking-wider font-semibold text-paper/70 hover:text-accent transition-colors"
+          >
+            See the series →
+          </Link>
         </aside>
       )}
 
@@ -247,6 +274,88 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {seriesContext && (
+        <section className="mt-16 max-w-3xl mx-auto rule-top pt-8">
+          <p className="eyebrow text-center mb-5">
+            Continue the series · {seriesContext.series.name}
+          </p>
+          <div className="grid sm:grid-cols-2 gap-4">
+            {seriesContext.prev ? (
+              seriesContext.prev.status === "published" && seriesContext.prev.href ? (
+                <Link
+                  href={seriesContext.prev.href}
+                  className="group block border border-rule rounded-md px-5 py-4 hover:border-ink transition-colors"
+                >
+                  <p className="font-sans-ui text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">
+                    ← Previous · Part {seriesContext.prev.number}
+                  </p>
+                  <p className="font-display font-bold mt-1 group-hover:text-accent transition-colors">
+                    {seriesContext.prev.title}
+                  </p>
+                </Link>
+              ) : (
+                <div className="border border-dashed border-rule rounded-md px-5 py-4">
+                  <p className="font-sans-ui text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">
+                    Previous · Part {seriesContext.prev.number}
+                  </p>
+                  <p className="font-display font-bold mt-1 text-neutral-500">
+                    {seriesContext.prev.title}
+                  </p>
+                </div>
+              )
+            ) : (
+              <Link
+                href={`/series/${seriesContext.series.slug}`}
+                className="group block border border-rule rounded-md px-5 py-4 hover:border-ink transition-colors sm:text-left"
+              >
+                <p className="font-sans-ui text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">
+                  ← About the series
+                </p>
+                <p className="font-display font-bold mt-1 group-hover:text-accent transition-colors">
+                  {seriesContext.series.name}
+                </p>
+              </Link>
+            )}
+            {seriesContext.next ? (
+              seriesContext.next.status === "published" && seriesContext.next.href ? (
+                <Link
+                  href={seriesContext.next.href}
+                  className="group block border border-rule rounded-md px-5 py-4 hover:border-ink transition-colors sm:text-right"
+                >
+                  <p className="font-sans-ui text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">
+                    Next · Part {seriesContext.next.number} →
+                  </p>
+                  <p className="font-display font-bold mt-1 group-hover:text-accent transition-colors">
+                    {seriesContext.next.title}
+                  </p>
+                </Link>
+              ) : (
+                <div className="border border-dashed border-rule rounded-md px-5 py-4 sm:text-right">
+                  <p className="font-sans-ui text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">
+                    Next · Part {seriesContext.next.number} (coming soon)
+                  </p>
+                  <p className="font-display font-bold mt-1 text-neutral-500">
+                    {seriesContext.next.title}
+                  </p>
+                </div>
+              )
+            ) : (
+              <Link
+                href={`/series/${seriesContext.series.slug}`}
+                className="group block border border-rule rounded-md px-5 py-4 hover:border-ink transition-colors sm:text-right"
+              >
+                <p className="font-sans-ui text-[10px] uppercase tracking-wider text-neutral-500 font-semibold">
+                  See the full series →
+                </p>
+                <p className="font-display font-bold mt-1 group-hover:text-accent transition-colors">
+                  {seriesContext.series.name}
+                </p>
+              </Link>
+            )}
+          </div>
         </section>
       )}
 

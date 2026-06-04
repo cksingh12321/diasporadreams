@@ -24,8 +24,11 @@ export function SeriesRail() {
       aria-label={`Series: ${series.name}`}
       className="border border-ink rounded-xl overflow-hidden"
     >
-      {/* Header — magazine-cover treatment */}
-      <div className="bg-ink text-paper px-6 md:px-8 py-6">
+      {/* Header — magazine-cover treatment, clickable through to series page */}
+      <Link
+        href={`/series/${series.slug}`}
+        className="block bg-ink text-paper px-6 md:px-8 py-6 group hover:bg-neutral-900 transition-colors"
+      >
         <div className="flex items-baseline justify-between flex-wrap gap-3">
           <p className="font-sans-ui text-[10px] uppercase tracking-[0.25em] font-semibold text-paper/70">
             A Diaspora Dreams series
@@ -34,13 +37,16 @@ export function SeriesRail() {
             {publishedCount} of {totalCount} published
           </p>
         </div>
-        <h2 className="font-display font-black text-3xl md:text-4xl mt-2 leading-tight">
+        <h2 className="font-display font-black text-3xl md:text-4xl mt-2 leading-tight group-hover:text-accent transition-colors">
           {series.name}
         </h2>
         <p className="mt-2 text-paper/85 leading-relaxed max-w-2xl text-[15px]">
           {series.tagline}
         </p>
-      </div>
+        <p className="mt-3 font-sans-ui text-[10px] uppercase tracking-wider font-semibold text-paper/70 group-hover:text-accent transition-colors">
+          About the series →
+        </p>
+      </Link>
 
       {/* Parts — contents-page treatment */}
       <ol className="bg-paper divide-y divide-rule">
