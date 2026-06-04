@@ -10,23 +10,26 @@ import { PartnersRail } from "@/components/PartnersRail";
 import { EditorsNote } from "@/components/EditorsNote";
 import { SeriesRail } from "@/components/SeriesRail";
 import { PullQuote } from "@/components/PullQuote";
+import { FromTheDesks } from "@/components/FromTheDesks";
 import {
   getCoverStory,
   getInConversation,
   getLatestArticles,
   getHallOfFameSlice,
   getSponsoredArticles,
+  getLatestArticlePerDesk,
 } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [cover, conversations, hof, trending, sponsored] = await Promise.all([
+  const [cover, conversations, hof, trending, sponsored, perDesk] = await Promise.all([
     getCoverStory(),
     getInConversation(3),
     getHallOfFameSlice(6),
     getLatestArticles(4),
     getSponsoredArticles(3),
+    getLatestArticlePerDesk(),
   ]);
   const excludeIds = [cover?.id, ...conversations.map((c) => c.id)].filter(
     (id): id is number => typeof id === "number"
@@ -96,6 +99,9 @@ export default async function HomePage() {
 
       {/* Editorial series module — surfaces multi-part reference works */}
       <SeriesRail />
+
+      {/* From the desks — color-coded breadth module, latest piece per desk */}
+      <FromTheDesks articles={perDesk} />
 
       {/* In Conversation */}
       <section>

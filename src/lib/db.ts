@@ -185,6 +185,26 @@ export function getArticlesByDesk(desk: string, limit = 20) {
   );
 }
 
+/**
+ * Latest published article per desk — for the "From the desks" homepage
+ * module. Uses a window function to pick the most recent piece per desk
+ * in a single query. Excludes sponsored and brief pieces, which don't
+ * represent the desk's editorial voice.
+ */
+export function getLatestArticlePerDesk() {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN}
+     WHERE a.id IN (
+       SELECT id FROM (
+         SELECT id, ROW_NUMBER() OVER (PARTITION BY desk ORDER BY published_at DESC, id DESC) AS rn
+         FROM articles
+         WHERE status = 'published' AND is_sponsored = 0 AND is_brief = 0
+       ) WHERE rn = 1
+     )
+     ORDER BY a.published_at DESC`
+  );
+}
+
 export function getArticleBySlug(slug: string) {
   return one<ArticleWithAuthor>(
     `${ARTICLE_JOIN} WHERE a.slug = ? AND a.status = 'published'`,
