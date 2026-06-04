@@ -17,6 +17,9 @@ const nextConfig = {
       { source: "/desk/news",       destination: "/", permanent: true },
       { source: "/desk/travel",     destination: "/", permanent: true },
       { source: "/desk/interviews", destination: "/", permanent: true },
+
+      // Renamed desk: study-abroad → education
+      { source: "/desk/study-abroad", destination: "/desk/education", permanent: true },
     ];
   },
 };

@@ -60,10 +60,10 @@ const DESK_CUES: DeskCue[] = [
       "Serious writing on the yoga tradition's place in the diaspora — without selling something. Teachers, scholars, practitioners welcome.",
   },
   {
-    name: "Study Abroad",
-    href: "/desk/study-abroad",
+    name: "Education",
+    href: "/desk/education",
     cues:
-      "From the student side: what it is actually like, what the brochures don't say. From the practitioner side: visa rules, post-study work, country comparisons.",
+      "The education-axis of diaspora life. Diaspora students at foreign universities (voice + identity). Diaspora kids coming to Indian institutions — Ashoka, JGU, IIT, AIIMS — the reverse-flow beat we own. Honest reporting on the to-be-diaspora pipeline, where consultancy content cannot be honest.",
   },
 ];
 
