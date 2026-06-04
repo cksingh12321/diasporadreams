@@ -14,6 +14,7 @@ const CATEGORIES = [
   "tip",
   "ask-newsroom",
   "grievance",
+  "pitch",
   "other",
 ] as const;
 
