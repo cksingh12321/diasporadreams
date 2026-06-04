@@ -51,6 +51,12 @@ export function Header() {
           >
             Hall of Fame
           </Link>
+          <Link
+            href="/services"
+            className="px-3 py-1 rounded-full font-semibold bg-ink text-paper hover:bg-accent"
+          >
+            Diaspora Services
+          </Link>
           <SearchBox />
         </div>
       </nav>
