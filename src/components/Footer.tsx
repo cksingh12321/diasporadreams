@@ -56,7 +56,7 @@ export function Footer() {
           <span aria-hidden>·</span>
           <Link href="/terms" className="hover:text-accent">Terms</Link>
         </span>
-        <span className="hidden md:inline">Built for the diaspora, by the diaspora.</span>
+        <span className="hidden md:inline">Built in India, for the diaspora worldwide.</span>
       </div>
     </footer>
   );
