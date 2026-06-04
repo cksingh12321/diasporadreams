@@ -76,7 +76,10 @@ export function NewsletterBanner({ source = "homepage" }: { source?: string }) {
         )}
         {state.error && <p className="mt-3 text-sm text-accent">{state.error}</p>}
         <p className="mt-4 text-xs font-sans-ui text-neutral-500">
-          By subscribing you agree to receive monthly emails. We never share your address.
+          By subscribing you agree to receive monthly emails. We never share your address.{" "}
+          <a href="/privacy" className="underline underline-offset-2 hover:text-accent">
+            Privacy Policy
+          </a>.
         </p>
       </div>
     </section>

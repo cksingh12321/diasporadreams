@@ -97,7 +97,10 @@ export function ContactForm({ source = "contact" }: { source?: string }) {
       <div className="flex items-center justify-between gap-4">
         <p className="text-xs font-sans-ui text-neutral-500">
           By sending this, you agree we may contact you about your inquiry.
-          We never share your details with anyone else.
+          We never share your details with anyone else. See our{" "}
+          <a href="/privacy" className="underline underline-offset-2 hover:text-accent">
+            Privacy Policy
+          </a>.
         </p>
         <button
           type="submit"

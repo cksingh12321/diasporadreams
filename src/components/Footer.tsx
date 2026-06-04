@@ -49,9 +49,14 @@ export function Footer() {
           <NewsletterMini source="footer" />
         </div>
       </div>
-      <div className="max-w-6xl mx-auto px-4 mt-10 pt-4 rule-top text-xs text-neutral-500 font-sans-ui flex flex-wrap justify-between gap-2">
+      <div className="max-w-6xl mx-auto px-4 mt-10 pt-4 rule-top text-xs text-neutral-500 font-sans-ui flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <span>© {new Date().getFullYear()} Diaspora Dreams. All rights reserved.</span>
-        <span>Built for the diaspora, by the diaspora.</span>
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Link href="/privacy" className="hover:text-accent">Privacy</Link>
+          <span aria-hidden>·</span>
+          <Link href="/terms" className="hover:text-accent">Terms</Link>
+        </span>
+        <span className="hidden md:inline">Built for the diaspora, by the diaspora.</span>
       </div>
     </footer>
   );

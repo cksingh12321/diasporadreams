@@ -101,6 +101,10 @@ export function ServiceForm({
         <p className="text-xs font-sans-ui text-neutral-500 max-w-md leading-relaxed">
           Your submission goes only to the Diaspora Dreams editorial inbox. We never
           share contact details with third parties, including the Government of India.
+          See our{" "}
+          <a href="/privacy" className="underline underline-offset-2 hover:text-accent">
+            Privacy Policy
+          </a>.
         </p>
         <button
           type="submit"
