@@ -82,13 +82,37 @@ export const SERIES: Series[] = [
     tagline:
       "Diaspora Dreams interviews the teachers, scholars, and practitioners shaping how the yoga tradition lives outside India.",
     description: [
-      "Yoga is the single largest cultural export India has made. Outside India, it is taught in studios in 195 countries, practised by tens of millions, sold by an industry worth tens of billions of dollars, and substantially reinterpreted by a tradition of Western teachers — some of whom have spent decades learning from Indian masters in Mysore, in Pune, in Rishikesh, in Bihar — and others of whom have not.",
-      "The Yoga Conversation is the Diaspora Dreams interview series with the teachers, scholars, and serious practitioners who carry the tradition forward outside India. We will sit with senior teachers in named lineages, with second-generation diaspora practitioners, with Indian-origin scholars at Western universities, with founders of yoga publications and teacher-training programmes, and with the studio teachers who do the daily work in cities where most of the diaspora lives.",
-      "Each conversation is roughly 45 minutes by Zoom, edited into an introduction and a structured Q&A. Every subject is sent the piece for factual review before publication. One question is asked of every subject in the series: what does the West most misunderstand about yoga, and what does it most often get right?",
-      "The first interview is being approached. The series has no fixed end.",
+      "Yoga is the single largest cultural export India has made. Outside India, it is taught in studios in 195 countries, practised by tens of millions, and substantially reinterpreted by a tradition of Western teachers — some of whom have spent decades learning from Indian masters in Mysore, in Pune, in Rishikesh, in Bihar — and others of whom have not.",
+      "The Yoga Conversation is the Diaspora Dreams interview series with the teachers, scholars, and practitioners who carry the tradition forward outside India — Indian-born teachers running studios abroad, second-generation diaspora practitioners, Western teachers in named lineages, and the studio teachers who do the daily work in cities where most of the diaspora lives.",
+      "The conversations below are published. New interviews are being approached on the same terms — careful editing, factual review by the subject, and a recurring question we now ask each one: what does the West most misunderstand about yoga, and what does it most often get right?",
     ],
     desk: "yoga-spiritualism",
-    parts: [],
+    parts: [
+      {
+        number: 1,
+        title: "Carla Fernández — a yoga expert reflects",
+        href: "/article/questionnaire-for-carla-fernandez-for-diaspora-dream",
+        status: "published",
+      },
+      {
+        number: 2,
+        title: "Carla Natario on her yogic journey",
+        href: "/article/exclusive-interview-carla-natario-reflects-on-her-yogic-journey",
+        status: "published",
+      },
+      {
+        number: 3,
+        title: "Malin Loibner — insights from a youthful practitioner",
+        href: "/article/exploring-yoga-with-malin-loibner-insights-from-a-youthful-practitioner",
+        status: "published",
+      },
+      {
+        number: 4,
+        title: "Healing, conscious living, and transformational retreats",
+        href: "/article/healing-conscious-living-transformational-retreats",
+        status: "published",
+      },
+    ],
   },
 ];
 
