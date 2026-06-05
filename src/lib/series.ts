@@ -139,6 +139,27 @@ export function getSeriesBySlug(slug: string): Series | null {
 }
 
 /**
+ * Extract the article slug from a series part's href.
+ * Returns null if the part is not published or the href can't be parsed.
+ */
+export function partSlug(part: SeriesPart): string | null {
+  if (!part.href) return null;
+  const m = part.href.match(/^\/article\/([^/?#]+)/);
+  return m ? m[1] : null;
+}
+
+/**
+ * All published-part slugs across the given series. Convenience helper
+ * for batch-fetching hero images in one round-trip.
+ */
+export function publishedSlugsFor(series: Series): string[] {
+  return series.parts
+    .filter((p) => p.status === "published")
+    .map(partSlug)
+    .filter((s): s is string => s !== null);
+}
+
+/**
  * Find which series (if any) an article belongs to, given its href.
  * Returns the series + the specific part, plus prev/next siblings for
  * article-page navigation. Returns null if the article is not part of

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
-import { getSeriesBySlug, SERIES } from "@/lib/series";
+import { getSeriesBySlug, SERIES, publishedSlugsFor, partSlug } from "@/lib/series";
+import { getHeroImagesBySlugs } from "@/lib/db";
 import { DESK_NAMES, type DeskSlug } from "@/lib/desks";
 import { SITE_NAME } from "@/lib/site";
 
@@ -42,6 +43,14 @@ export default async function SeriesPage({
   const isRolling = total === 0;
   const deskName = DESK_NAMES[series.desk as DeskSlug] || series.desk;
 
+  // Pull hero images for every published part in one round-trip.
+  // Use the chronologically-first published part's hero as the series cover.
+  const heroMap = await getHeroImagesBySlugs(publishedSlugsFor(series));
+  const firstPublished = series.parts.find((p) => p.status === "published");
+  const coverImage = firstPublished
+    ? heroMap[partSlug(firstPublished) || ""] || null
+    : null;
+
   return (
     <article className="max-w-3xl mx-auto">
       <JsonLd
@@ -52,8 +61,16 @@ export default async function SeriesPage({
         ])}
       />
 
-      {/* Hero — magazine-cover treatment */}
+      {/* Hero — magazine-cover treatment, with optional cover image strip */}
       <header className="mb-10 border border-ink rounded-xl overflow-hidden">
+        {coverImage && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={coverImage}
+            alt={`${series.name} — series cover`}
+            className="w-full aspect-[21/9] object-cover"
+          />
+        )}
         <div className="bg-ink text-paper px-6 md:px-10 py-8 md:py-10">
           <div className="flex items-baseline justify-between flex-wrap gap-2 mb-3">
             <p className="font-sans-ui text-[10px] uppercase tracking-[0.25em] font-semibold text-paper/70">
@@ -124,27 +141,39 @@ export default async function SeriesPage({
           {series.parts.map((part) => {
             const isPublished = part.status === "published" && part.href;
             const partNumber = String(part.number).padStart(2, "0");
+            const slug = isPublished ? partSlug(part) : null;
+            const thumb = slug ? heroMap[slug] : null;
             return (
               <li key={part.number}>
                 {isPublished ? (
                   <Link
                     href={part.href!}
-                    className="group block border border-rule rounded-md px-5 py-4 hover:border-ink transition-colors"
+                    className="group block border border-rule rounded-md overflow-hidden hover:border-ink transition-colors"
                   >
-                    <div className="flex items-center gap-5">
-                      <span
-                        aria-hidden
-                        className="font-display font-black text-3xl tabular-nums w-12 text-accent flex-shrink-0"
-                      >
-                        {partNumber}
-                      </span>
-                      <div className="flex-1 min-w-0">
-                        <p className="font-display font-bold text-lg md:text-xl leading-tight text-ink group-hover:text-accent transition-colors">
-                          {part.title}
-                        </p>
-                        <p className="font-sans-ui text-xs text-neutral-500 mt-1 uppercase tracking-wider">
-                          Published · Read part {part.number} →
-                        </p>
+                    <div className="flex items-stretch gap-0">
+                      {thumb && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={thumb}
+                          alt=""
+                          className="w-24 md:w-32 aspect-square object-cover flex-shrink-0"
+                        />
+                      )}
+                      <div className="flex items-center gap-5 px-5 py-4 flex-1 min-w-0">
+                        <span
+                          aria-hidden
+                          className="font-display font-black text-3xl tabular-nums w-12 text-accent flex-shrink-0"
+                        >
+                          {partNumber}
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <p className="font-display font-bold text-lg md:text-xl leading-tight text-ink group-hover:text-accent transition-colors">
+                            {part.title}
+                          </p>
+                          <p className="font-sans-ui text-xs text-neutral-500 mt-1 uppercase tracking-wider">
+                            Published · Read part {part.number} →
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </Link>

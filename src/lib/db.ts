@@ -185,6 +185,28 @@ export function getAllInConversationArticles() {
   );
 }
 
+/**
+ * Batch-fetch hero images for a set of article slugs. Used by the series
+ * surfaces (homepage Series modules, series detail page) to show thumbnails
+ * alongside each part without one round-trip per part.
+ * Returns slug → hero_image_url (or null). Slugs not found are omitted.
+ */
+export async function getHeroImagesBySlugs(
+  slugs: string[]
+): Promise<Record<string, string | null>> {
+  if (slugs.length === 0) return {};
+  const placeholders = slugs.map(() => "?").join(",");
+  const rows = await many<{ slug: string; hero_image_url: string | null }>(
+    `SELECT slug, hero_image_url FROM articles WHERE slug IN (${placeholders})`,
+    slugs
+  );
+  const map: Record<string, string | null> = {};
+  for (const row of rows) {
+    map[row.slug] = row.hero_image_url;
+  }
+  return map;
+}
+
 export function getArticlesByDesk(desk: string, limit = 20) {
   return many<ArticleWithAuthor>(
     `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.desk = ? ORDER BY a.published_at DESC LIMIT ?`,
