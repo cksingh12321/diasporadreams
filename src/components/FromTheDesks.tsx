@@ -50,7 +50,7 @@ export function FromTheDesks({ articles }: { articles: ArticleWithAuthor[] }) {
             <li key={desk.slug}>
               <Link
                 href={`/article/${article.slug}`}
-                className="group block border border-rule rounded-lg overflow-hidden h-full hover:border-ink transition-colors"
+                className="group block border border-rule rounded-lg overflow-hidden h-full hover:border-ink transition-colors flex flex-col"
               >
                 {/* Desk-colored header band — deploys the palette */}
                 <div className={`${meta.badgeBg} px-4 py-2.5 border-b border-rule`}>
@@ -60,7 +60,20 @@ export function FromTheDesks({ articles }: { articles: ArticleWithAuthor[] }) {
                     {desk.name}
                   </p>
                 </div>
-                <div className="bg-paper px-4 py-4 flex flex-col h-full">
+
+                {/* Hero image — 16:10, only when an image exists for the article */}
+                {article.hero_image_url && (
+                  <div className="overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={article.hero_image_url}
+                      alt=""
+                      className="w-full aspect-[16/10] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                )}
+
+                <div className="bg-paper px-4 py-4 flex flex-col flex-1">
                   <h3 className="font-display font-bold text-[16px] leading-[1.2] text-ink group-hover:text-accent transition-colors line-clamp-3 mb-3">
                     {article.title}
                   </h3>
