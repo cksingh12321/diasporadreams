@@ -101,6 +101,15 @@ export function getHomepageSeries(): Series | null {
   return SERIES[0] ?? null;
 }
 
+/**
+ * Other series surfaced on the homepage beneath the primary SeriesRail.
+ * Compact treatment — signals existence without competing with the
+ * primary anchor series.
+ */
+export function getOtherSeries(): Series[] {
+  return SERIES.slice(1);
+}
+
 export function getSeriesBySlug(slug: string): Series | null {
   return SERIES.find((s) => s.slug === slug) ?? null;
 }

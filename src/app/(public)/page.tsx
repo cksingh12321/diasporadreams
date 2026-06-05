@@ -9,6 +9,7 @@ import { NativeAdCard } from "@/components/NativeAdCard";
 import { PartnersRail } from "@/components/PartnersRail";
 import { EditorsNote } from "@/components/EditorsNote";
 import { SeriesRail } from "@/components/SeriesRail";
+import { OtherSeries } from "@/components/OtherSeries";
 import { PullQuote } from "@/components/PullQuote";
 import { FromTheDesks } from "@/components/FromTheDesks";
 import {
@@ -99,6 +100,9 @@ export default async function HomePage() {
 
       {/* Editorial series module — surfaces multi-part reference works */}
       <SeriesRail />
+
+      {/* Other series — compact 'Also from the publication' module */}
+      <OtherSeries />
 
       {/* From the desks — color-coded breadth module, latest piece per desk */}
       <FromTheDesks articles={perDesk} />
