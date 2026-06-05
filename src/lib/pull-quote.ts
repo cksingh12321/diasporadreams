@@ -18,7 +18,7 @@ export type PullQuote = {
 
 export const CURRENT_PULL_QUOTE: PullQuote = {
   quote:
-    "The pathways exist. They are well-defined. They are spread across four different schemes, two different examination systems, and a critical distinction — based on when the OCI card was issued — that splits the rule book in two.",
-  source: "The OCI's Guide to India · Part 2 — Premier Indian institutes",
-  href: "/article/oci-students-indian-institutes-iit-aiims-ashoka-jgu-2026-guide",
+    "The diaspora family that treats Indian tax as a once-a-year scramble in April pays in convenience and often in cash. The one that treats it as a year-round documentation regime does not.",
+  source: "The OCI's Guide to India · Part 3 — Tax for the OCI cardholder",
+  href: "/article/oci-tax-india-2026-guide",
 };
