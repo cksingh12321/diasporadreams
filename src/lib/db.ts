@@ -178,6 +178,13 @@ export function getAllSponsoredArticles() {
   );
 }
 
+/** Full archive of every In Conversation article — for /in-conversation page. */
+export function getAllInConversationArticles() {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_in_conversation = 1 ORDER BY a.published_at DESC`
+  );
+}
+
 export function getArticlesByDesk(desk: string, limit = 20) {
   return many<ArticleWithAuthor>(
     `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.desk = ? ORDER BY a.published_at DESC LIMIT ?`,

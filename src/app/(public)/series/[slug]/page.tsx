@@ -39,6 +39,7 @@ export default async function SeriesPage({
 
   const published = series.parts.filter((p) => p.status === "published").length;
   const total = series.parts.length;
+  const isRolling = total === 0;
   const deskName = DESK_NAMES[series.desk as DeskSlug] || series.desk;
 
   return (
@@ -59,7 +60,9 @@ export default async function SeriesPage({
               A Diaspora Dreams series
             </p>
             <p className="font-sans-ui text-xs text-paper/60">
-              {published} of {total} published
+              {isRolling
+                ? "Launching soon"
+                : `${published} of ${total} published`}
             </p>
           </div>
           <h1 className="font-display font-black text-3xl md:text-5xl leading-[1.05]">
@@ -94,6 +97,29 @@ export default async function SeriesPage({
         <h2 className="font-display font-black text-2xl mb-6 rule-bottom pb-2">
           The series
         </h2>
+        {isRolling && (
+          <div className="border border-dashed border-rule rounded-md px-6 py-8 text-center bg-stone-50">
+            <p className="font-display font-bold text-lg text-neutral-700">
+              First conversation in progress.
+            </p>
+            <p className="mt-2 text-sm font-sans-ui text-neutral-500 max-w-md mx-auto leading-relaxed">
+              Interviews will appear here as they are completed.{" "}
+              {series.desk === "yoga-spiritualism" && (
+                <>
+                  If you are a teacher, scholar, or serious practitioner in the
+                  yoga tradition and would consider being interviewed, please{" "}
+                  <Link
+                    href="/contact"
+                    className="underline underline-offset-2 hover:text-accent"
+                  >
+                    get in touch
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
+          </div>
+        )}
         <ol className="space-y-4">
           {series.parts.map((part) => {
             const isPublished = part.status === "published" && part.href;

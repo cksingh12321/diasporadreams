@@ -76,6 +76,20 @@ export const SERIES: Series[] = [
       },
     ],
   },
+  {
+    slug: "the-yoga-conversation",
+    name: "The Yoga Conversation",
+    tagline:
+      "Diaspora Dreams interviews the teachers, scholars, and practitioners shaping how the yoga tradition lives outside India.",
+    description: [
+      "Yoga is the single largest cultural export India has made. Outside India, it is taught in studios in 195 countries, practised by tens of millions, sold by an industry worth tens of billions of dollars, and substantially reinterpreted by a tradition of Western teachers — some of whom have spent decades learning from Indian masters in Mysore, in Pune, in Rishikesh, in Bihar — and others of whom have not.",
+      "The Yoga Conversation is the Diaspora Dreams interview series with the teachers, scholars, and serious practitioners who carry the tradition forward outside India. We will sit with senior teachers in named lineages, with second-generation diaspora practitioners, with Indian-origin scholars at Western universities, with founders of yoga publications and teacher-training programmes, and with the studio teachers who do the daily work in cities where most of the diaspora lives.",
+      "Each conversation is roughly 45 minutes by Zoom, edited into an introduction and a structured Q&A. Every subject is sent the piece for factual review before publication. One question is asked of every subject in the series: what does the West most misunderstand about yoga, and what does it most often get right?",
+      "The first interview is being approached. The series has no fixed end.",
+    ],
+    desk: "yoga-spiritualism",
+    parts: [],
+  },
 ];
 
 /**

@@ -40,6 +40,7 @@ export default function SeriesIndexPage() {
         {SERIES.map((series) => {
           const published = series.parts.filter((p) => p.status === "published").length;
           const total = series.parts.length;
+          const isRolling = total === 0;
           return (
             <li key={series.slug}>
               <Link
@@ -52,7 +53,7 @@ export default function SeriesIndexPage() {
                       A Diaspora Dreams series
                     </p>
                     <p className="font-sans-ui text-xs text-paper/60">
-                      {published} of {total} published
+                      {isRolling ? "Launching soon" : `${published} of ${total} published`}
                     </p>
                   </div>
                   <h2 className="font-display font-black text-2xl md:text-3xl mt-2 leading-tight group-hover:text-accent transition-colors">

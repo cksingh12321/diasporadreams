@@ -103,14 +103,27 @@ export default async function HomePage() {
       {/* From the desks — color-coded breadth module, latest piece per desk */}
       <FromTheDesks articles={perDesk} />
 
-      {/* In Conversation */}
-      <section>
-        <div className="flex items-baseline justify-between border-b-2 border-ink pb-2 mb-6">
-          <h2 className="font-display font-black text-2xl">In Conversation</h2>
-          <Link href="/desk/interviews" className="eyebrow">All interviews →</Link>
+      {/* In Conversation — distinguished from Latest by italic display, bordered container */}
+      <section className="border-t-4 border-b border-ink py-8">
+        <div className="flex items-baseline justify-between flex-wrap gap-3 mb-6">
+          <div>
+            <p className="font-sans-ui text-[10px] uppercase tracking-[0.2em] font-semibold text-neutral-600">
+              The interview voice
+            </p>
+            <h2 className="font-display font-black text-3xl italic mt-1">In Conversation</h2>
+          </div>
+          <Link href="/in-conversation" className="eyebrow text-accent hover:text-ink">All interviews →</Link>
         </div>
         {conversations.length === 0 ? (
-          <p className="text-neutral-500 font-sans-ui">No interviews tagged yet.</p>
+          <p className="text-neutral-500 font-sans-ui italic">
+            Long-form interviews are in progress.{" "}
+            <Link
+              href="/series/the-yoga-conversation"
+              className="not-italic underline underline-offset-2 hover:text-accent"
+            >
+              See The Yoga Conversation series →
+            </Link>
+          </p>
         ) : (
           <div className="grid md:grid-cols-3 gap-8">
             {conversations.map((c) => (
