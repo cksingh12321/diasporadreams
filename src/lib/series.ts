@@ -40,7 +40,7 @@ export const SERIES: Series[] = [
     description: [
       "Most diaspora-facing journalism on India treats the country as a destination — a place to visit, a place a parent retired to, a place the next family wedding is in. The OCI cardholder's relationship with India is something else: a place where one can own property, send children to school, file tax returns, inherit assets, and eventually return to live. Each of those is a system, with its own rules, its own paperwork, its own pitfalls.",
       "This series is the Diaspora Dreams newsroom's attempt at one careful reference piece on each of the major OCI-India systems. Every part is reported from primary government sources, cross-checked against current practitioner guidance, and anchored by an annexure of citations a reader can follow. The standard is journalism, not advice — but the standard is rigorous, and the citations are real.",
-      "Five parts are planned. Three are published. The remaining two will follow over the coming months.",
+      "Five parts are planned. Four are published. The final part — the OCI's relocation guide — is in progress.",
     ],
     desk: "visas-law",
     parts: [
@@ -65,8 +65,8 @@ export const SERIES: Series[] = [
       {
         number: 4,
         title: "Inheritance, wills, and intergenerational transfer",
-        href: null,
-        status: "coming-soon",
+        href: "/article/oci-inheritance-wills-india-2026-guide",
+        status: "published",
       },
       {
         number: 5,

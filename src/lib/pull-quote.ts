@@ -18,7 +18,7 @@ export type PullQuote = {
 
 export const CURRENT_PULL_QUOTE: PullQuote = {
   quote:
-    "The diaspora family that treats Indian tax as a once-a-year scramble in April pays in convenience and often in cash. The one that treats it as a year-round documentation regime does not.",
-  source: "The OCI's Guide to India · Part 3 — Tax for the OCI cardholder",
-  href: "/article/oci-tax-india-2026-guide",
+    "Most diaspora families do not have these conversations until the funeral. By then the deceased's voice is no longer in the room, and what is left is paperwork, and grief, and a brother-in-law who has theories about what your father would have wanted.",
+  source: "The OCI's Guide to India · Part 4 — Inheritance, wills, and the OCI estate",
+  href: "/article/oci-inheritance-wills-india-2026-guide",
 };
