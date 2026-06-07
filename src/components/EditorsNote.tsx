@@ -18,24 +18,27 @@ export function EditorsNote() {
   return (
     <aside
       aria-label="Editor's note"
-      className="max-w-3xl mx-auto bg-stone-50 border-l-4 border-ink rounded-r-md px-6 py-5"
+      // Narrow margin-note treatment: pinned right on desktop, full width on mobile.
+      // Reads as 'editor's hand in the margin', not as a content block competing
+      // with the cover story for attention.
+      className="w-full md:w-[28rem] md:ml-auto bg-stone-50 border-l-4 border-ink rounded-r-md px-5 py-4"
     >
-      <div className="flex items-baseline justify-between flex-wrap gap-2 mb-3">
+      <div className="flex items-baseline justify-between flex-wrap gap-2 mb-2">
         <p className="font-sans-ui text-[10px] uppercase tracking-[0.2em] font-semibold text-ink">
           From the editor&apos;s desk
         </p>
-        <p className="font-sans-ui text-xs text-neutral-500 italic">
+        <p className="font-sans-ui text-[11px] text-neutral-500 italic">
           {note.effectiveDate}
         </p>
       </div>
 
-      <div className="font-serif-read text-[15px] leading-relaxed text-neutral-800 italic space-y-3">
+      <div className="font-serif-read text-[14px] leading-snug text-neutral-800 italic space-y-2">
         {note.paragraphs.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
       </div>
 
-      <p className="mt-4 font-sans-ui text-xs text-neutral-600 font-semibold">
+      <p className="mt-3 font-sans-ui text-[11px] text-neutral-600 font-semibold">
         {signature}
       </p>
     </aside>
