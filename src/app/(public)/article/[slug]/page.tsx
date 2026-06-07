@@ -187,7 +187,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <figure className="mb-10">
         {a.hero_image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={a.hero_image_url} alt={a.title} className="w-full max-h-[600px] object-cover" />
+          <img src={a.hero_image_url} alt={a.title} className="w-full max-h-[600px] object-cover object-top" />
         ) : (
           <PhotoFrame aspect="16/10" label="Hero Photo" />
         )}
