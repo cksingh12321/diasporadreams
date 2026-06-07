@@ -38,9 +38,9 @@ const article = {
   excerpt:
     "Indian study permits to Canada have collapsed from 188,715 in 2024 to 94,605 in 2025 — a 50 per cent drop in a single year. The approval rate for Indian applicants fell from 81 per cent to 28 per cent. Brampton's agent economy is folding; families in Punjab and Andhra are reassessing; the Canadian dream that Indian families spent two decades constructing is being quietly dismantled. This is what the data shows, and what it does not.",
   hero_image_url:
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Toronto%20Skyline%202015.JPG?width=1600",
+    "https://images.unsplash.com/photo-1618255630366-f402c45736f6?w=1600&q=80&auto=format&fit=crop",
   hero_caption:
-    "Toronto. For two decades it was the city Indian families taught their children to dream toward. The data is now telling a different story. Photo: Biha / Wikimedia Commons, CC BY-SA 4.0.",
+    "Trinity College at the University of Toronto. For two decades, U of T and its peers were the destinations the Indian middle class taught their children to aim at. Photo: Dora Dalberto / Unsplash.",
   body_md: `For a long time the story Indian families told each other about Canada was a simple one. Canada was the safer United States. It had universities you could get into, post-study work that actually translated into permanent residence, a city full of Punjabis where your son would not be alone, a healthcare system, snow you could complain about. It was the version of going abroad that did not require a lottery. By 2023, Canada was issuing more study permits to Indian students than the United States was issuing F-1 visas to them. The dream was working. The agents were running. The Brampton economy was Indian-funded. The story was clean.
 
 Two years later, the data tells a different story.
