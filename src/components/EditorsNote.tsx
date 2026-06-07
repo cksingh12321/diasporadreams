@@ -18,10 +18,10 @@ export function EditorsNote() {
   return (
     <aside
       aria-label="Editor's note"
-      // Narrow margin-note treatment: pinned right on desktop, full width on mobile.
-      // Reads as 'editor's hand in the margin', not as a content block competing
-      // with the cover story for attention.
-      className="w-full md:w-[28rem] md:ml-auto bg-stone-50 border-l-4 border-ink rounded-r-md px-5 py-4"
+      // Sits at the top of the Cover Story's right column on the homepage,
+      // immediately above the cover headline. The container constrains the
+      // width; the visual idiom is 'magazine editor's note above the lead'.
+      className="bg-stone-50 border-l-4 border-ink rounded-r-md px-5 py-4"
     >
       <div className="flex items-baseline justify-between flex-wrap gap-2 mb-2">
         <p className="font-sans-ui text-[10px] uppercase tracking-[0.2em] font-semibold text-ink">

@@ -42,10 +42,10 @@ export default async function HomePage() {
       {/* Trending now strip */}
       <TrendingStrip articles={trending} />
 
-      {/* Editor's note — voice signal before the lead piece */}
-      <EditorsNote />
-
-      {/* Cover story */}
+      {/* Cover story — Editor's note now sits at the top of the right column,
+          replacing what used to be an empty row above it. The cover image fills
+          the left, the editor's note + cover headline + excerpt stack on the
+          right. */}
       {cover ? (
         <section className="rule-bottom pb-10">
           <div className="grid md:grid-cols-12 gap-8 items-start">
@@ -60,6 +60,8 @@ export default async function HomePage() {
               </Link>
             </div>
             <div className="md:col-span-5">
+              <EditorsNote />
+              <div className="mt-6">
               <DeskBadge desk={cover.desk} prefix="The Cover Story ·" />
               <h2 className="font-display font-black text-4xl md:text-5xl leading-[1.05] mt-3 tracking-tight">
                 <Link href={`/article/${cover.slug}`} className="hover:text-accent">{cover.title}</Link>
@@ -85,6 +87,7 @@ export default async function HomePage() {
                   </>
                 )}
               </p>
+              </div>
             </div>
           </div>
         </section>
