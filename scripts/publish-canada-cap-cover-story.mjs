@@ -59,6 +59,11 @@ By the time 2025 numbers came in, the gap between policy and outcome had widened
 
 The cap had not so much trimmed Canadian intake as collapsed it. And the collapse was not evenly distributed.
 
+<figure>
+<img src="https://images.unsplash.com/photo-1613059488547-0fc691db5231?w=1400&q=80&auto=format&fit=crop" alt="Parliament Hill, Ottawa, under a clouded sky." />
+<figcaption>Parliament Hill, Ottawa. The 2024 student-permit cap was announced as a managed reduction. The application data that followed told a different story. Photo: Benoit Debaix / Unsplash.</figcaption>
+</figure>
+
 ## The approval rate that nobody is talking about
 
 The single most striking number in this story is the one that did not appear on the press release.
@@ -112,6 +117,11 @@ Migration markets do not stay still. When one corridor closes, others widen.
 The visible Indian-student pivot since the Canadian collapse has gone to four destinations, in roughly this order of growth.
 
 **The Republic of Ireland.** Indian-student numbers in Ireland have climbed from approximately 700 a decade ago to [over 9,000 today](/article/indian-students-ireland-9000-decade-growth-2026), a thirteen-fold increase. Ireland's English-language instruction, comparatively accessible visa policies, robust post-study work allowance, and growing tech-employment market in Dublin (Google, Meta, LinkedIn, Stripe) have made it the surprise winner of the post-cap European corridor. The 2026 GOI-IES scholarship cycle [opened in January](https://www.dfa.ie/our-role-policies/international-priorities/education/government-of-ireland-international-education-scholarships/).
+
+<figure>
+<img src="https://images.unsplash.com/photo-1651348317504-9513c52e155c?w=1400&q=80&auto=format&fit=crop" alt="The campanile at Trinity College Dublin against a bright sky." />
+<figcaption>The campanile at Trinity College Dublin. Indian-student numbers in Ireland have climbed from approximately 700 a decade ago to over 9,000 today — the surprise winner of the post-cap European corridor. Photo: Rubina Ajdary / Unsplash.</figcaption>
+</figure>
 
 **Germany.** The English-language masters market in Germany has, for the first time, become a real destination for Indian engineering students. The tuition-free public-university structure combined with the Blue Card pathway to EU permanent residence offers a math that, for the right candidate, beats Canada on cost and on PR prospects.
 
