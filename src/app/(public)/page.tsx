@@ -45,15 +45,17 @@ export default async function HomePage() {
       {/* Cover story — Editor's note now sits at the top of the right column,
           replacing what used to be an empty row above it. The cover image fills
           the left, the editor's note + cover headline + excerpt stack on the
-          right. */}
+          right. Grid uses default align-items: stretch (no items-start) so the
+          image column stretches to match the right column's height — no empty
+          band beneath the image. */}
       {cover ? (
         <section className="rule-bottom pb-10">
-          <div className="grid md:grid-cols-12 gap-8 items-start">
+          <div className="grid md:grid-cols-12 gap-8">
             <div className="md:col-span-7">
-              <Link href={`/article/${cover.slug}`} className="block">
+              <Link href={`/article/${cover.slug}`} className="block h-full">
                 {cover.hero_image_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={cover.hero_image_url} alt={cover.title} className="w-full aspect-[4/3] object-cover" />
+                  <img src={cover.hero_image_url} alt={cover.title} className="w-full h-full min-h-[320px] max-h-[700px] object-cover object-center" />
                 ) : (
                   <PhotoFrame aspect="4/3" label="Cover Photo" />
                 )}
