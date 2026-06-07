@@ -12,11 +12,13 @@ import { SeriesRail } from "@/components/SeriesRail";
 import { OtherSeries } from "@/components/OtherSeries";
 import { PullQuote } from "@/components/PullQuote";
 import { FromTheDesks } from "@/components/FromTheDesks";
+import { FoundersRollRail } from "@/components/FoundersRollRail";
 import {
   getCoverStory,
   getInConversation,
   getLatestArticles,
   getHallOfFameSlice,
+  getFoundersRoll,
   getSponsoredArticles,
   getLatestArticlePerDesk,
 } from "@/lib/db";
@@ -24,10 +26,11 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [cover, conversations, hof, trending, sponsored, perDesk] = await Promise.all([
+  const [cover, conversations, hof, foundersRoll, trending, sponsored, perDesk] = await Promise.all([
     getCoverStory(),
     getInConversation(3),
     getHallOfFameSlice(6),
+    getFoundersRoll(),
     getLatestArticles(4),
     getSponsoredArticles(3),
     getLatestArticlePerDesk(),
@@ -100,8 +103,16 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* Hall of Fame — horizontal rail, promoted high */}
+      {/* Hall of Fame — horizontal rail, promoted high.
+          When working Hall is populated, this rail leads with the
+          under-recognised cohort. Until then, the empty-state points
+          to the Founders' Roll below. */}
       <HallOfFameRail inductees={hof} />
+
+      {/* Founders' Roll — horizontal rail, archival treatment.
+          Sits below the Hall of Fame rail as the publication's
+          acknowledgement of universally-recognised diaspora figures. */}
+      <FoundersRollRail figures={foundersRoll} />
 
       {/* Editorial series module — surfaces multi-part reference works */}
       <SeriesRail />
