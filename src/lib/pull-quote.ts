@@ -18,7 +18,7 @@ export type PullQuote = {
 
 export const CURRENT_PULL_QUOTE: PullQuote = {
   quote:
-    "Most diaspora families do not have these conversations until the funeral. By then the deceased's voice is no longer in the room, and what is left is paperwork, and grief, and a brother-in-law who has theories about what your father would have wanted.",
-  source: "The OCI's Guide to India · Part 4 — Inheritance, wills, and the OCI estate",
-  href: "/article/oci-inheritance-wills-india-2026-guide",
+    "Canada is no longer the safer-than-the-United-States bet. It is, in approval-rate terms, harder than the United States. The dream that the 2010s constructed will need to be re-imagined for the conditions of the 2030s.",
+  source: "Cover · Canada, two years after the cap",
+  href: "/article/canada-international-student-cap-indian-students-2026-cover",
 };

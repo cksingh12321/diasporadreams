@@ -19,11 +19,11 @@ export type EditorsNote = {
 };
 
 export const CURRENT_NOTE: EditorsNote = {
-  effectiveDate: "June 2026",
+  effectiveDate: "5 June 2026",
   paragraphs: [
-    "This week on Diaspora Dreams we publish the fourth piece in our OCI's Guide to India — inheritance, wills, and the OCI estate. It is, for our money, the most consequential piece in the series so far: a will costs nothing to write and saves years; not writing one costs the family the time the OCI does not have. The piece joins the earlier reporting on property, the premier Indian institutes, and tax. One more is planned.",
-    "The Education desk has been renamed and reshaped — it now covers the three phases of the education-axis of diaspora life: where the diaspora comes from, where it studies, and where it returns. Pitches are open for first-person essays from diaspora students at foreign universities. The Yoga Conversation interview series continues — four conversations are published and we are approaching new subjects.",
-    "And the Diaspora Services pages are live — if the Government of India's systems are failing you, tell us. We use what readers send us to find stories.",
+    "Today's cover story is the piece we have been working on for several weeks: what actually happened to Indian-student migration to Canada in the two years since the federal cap. The numbers, restated: 188,715 study permits in 2024, 94,605 in 2025. An approval rate that fell from 81 per cent to 28 per cent. A migration corridor that Indian families spent two decades constructing, being quietly dismantled. The agents have not told the families yet. We have.",
+    "Also this week, the fourth piece in our OCI's Guide to India — inheritance, wills, and the OCI estate. The earlier pieces on property, the premier Indian institutes, and tax remain the most-read on the site. One more in the series is planned.",
+    "Pitches remain open for first-person essays from diaspora students at foreign universities. The Yoga Conversation interview series continues — four conversations are published and we are approaching new subjects. If the Government of India's systems are failing you, the Diaspora Services grievances page is where to tell us. We use what readers send us to find stories.",
   ],
   signature: "— The Editor",
 };
