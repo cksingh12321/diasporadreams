@@ -239,6 +239,29 @@ const HofSchema = z.object({
   photo_url: z.string().optional().nullable(),
   display_order: z.coerce.number().default(0),
   slug: z.string().optional(),
+  category: z.string().optional().nullable(),
+  cohort_year: z
+    .union([z.string(), z.number()])
+    .optional()
+    .nullable()
+    .transform((v) => (v === "" || v == null ? null : Number(v))),
+  field: z.string().optional().nullable(),
+  citation: z.string().optional().nullable(),
+  birth_year: z
+    .union([z.string(), z.number()])
+    .optional()
+    .nullable()
+    .transform((v) => (v === "" || v == null ? null : Number(v))),
+  death_year: z
+    .union([z.string(), z.number()])
+    .optional()
+    .nullable()
+    .transform((v) => (v === "" || v == null ? null : Number(v))),
+  is_posthumous: z
+    .union([z.literal("on"), z.literal("off"), z.undefined()])
+    .optional()
+    .transform((v) => (v === "on" ? 1 : 0)),
+  related_article_slugs: z.string().optional().nullable(),
 });
 
 export async function saveHallOfFame(_prev: ActionState | undefined, formData: FormData): Promise<ActionState> {
@@ -259,10 +282,19 @@ export async function saveHallOfFame(_prev: ActionState | undefined, formData: F
           )
         : existing.slug;
     await run(
-      `UPDATE hall_of_fame SET name=?, slug=?, honorific=?, country=?, bio=?, photo_url=?, display_order=? WHERE id=?`,
+      `UPDATE hall_of_fame SET
+         name=?, slug=?, honorific=?, country=?, bio=?, photo_url=?, display_order=?,
+         category=?, cohort_year=?, is_posthumous=?, citation=?, field=?,
+         birth_year=?, death_year=?, related_article_slugs=?
+       WHERE id=?`,
       [
         data.name, slug, data.honorific || null, data.country || null,
-        data.bio || null, data.photo_url || null, data.display_order, data.id,
+        data.bio || null, data.photo_url || null, data.display_order,
+        data.category || null, data.cohort_year, data.is_posthumous,
+        data.citation || null, data.field || null,
+        data.birth_year, data.death_year,
+        data.related_article_slugs || null,
+        data.id,
       ]
     );
   } else {
@@ -270,10 +302,18 @@ export async function saveHallOfFame(_prev: ActionState | undefined, formData: F
       exists(`SELECT 1 FROM hall_of_fame WHERE slug = ?`, [s])
     );
     await run(
-      `INSERT INTO hall_of_fame (name, slug, honorific, country, bio, photo_url, display_order) VALUES (?,?,?,?,?,?,?)`,
+      `INSERT INTO hall_of_fame
+         (name, slug, honorific, country, bio, photo_url, display_order,
+          category, cohort_year, is_posthumous, citation, field,
+          birth_year, death_year, related_article_slugs)
+       VALUES (?,?,?,?,?,?,?, ?,?,?,?,?, ?,?,?)`,
       [
         data.name, slug, data.honorific || null, data.country || null,
         data.bio || null, data.photo_url || null, data.display_order,
+        data.category || null, data.cohort_year, data.is_posthumous,
+        data.citation || null, data.field || null,
+        data.birth_year, data.death_year,
+        data.related_article_slugs || null,
       ]
     );
   }

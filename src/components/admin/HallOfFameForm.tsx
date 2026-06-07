@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { saveHallOfFame } from "@/app/admin/actions";
 import { ImageUploader } from "./ImageUploader";
 import type { HallOfFame } from "@/lib/db";
+import { HOF_CATEGORIES } from "@/lib/hall-of-fame-categories";
 
 export function HallOfFameForm({ inductee }: { inductee?: HallOfFame }) {
   const [state, action, pending] = useActionState(saveHallOfFame, {});
@@ -64,13 +65,113 @@ export function HallOfFameForm({ inductee }: { inductee?: HallOfFame }) {
 
       <ImageUploader name="photo_url" defaultValue={inductee?.photo_url} label="Portrait" defaultAspect="1:1" />
 
+      {/* Editorial classification — determines whether this is in the working Hall or the Founders' Roll */}
+      <fieldset className="border border-rule rounded-md p-4 bg-stone-50">
+        <legend className="px-2 text-xs font-sans-ui font-semibold uppercase tracking-wider text-neutral-700">
+          Editorial classification
+        </legend>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <label className="block">
+            <span className="text-sm">Category</span>
+            <select
+              name="category"
+              defaultValue={inductee?.category || ""}
+              className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent bg-paper"
+            >
+              <option value="">— Select category —</option>
+              {HOF_CATEGORIES.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <span className="text-[11px] text-neutral-500 mt-1 block">
+              Founders&apos; Roll = static archive of universally-known names. Other categories = working Hall of Fame.
+            </span>
+          </label>
+          <label className="block">
+            <span className="text-sm">Cohort year <span className="text-neutral-500">(Hall of Fame only)</span></span>
+            <input
+              type="number"
+              name="cohort_year"
+              defaultValue={inductee?.cohort_year ?? ""}
+              placeholder="e.g. 2026"
+              className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent"
+            />
+          </label>
+        </div>
+
+        <div className="grid sm:grid-cols-3 gap-4 mt-4">
+          <label className="block">
+            <span className="text-sm">Field</span>
+            <input
+              name="field"
+              defaultValue={inductee?.field || ""}
+              placeholder="e.g. Surgeon, Poet, Organiser"
+              className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent"
+            />
+          </label>
+          <label className="block">
+            <span className="text-sm">Born</span>
+            <input
+              type="number"
+              name="birth_year"
+              defaultValue={inductee?.birth_year ?? ""}
+              placeholder="e.g. 1948"
+              className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent"
+            />
+          </label>
+          <label className="block">
+            <span className="text-sm">Died <span className="text-neutral-500">(if posthumous)</span></span>
+            <input
+              type="number"
+              name="death_year"
+              defaultValue={inductee?.death_year ?? ""}
+              placeholder="e.g. 2017"
+              className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent"
+            />
+          </label>
+        </div>
+
+        <label className="inline-flex items-center gap-2 mt-4">
+          <input
+            type="checkbox"
+            name="is_posthumous"
+            defaultChecked={!!inductee?.is_posthumous}
+            className="accent-accent"
+          />
+          <span className="text-sm">Posthumous induction</span>
+        </label>
+      </fieldset>
+
       <label className="block">
-        <span className="text-sm">Biography (Markdown)</span>
+        <span className="text-sm">Citation (Markdown) <span className="text-neutral-500">— the editorial argument for inclusion. 400–600 words.</span></span>
+        <textarea
+          name="citation"
+          defaultValue={inductee?.citation || ""}
+          rows={12}
+          placeholder="Make the case. Why are they here. Why now. What no other publication has said about them."
+          className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent font-mono text-sm"
+        />
+      </label>
+
+      <label className="block">
+        <span className="text-sm">Biography (Markdown) <span className="text-neutral-500">— optional, used as fallback when no citation</span></span>
         <textarea
           name="bio"
           defaultValue={inductee?.bio || ""}
-          rows={12}
+          rows={6}
           className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent font-mono text-sm"
+        />
+      </label>
+
+      <label className="block">
+        <span className="text-sm">Related article slugs <span className="text-neutral-500">(comma-separated, optional)</span></span>
+        <input
+          name="related_article_slugs"
+          defaultValue={inductee?.related_article_slugs || ""}
+          placeholder="oci-property-rights-india-2026-guide, …"
+          className="mt-1 w-full border border-rule px-3 py-2 outline-none focus:border-accent font-mono text-xs"
         />
       </label>
 

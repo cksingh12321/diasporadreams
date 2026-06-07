@@ -70,7 +70,15 @@ const ddl: string[] = [
     bio TEXT,
     photo_url TEXT,
     inducted_at TEXT DEFAULT CURRENT_TIMESTAMP,
-    display_order INTEGER NOT NULL DEFAULT 0
+    display_order INTEGER NOT NULL DEFAULT 0,
+    category TEXT,
+    cohort_year INTEGER,
+    is_posthumous INTEGER NOT NULL DEFAULT 0,
+    citation TEXT,
+    field TEXT,
+    birth_year INTEGER,
+    death_year INTEGER,
+    related_article_slugs TEXT
   )`,
 
   `CREATE TABLE IF NOT EXISTS users (

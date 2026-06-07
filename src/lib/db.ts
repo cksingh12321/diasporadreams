@@ -102,6 +102,14 @@ export type HallOfFame = {
   photo_url: string | null;
   inducted_at: string;
   display_order: number;
+  category: string | null;
+  cohort_year: number | null;
+  is_posthumous: number;
+  citation: string | null;
+  field: string | null;
+  birth_year: number | null;
+  death_year: number | null;
+  related_article_slugs: string | null;
 };
 
 export type AdminUser = {
@@ -281,9 +289,46 @@ export function getAllHallOfFame() {
   return many<HallOfFame>(`SELECT * FROM hall_of_fame ORDER BY display_order ASC, name ASC`);
 }
 
+/** Working Hall of Fame inductees — excludes the static Founders' Roll. */
+export function getWorkingHallOfFame() {
+  return many<HallOfFame>(
+    `SELECT * FROM hall_of_fame
+     WHERE category IS NULL OR category != 'founders-roll'
+     ORDER BY cohort_year DESC, display_order ASC, name ASC`
+  );
+}
+
+/** Founders' Roll only — the static archive of universally-known names. */
+export function getFoundersRoll() {
+  return many<HallOfFame>(
+    `SELECT * FROM hall_of_fame
+     WHERE category = 'founders-roll'
+     ORDER BY display_order ASC, name ASC`
+  );
+}
+
+/** All inductees in a given cohort year — for the Class of X feature. */
+export function getHallOfFameClass(year: number) {
+  return many<HallOfFame>(
+    `SELECT * FROM hall_of_fame
+     WHERE cohort_year = ?
+     ORDER BY display_order ASC, name ASC`,
+    [year]
+  );
+}
+
+/**
+ * Slice for the homepage horizontal rail — shows the working Hall of Fame
+ * (annual cohorts of under-recognised inductees), not the Founders' Roll.
+ * The Founders' Roll is a separate archival product surfaced from the
+ * /hall-of-fame index page, not from the homepage rail.
+ */
 export function getHallOfFameSlice(limit = 6) {
   return many<HallOfFame>(
-    `SELECT * FROM hall_of_fame ORDER BY display_order ASC, name ASC LIMIT ?`,
+    `SELECT * FROM hall_of_fame
+     WHERE category IS NULL OR category != 'founders-roll'
+     ORDER BY cohort_year DESC, display_order ASC, name ASC
+     LIMIT ?`,
     [limit]
   );
 }

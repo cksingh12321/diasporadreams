@@ -5,6 +5,7 @@ import { getHallOfFameBySlug } from "@/lib/db";
 import { renderMarkdown } from "@/lib/markdown";
 import { JsonLd } from "@/components/JsonLd";
 import { personLd, breadcrumbLd } from "@/lib/jsonld";
+import { HOF_CATEGORY_BY_SLUG, type HallOfFameCategory } from "@/lib/hall-of-fame-categories";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!h) return {};
   return {
     title: `${h.name} — Hall of Fame`,
-    description: h.bio || `${h.name} — Hall of Fame inductee on Diasporadream`,
+    description: h.citation || h.bio || `${h.name} — Hall of Fame inductee on Diaspora Dreams`,
     alternates: { canonical: `/hall-of-fame/${h.slug}` },
   };
 }
@@ -23,59 +24,105 @@ export default async function HallOfFameDetail({ params }: { params: Promise<{ s
   const { slug } = await params;
   const h = await getHallOfFameBySlug(slug);
   if (!h) notFound();
+
+  const catMeta = h.category ? HOF_CATEGORY_BY_SLUG[h.category as HallOfFameCategory] : null;
+  const isFoundersRoll = h.category === "founders-roll";
+  const citationHtml = h.citation ? renderMarkdown(h.citation) : "";
   const bioHtml = h.bio ? renderMarkdown(h.bio) : "";
+  const chronology = [h.birth_year, h.death_year]
+    .filter((y): y is number => typeof y === "number")
+    .join(" – ");
+  const parentCrumb = isFoundersRoll
+    ? { name: "Founders' Roll", url: "/hall-of-fame/founders-roll" }
+    : { name: "Hall of Fame", url: "/hall-of-fame" };
 
   return (
-    <article className="max-w-prose mx-auto">
+    <article className="max-w-3xl mx-auto">
       <JsonLd
         data={[
           personLd(h, "hall-of-fame"),
           breadcrumbLd([
             { name: "Home", url: "/" },
-            { name: "Hall of Fame", url: "/hall-of-fame" },
+            parentCrumb,
             { name: h.name, url: `/hall-of-fame/${h.slug}` },
           ]),
         ]}
       />
-      <p className="eyebrow text-center">
-        <Link href="/hall-of-fame" className="hover:text-accent">Hall of Fame</Link>
-      </p>
-      <h1 className="font-display font-black text-5xl text-center mt-2">{h.name}</h1>
-      <p className="text-center text-sm font-sans-ui text-neutral-600 mt-2">
-        {[h.honorific, h.country].filter(Boolean).join(" · ")}
-      </p>
-      <div className="flex justify-center my-8">
-        {h.photo_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={h.photo_url} alt={h.name} className="w-48 h-48 object-cover rounded-full" />
-        ) : (
-          <div
-            className="w-48 h-48 rounded-full bg-[#f1ece0] border border-rule flex items-center justify-center"
-            aria-label="Portrait placeholder"
-            role="img"
-          >
-            <div className="text-center">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1"
-                className="w-10 h-10 mx-auto text-neutral-400"
-              >
-                <circle cx="12" cy="9" r="3.5" />
-                <path d="M5 20c1-3.5 4-5 7-5s6 1.5 7 5" />
-              </svg>
-              <p className="eyebrow mt-1 text-neutral-400">Portrait</p>
-            </div>
+
+      {/* Plaque-style header — dark band, big portrait, citation below */}
+      <div className={`rounded-xl overflow-hidden mb-8 ${isFoundersRoll ? "border border-stone-200" : "border border-ink"}`}>
+        <div className={`px-6 md:px-10 py-5 ${isFoundersRoll ? "bg-stone-100 text-stone-700" : "bg-ink text-paper"}`}>
+          <div className="flex items-baseline justify-between flex-wrap gap-2">
+            <p className={`font-sans-ui text-[10px] uppercase tracking-[0.22em] font-semibold ${isFoundersRoll ? "text-stone-600" : "text-paper/70"}`}>
+              <Link href={parentCrumb.url} className="hover:underline">
+                {parentCrumb.name}
+              </Link>
+              {catMeta && !isFoundersRoll && <> · {catMeta.shortName}</>}
+              {h.cohort_year && !isFoundersRoll && <> · Class of {h.cohort_year}</>}
+            </p>
+            {chronology && (
+              <p className={`font-sans-ui text-xs ${isFoundersRoll ? "text-stone-500" : "text-paper/60"} italic`}>
+                {chronology}
+              </p>
+            )}
           </div>
-        )}
+        </div>
+
+        <div className={`${isFoundersRoll ? "bg-stone-50" : "bg-paper"} px-6 md:px-10 py-8 md:py-10 text-center`}>
+          {h.photo_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={h.photo_url}
+              alt={h.name}
+              className="w-48 h-48 md:w-56 md:h-56 object-cover object-top rounded-full mx-auto border border-rule"
+            />
+          ) : (
+            <div className="w-48 h-48 md:w-56 md:h-56 rounded-full bg-[#f1ece0] border border-rule flex items-center justify-center mx-auto font-display text-7xl text-neutral-400">
+              {h.name.charAt(0)}
+            </div>
+          )}
+          <h1 className="font-display font-black text-4xl md:text-5xl mt-5 leading-[1.05]">
+            {h.honorific && <span className="font-sans-ui text-sm font-semibold text-neutral-500 block mb-1">{h.honorific}</span>}
+            {h.name}
+          </h1>
+          {(h.field || h.country) && (
+            <p className="mt-3 text-sm font-sans-ui text-neutral-600">
+              {[h.field, h.country].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </div>
       </div>
-      {bioHtml ? (
-        <div className="prose-article mt-8" dangerouslySetInnerHTML={{ __html: bioHtml }} />
+
+      {/* The citation — what makes the case */}
+      {citationHtml ? (
+        <div>
+          <h2 className="font-display font-bold text-xl mb-3 uppercase tracking-wider text-neutral-700">
+            Citation
+          </h2>
+          <div
+            className="prose-article font-serif-read"
+            dangerouslySetInnerHTML={{ __html: citationHtml }}
+          />
+        </div>
+      ) : bioHtml ? (
+        <div
+          className="prose-article font-serif-read"
+          dangerouslySetInnerHTML={{ __html: bioHtml }}
+        />
       ) : (
-        <p className="mt-8 text-center text-neutral-500 font-sans-ui">No biography on record yet.</p>
+        <p className="text-center text-neutral-500 font-sans-ui italic">
+          Citation forthcoming.
+        </p>
       )}
+
+      <div className="mt-12 pt-6 rule-top text-center">
+        <Link
+          href={parentCrumb.url}
+          className="font-sans-ui text-sm text-accent hover:text-ink"
+        >
+          ← Back to {parentCrumb.name}
+        </Link>
+      </div>
     </article>
   );
 }
