@@ -78,3 +78,26 @@ mark { background: #fef3a4; padding: 0 2px; }
 
 .rule-top { border-top: 1px solid theme("colors.rule"); }
 .rule-bottom { border-bottom: 1px solid theme("colors.rule"); }
+
+/* Marquee — single-line horizontal auto-scroll, used by the Founders'
+   Roll rail on the homepage. The animated track holds two copies of
+   the content; translateX(-50%) seamlessly returns to the start of
+   copy #2, which is identical to copy #1, producing an infinite loop
+   without a visible jump. */
+@keyframes marquee-x {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-x 80s linear infinite;
+  width: max-content;
+}
+/* Pause when the user hovers anywhere on the rail, so they can read
+   the names that are passing by. */
+.marquee-rail:hover .marquee-track {
+  animation-play-state: paused;
+}
+/* Respect reduced-motion preferences — show a static rail instead. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}

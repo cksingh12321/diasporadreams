@@ -6,14 +6,22 @@ import type { HallOfFame } from "@/lib/db";
  *
  * Visually distinct from the Hall of Fame rail (stone-toned, archival
  * feel) so the editorial separation between the two products is held
- * by the design as well as by the labelling. Same horizontal scroll
- * idiom on mobile, grid on desktop, so the rail behaves consistently
- * with the rest of the homepage's curated rails.
+ * by the design as well as by the labelling.
+ *
+ * Display idiom: single-line auto-scrolling marquee. The track holds
+ * two copies of the figures; CSS animates translateX(-50%), producing
+ * an infinite seamless loop. Hovering the rail pauses the animation
+ * so the reader can read names; users on prefers-reduced-motion get
+ * a static rail (handled in globals.css).
  *
  * Renders nothing if the Roll is empty.
  */
 export function FoundersRollRail({ figures }: { figures: HallOfFame[] }) {
   if (!figures.length) return null;
+
+  // Two copies of the figures so the translateX(-50%) animation lands
+  // back at the start of the loop without a visual jump.
+  const doubled = [...figures, ...figures];
 
   return (
     <section
@@ -29,7 +37,7 @@ export function FoundersRollRail({ figures }: { figures: HallOfFame[] }) {
             The Founders&apos; Roll
           </h2>
           <p className="font-sans-ui text-[11px] text-stone-600 mt-0.5 italic">
-            Figures of the diaspora whose recognition is already universal
+            Figures of the diaspora whose recognition is already universal · hover to pause
           </p>
         </div>
         <Link
@@ -40,39 +48,47 @@ export function FoundersRollRail({ figures }: { figures: HallOfFame[] }) {
         </Link>
       </div>
 
-      {/* Same horizontal-scroll-on-mobile, grid-on-desktop idiom as the
-          Hall of Fame rail, so behaviour is consistent across the homepage. */}
-      <ul className="grid grid-flow-col auto-cols-[55%] sm:auto-cols-[30%] md:grid-flow-row md:grid-cols-4 lg:grid-cols-8 gap-5 overflow-x-auto md:overflow-visible pb-2 snap-x snap-mandatory md:snap-none scroll-pl-4">
-        {figures.map((h) => (
-          <li key={h.id} className="snap-start">
-            <Link
-              href={`/hall-of-fame/${h.slug}`}
-              className="block group text-center"
+      {/* Single-line auto-scroll marquee. Overflow-hidden clips the off-screen
+          half of the loop; marquee-track animates translateX(-50%); the
+          duplicated children keep the loop seamless. */}
+      <div className="marquee-rail overflow-hidden">
+        <ul className="marquee-track flex items-start gap-6 pb-1">
+          {doubled.map((h, i) => (
+            <li
+              key={`${h.id}-${i}`}
+              className="shrink-0 w-[120px] text-center"
+              aria-hidden={i >= figures.length ? true : undefined}
             >
-              {h.photo_url ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={h.photo_url}
-                  alt={h.name}
-                  className="w-20 h-20 lg:w-24 lg:h-24 rounded-full object-cover object-top mx-auto border border-stone-300 group-hover:border-ink transition"
-                />
-              ) : (
-                <div className="w-20 h-20 lg:w-24 lg:h-24 rounded-full bg-stone-100 border border-stone-300 flex items-center justify-center mx-auto">
-                  <span className="font-display text-2xl text-neutral-400">
-                    {h.name.charAt(0)}
-                  </span>
-                </div>
-              )}
-              <p className="font-display font-bold mt-2 leading-tight text-sm group-hover:text-accent">
-                {h.name}
-              </p>
-              <p className="text-[10px] font-sans-ui text-stone-600 mt-0.5 leading-tight">
-                {h.field || h.country}
-              </p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+              <Link
+                href={`/hall-of-fame/${h.slug}`}
+                className="block group"
+                tabIndex={i >= figures.length ? -1 : undefined}
+              >
+                {h.photo_url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={h.photo_url}
+                    alt={h.name}
+                    className="w-20 h-20 rounded-full object-cover object-top mx-auto border border-stone-300 group-hover:border-ink transition"
+                  />
+                ) : (
+                  <div className="w-20 h-20 rounded-full bg-stone-100 border border-stone-300 flex items-center justify-center mx-auto">
+                    <span className="font-display text-2xl text-neutral-400">
+                      {h.name.charAt(0)}
+                    </span>
+                  </div>
+                )}
+                <p className="font-display font-bold mt-2 leading-tight text-sm group-hover:text-accent line-clamp-2">
+                  {h.name}
+                </p>
+                <p className="text-[10px] font-sans-ui text-stone-600 mt-0.5 leading-tight line-clamp-1">
+                  {h.field || h.country}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
