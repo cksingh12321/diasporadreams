@@ -35,29 +35,50 @@ export function Header() {
         </Link>
       </div>
       <nav className="rule-top rule-bottom bg-paper sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-        <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-1 gap-y-2 justify-center font-sans-ui text-sm">
-          {DESKS.map((d) => (
+        <div className="max-w-6xl mx-auto">
+          {/* Tabs row.
+              Mobile (default): single horizontal-scroll line — same idiom as
+                the Trending Strip and Founders' Roll, so users already know
+                to swipe. whitespace-nowrap keeps every pill on its own line.
+              Desktop (md+): wrap-and-centre, the original layout. */}
+          <div
+            className="
+              px-4 py-2.5 flex items-center gap-x-2 font-sans-ui text-sm
+              overflow-x-auto whitespace-nowrap
+              md:flex-wrap md:justify-center md:gap-x-1 md:gap-y-2 md:overflow-visible md:whitespace-normal
+              [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
+            "
+          >
+            {DESKS.map((d) => (
+              <Link
+                key={d.slug}
+                href={`/desk/${d.slug}`}
+                className="px-3 py-1 rounded-full hover:bg-ink hover:text-paper font-medium shrink-0"
+              >
+                {d.name}
+              </Link>
+            ))}
             <Link
-              key={d.slug}
-              href={`/desk/${d.slug}`}
-              className="px-3 py-1 rounded-full hover:bg-ink hover:text-paper font-medium"
+              href="/hall-of-fame"
+              className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper shrink-0"
             >
-              {d.name}
+              Hall of Fame
             </Link>
-          ))}
-          <Link
-            href="/hall-of-fame"
-            className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper"
-          >
-            Hall of Fame
-          </Link>
-          <Link
-            href="/services"
-            className="px-3 py-1 rounded-full font-semibold bg-ink text-paper hover:bg-accent"
-          >
-            Diaspora Services
-          </Link>
-          <SearchBox />
+            <Link
+              href="/services"
+              className="px-3 py-1 rounded-full font-semibold bg-ink text-paper hover:bg-accent shrink-0"
+            >
+              Diaspora Services
+            </Link>
+            {/* Search inline on desktop only — mobile gets its own row below */}
+            <div className="hidden md:block">
+              <SearchBox />
+            </div>
+          </div>
+          {/* Mobile-only search row */}
+          <div className="md:hidden border-t border-rule px-4 py-2 flex justify-center">
+            <SearchBox />
+          </div>
         </div>
       </nav>
     </header>
