@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DESKS } from "@/lib/desks";
 import { SearchBox } from "./SearchBox";
 import { SocialLinks } from "./SocialLinks";
+import { MobileNavMenu } from "./MobileNavMenu";
 import { SITE_TAGLINE } from "@/lib/site";
 
 export function Header() {
@@ -13,7 +14,13 @@ export function Header() {
           <SocialLinks size="sm" />
         </div>
       </div>
-      <div className="max-w-6xl mx-auto px-4 pt-6 pb-4 sm:pt-8 sm:pb-5 text-center">
+
+      {/* Masthead. On mobile the wordmark stays centred and the
+          hamburger is absolutely positioned in the top-right corner —
+          standard mobile pattern. Hamburger hidden at md+, where the
+          desktop nav rail below takes over. */}
+      <div className="relative max-w-6xl mx-auto px-4 pt-6 pb-4 sm:pt-8 sm:pb-5 text-center">
+        <MobileNavMenu />
         <Link href="/" className="inline-block group" aria-label="Diaspora Dreams — home">
           {/* Wordmark — sized for the viewport (375 → 640 → 768+) */}
           <h1 className="font-display font-black flex items-baseline justify-center gap-2 sm:gap-4 md:gap-8 leading-none">
@@ -34,51 +41,34 @@ export function Header() {
           </div>
         </Link>
       </div>
-      <nav className="rule-top rule-bottom bg-paper sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-        <div className="max-w-6xl mx-auto">
-          {/* Tabs row.
-              Mobile (default): single horizontal-scroll line — same idiom as
-                the Trending Strip and Founders' Roll, so users already know
-                to swipe. whitespace-nowrap keeps every pill on its own line.
-              Desktop (md+): wrap-and-centre, the original layout. */}
-          <div
-            className="
-              px-4 py-2.5 flex items-center gap-x-2 font-sans-ui text-sm
-              overflow-x-auto whitespace-nowrap
-              md:flex-wrap md:justify-center md:gap-x-1 md:gap-y-2 md:overflow-visible md:whitespace-normal
-              [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
-            "
+
+      {/* Desktop nav rail. Hidden on mobile (replaced by MobileNavMenu).
+          On desktop, the original wrap-and-centre layout with all tabs
+          and the inline search. */}
+      <nav className="hidden md:block rule-top rule-bottom bg-paper sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
+        <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-1 gap-y-2 justify-center font-sans-ui text-sm">
+          {DESKS.map((d) => (
+            <Link
+              key={d.slug}
+              href={`/desk/${d.slug}`}
+              className="px-3 py-1 rounded-full hover:bg-ink hover:text-paper font-medium"
+            >
+              {d.name}
+            </Link>
+          ))}
+          <Link
+            href="/hall-of-fame"
+            className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper"
           >
-            {DESKS.map((d) => (
-              <Link
-                key={d.slug}
-                href={`/desk/${d.slug}`}
-                className="px-3 py-1 rounded-full hover:bg-ink hover:text-paper font-medium shrink-0"
-              >
-                {d.name}
-              </Link>
-            ))}
-            <Link
-              href="/hall-of-fame"
-              className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper shrink-0"
-            >
-              Hall of Fame
-            </Link>
-            <Link
-              href="/services"
-              className="px-3 py-1 rounded-full font-semibold bg-ink text-paper hover:bg-accent shrink-0"
-            >
-              Diaspora Services
-            </Link>
-            {/* Search inline on desktop only — mobile gets its own row below */}
-            <div className="hidden md:block">
-              <SearchBox />
-            </div>
-          </div>
-          {/* Mobile-only search row */}
-          <div className="md:hidden border-t border-rule px-4 py-2 flex justify-center">
-            <SearchBox />
-          </div>
+            Hall of Fame
+          </Link>
+          <Link
+            href="/services"
+            className="px-3 py-1 rounded-full font-semibold bg-ink text-paper hover:bg-accent"
+          >
+            Diaspora Services
+          </Link>
+          <SearchBox />
         </div>
       </nav>
     </header>
