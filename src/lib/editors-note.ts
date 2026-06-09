@@ -19,9 +19,9 @@ export type EditorsNote = {
 };
 
 export const CURRENT_NOTE: EditorsNote = {
-  effectiveDate: "5 June 2026",
+  effectiveDate: "9 June 2026",
   paragraphs: [
-    "Today's cover: what happened to Indian-student migration to Canada in the two years since the federal cap. The agents have not told the families yet. We have.",
+    "Today the OCI's Guide to India is complete. Five parts: property, premier institutes, tax, inheritance, and — published today — the return. The one most diaspora families would benefit from reading the year before they buy the ticket.",
   ],
   signature: "— The Editor",
 };

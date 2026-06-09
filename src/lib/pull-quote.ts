@@ -18,7 +18,7 @@ export type PullQuote = {
 
 export const CURRENT_PULL_QUOTE: PullQuote = {
   quote:
-    "Canada is no longer the safer-than-the-United-States bet. It is, in approval-rate terms, harder than the United States. The dream that the 2010s constructed will need to be re-imagined for the conditions of the 2030s.",
-  source: "Cover · Canada, two years after the cap",
-  href: "/article/canada-international-student-cap-indian-students-2026-cover",
+    "It is not arrival. It is something like return — a word the English language uses thinly. The diaspora has its own word for it; everyone uses a different one.",
+  source: "The OCI's Guide to India · Part 5 — Returning to India",
+  href: "/article/oci-returning-to-india-2026-guide",
 };
