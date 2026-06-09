@@ -52,6 +52,11 @@ It is on the table now. Indian government estimates put returning NRIs at roughl
 
 The plane is the easy part. The actual return runs through tax-residency arithmetic, customs paperwork at Nhava Sheva, banking accounts that have to be redesignated on a clock, and a hundred small adjustments nobody warns you about. This is the fifth and final piece in [our OCI's Guide to India series](/series/ocis-guide-to-india). It is the one most diaspora families would benefit from reading the year before they buy the ticket.
 
+<figure>
+<img src="https://images.unsplash.com/photo-1727806211602-e8aef6df3f04?w=1400&q=80&auto=format&fit=crop" alt="Travellers walking through the concourse of Indira Gandhi International Airport, New Delhi." />
+<figcaption>Indira Gandhi International Airport, New Delhi. The arrival hall a returning OCI walks through is the same physical room a first-time tourist does — but the family carrying the boarding passes is, for the next decade, going to be doing something fundamentally different. Photo: Zoshua Colah / Unsplash.</figcaption>
+</figure>
+
 ## The 60-day window that decides your tax life
 
 The single most consequential calculation in the return is the tax-residency one. It runs on two thresholds — the 182-day rule and the 60-day-plus-365-in-four-years rule — and the difference between landing in March versus landing in October can be lakhs of rupees.
@@ -92,6 +97,11 @@ The headline numbers:
 - **Duty-free allowance for personal and household effects: ₹7.5 lakh** (up from ₹5 lakh, effective 2026). Applies to returnees who have stayed abroad for two years or more.
 - **For shorter stays:** the standard baggage allowance applies — ₹50,000 for general passengers, with reductions and category-specific entitlements depending on origin country and length of stay.
 - **A named list of high-value items** — air conditioners, refrigerators, washing machines, deep freezers, computers, music systems, electric/microwave ovens, dishwashers, kitchen appliances — qualifies for **concessional 15 per cent customs duty** instead of the standard 38.5 per cent baggage rate, when imported as part of a Transfer of Residence shipment.
+
+<figure>
+<img src="https://images.unsplash.com/photo-1634638023542-ece6e86710ec?w=1400&q=80&auto=format&fit=crop" alt="A container ship in a harbour with stacked containers and a city skyline in the background." />
+<figcaption>A container terminal. The diaspora's household — twenty-three years of one of them, in the typical case — clears customs at the cargo port, not at the passenger airport. Photo: Mika Baumeister / Unsplash.</figcaption>
+</figure>
 
 The ToR is a **one-shot lifetime entitlement** — you can use it once. The goods must be the passenger's bona fide used household items, not commercial stock. You must have stayed abroad for the qualifying period. The shipment must arrive within a 30-day pre-arrival or post-arrival window relative to your physical return.
 
