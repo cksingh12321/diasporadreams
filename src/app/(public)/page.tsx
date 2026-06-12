@@ -69,20 +69,20 @@ export default async function HomePage() {
       {/* Trending now strip */}
       <TrendingStrip articles={trending} />
 
-      {/* Cover story — Editor's note now sits at the top of the right column,
-          replacing what used to be an empty row above it. The cover image fills
-          the left, the editor's note + cover headline + excerpt stack on the
-          right. Grid uses default align-items: stretch (no items-start) so the
-          image column stretches to match the right column's height — no empty
-          band beneath the image. */}
+      {/* Cover story — Editor's note sits at the top of the right column.
+          The cover image keeps a fixed 4:3 aspect ratio (object-cover, centred)
+          so it renders at a consistent, non-distorted crop regardless of the
+          source photo's orientation. items-start lets each column take its
+          natural height; at this width 4:3 roughly matches the text column,
+          so there's no awkward gap and the image is never stretched-and-cut. */}
       {cover ? (
         <section className="rule-bottom pb-10">
-          <div className="grid md:grid-cols-12 gap-8">
+          <div className="grid md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-7">
-              <Link href={`/article/${cover.slug}`} className="block h-full">
+              <Link href={`/article/${cover.slug}`} className="block">
                 {cover.hero_image_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={cover.hero_image_url} alt={cover.title} className="w-full h-full min-h-[320px] max-h-[700px] object-cover object-center" />
+                  <img src={cover.hero_image_url} alt={cover.title} className="w-full aspect-[4/3] object-cover object-center rounded-sm" />
                 ) : (
                   <PhotoFrame aspect="4/3" label="Cover Photo" />
                 )}
