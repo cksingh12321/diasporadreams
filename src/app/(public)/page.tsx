@@ -79,13 +79,27 @@ export default async function HomePage() {
         <section className="rule-bottom pb-10">
           <div className="grid md:grid-cols-12 gap-8 items-start">
             <div className="md:col-span-7">
-              <Link href={`/article/${cover.slug}`} className="block">
+              <Link href={`/article/${cover.slug}`} className="block group">
                 {cover.hero_image_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={cover.hero_image_url} alt={cover.title} className="w-full aspect-[4/3] object-cover object-center rounded-sm" />
                 ) : (
                   <PhotoFrame aspect="4/3" label="Cover Photo" />
                 )}
+              </Link>
+              {/* Caption + read CTA below the image — fills the column to
+                  match the right-hand text height and credits the photo. */}
+              {cover.hero_caption && (
+                <p className="mt-3 text-sm font-sans-ui text-neutral-500 leading-relaxed">
+                  {cover.hero_caption}
+                </p>
+              )}
+              <Link
+                href={`/article/${cover.slug}`}
+                className="mt-4 inline-flex items-center gap-2 font-sans-ui text-sm font-semibold text-accent hover:text-ink transition-colors"
+              >
+                Read the cover story
+                <span aria-hidden>→</span>
               </Link>
             </div>
             <div className="md:col-span-5">
