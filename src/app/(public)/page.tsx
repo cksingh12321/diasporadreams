@@ -5,7 +5,7 @@ import { NewsletterBanner } from "@/components/NewsletterSignup";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { TrendingStrip } from "@/components/TrendingStrip";
 import { DeskBadge } from "@/components/DeskBadge";
-import { NativeAdCard } from "@/components/NativeAdCard";
+import { SeriesPromoCard } from "@/components/ArticlePromos";
 import { PartnersRail } from "@/components/PartnersRail";
 import { EditorsNote } from "@/components/EditorsNote";
 import { SeriesRail } from "@/components/SeriesRail";
@@ -188,13 +188,13 @@ export default async function HomePage() {
             {/* Pull quote — magazine-style interstitial */}
             <PullQuote />
 
-            {/* Row 3: 2 cards + native ad */}
+            {/* Row 3: 2 cards + series promo card (was a native ad slot) */}
             {latest.slice(6, 8).length > 0 && (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
                 {latest.slice(6, 8).map((a) => (
                   <ArticleCard key={a.id} a={a} size="medium" />
                 ))}
-                <NativeAdCard />
+                <SeriesPromoCard />
               </div>
             )}
 

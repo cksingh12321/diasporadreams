@@ -130,3 +130,44 @@ export function NewsletterMini({ source = "footer" }: { source?: string }) {
     </div>
   );
 }
+
+/**
+ * Compact inline newsletter form — a single email field + button on one
+ * row. Used inside the mid-article InlineNewsletterCTA. No heading of its
+ * own; the surrounding block supplies the copy.
+ */
+export function InlineNewsletter({ source = "article-inline" }: { source?: string }) {
+  const [state, action, pending] = useActionState(subscribeNewsletter, initial);
+
+  if (state.ok) {
+    return (
+      <p className="text-sm text-accent font-semibold font-sans-ui">{state.message}</p>
+    );
+  }
+
+  return (
+    <form action={action} className="font-sans-ui">
+      <input type="hidden" name="source" value={source} />
+      {/* honeypot */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      <div className="flex gap-2">
+        <input
+          type="email"
+          name="email"
+          required
+          placeholder="you@somewhere.com"
+          autoComplete="email"
+          className="flex-1 bg-paper border border-rule px-3 py-2 outline-none focus:border-accent text-sm rounded-md"
+        />
+        <button
+          type="submit"
+          disabled={pending}
+          className="bg-ink text-paper px-4 py-2 hover:bg-accent disabled:opacity-60 text-sm font-semibold rounded-md whitespace-nowrap"
+        >
+          {pending ? "…" : "Subscribe →"}
+        </button>
+      </div>
+      {state.error && <p className="mt-1 text-xs text-accent">{state.error}</p>}
+    </form>
+  );
+}

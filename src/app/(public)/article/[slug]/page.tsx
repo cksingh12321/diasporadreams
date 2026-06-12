@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { articleLd, breadcrumbLd } from "@/lib/jsonld";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PhotoFrame } from "@/components/PhotoFrame";
-import { AdSlot } from "@/components/AdSlot";
+import { InlineNewsletterCTA, InlineCommissionCTA } from "@/components/ArticlePromos";
 import { splitAfterParagraph } from "@/lib/split-html";
 import { DESK_NAMES, type DeskSlug } from "@/lib/desks";
 import { absoluteUrl } from "@/lib/site";
@@ -203,7 +203,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       {bodyBottom && (
         <div className="max-w-prose mx-auto">
-          <AdSlot size="mpu" />
+          <InlineNewsletterCTA />
         </div>
       )}
 
@@ -239,10 +239,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </aside>
       )}
 
-      <div className="max-w-prose mx-auto mt-10">
-        <div className="sm:hidden"><AdSlot size="mobile-banner" /></div>
-        <div className="hidden sm:block"><AdSlot size="leaderboard" /></div>
-      </div>
+      {/* Commission CTA replaces the bottom-of-article ad band. A single
+          commission funds a month of operation at this stage — worth more
+          than any display unit. Hidden on sponsored (paid) posts. */}
+      {!sponsored && (
+        <div className="max-w-prose mx-auto">
+          <InlineCommissionCTA />
+        </div>
+      )}
 
       {gallery.length > 0 && (
         <section className="mt-14 max-w-5xl mx-auto">
