@@ -5,7 +5,6 @@ import { NewsletterBanner } from "@/components/NewsletterSignup";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { TrendingStrip } from "@/components/TrendingStrip";
 import { DeskBadge } from "@/components/DeskBadge";
-import { SeriesPromoCard } from "@/components/ArticlePromos";
 import { PartnersRail } from "@/components/PartnersRail";
 import { EditorsNote } from "@/components/EditorsNote";
 import { SeriesRail } from "@/components/SeriesRail";
@@ -213,20 +212,20 @@ export default async function HomePage() {
             {/* Pull quote — magazine-style interstitial */}
             <PullQuote />
 
-            {/* Row 3: 2 cards + series promo card (was a native ad slot) */}
-            {latest.slice(6, 8).length > 0 && (
+            {/* Row 3: 3 medium cards (previously held a SeriesPromoCard that
+                duplicated the OCI's Guide already shown in the SeriesRail) */}
+            {latest.slice(6, 9).length > 0 && (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
-                {latest.slice(6, 8).map((a) => (
+                {latest.slice(6, 9).map((a) => (
                   <ArticleCard key={a.id} a={a} size="medium" />
                 ))}
-                <SeriesPromoCard />
               </div>
             )}
 
             {/* Row 4: remaining cards */}
-            {latest.slice(8).length > 0 && (
+            {latest.slice(9).length > 0 && (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
-                {latest.slice(8).map((a) => (
+                {latest.slice(9).map((a) => (
                   <ArticleCard key={a.id} a={a} size="medium" />
                 ))}
               </div>
