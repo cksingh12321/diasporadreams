@@ -153,9 +153,6 @@ export default async function HomePage() {
         )}
       </section>
 
-      {/* Newsletter — elevated to mid-page, where engaged readers still are */}
-      <NewsletterBanner source="homepage" />
-
       {/* Latest — magazine-style mixed grid (replaced uniform 3-column) */}
       <section>
         <div className="flex items-baseline justify-between border-b-2 border-ink pb-2 mb-8">
@@ -215,6 +212,11 @@ export default async function HomePage() {
 
       {/* From our partners — sponsored articles, below all editorial sections */}
       <PartnersRail articles={sponsored} />
+
+      {/* Newsletter — sits right above the Work-with-us band so the closing
+          stretch of the homepage reads: editorial flow → partners → newsletter
+          → commercial CTA. */}
+      <NewsletterBanner source="homepage" />
 
       {/* Commission with us — visible homepage entry to the rate-card / pitch page */}
       <section
