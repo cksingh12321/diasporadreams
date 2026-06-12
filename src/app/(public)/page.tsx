@@ -26,19 +26,34 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [cover, conversations, hof, foundersRoll, trending, sponsored, perDesk] = await Promise.all([
-    getCoverStory(),
-    getInConversation(3),
-    getHallOfFameSlice(6),
-    getFoundersRoll(),
-    getLatestArticles(4),
-    getSponsoredArticles(3),
-    getLatestArticlePerDesk(),
-  ]);
-  const excludeIds = [cover?.id, ...conversations.map((c) => c.id)].filter(
-    (id): id is number => typeof id === "number"
-  );
-  const latest = await getLatestArticles(12, excludeIds);
+  const [cover, conversations, hof, foundersRoll, trendingRaw, sponsored, perDeskRaw] =
+    await Promise.all([
+      getCoverStory(),
+      getInConversation(3),
+      getHallOfFameSlice(6),
+      getFoundersRoll(),
+      getLatestArticles(8), // over-fetch; deduped + sliced to 4 below
+      getSponsoredArticles(3),
+      getLatestArticlePerDesk(),
+    ]);
+
+  // Running dedup set, so no article appears in more than one homepage module.
+  // Priority order (each claims its pieces before the next can):
+  //   cover → In Conversation → Trending → From the Desks → Latest
+  const seen = new Set<number>();
+  if (typeof cover?.id === "number") seen.add(cover.id);
+
+  // In Conversation: exclude the cover (if it happens to be flagged both).
+  const conversationsDeduped = conversations.filter((c) => !seen.has(c.id));
+  for (const c of conversationsDeduped) seen.add(c.id);
+
+  const trending = trendingRaw.filter((a) => !seen.has(a.id)).slice(0, 4);
+  for (const a of trending) seen.add(a.id);
+
+  const perDesk = perDeskRaw.filter((a) => !seen.has(a.id));
+  for (const a of perDesk) seen.add(a.id);
+
+  const latest = await getLatestArticles(16, Array.from(seen));
 
   return (
     <div className="space-y-14">
@@ -134,7 +149,7 @@ export default async function HomePage() {
           </div>
           <Link href="/in-conversation" className="eyebrow text-accent hover:text-ink">All interviews →</Link>
         </div>
-        {conversations.length === 0 ? (
+        {conversationsDeduped.length === 0 ? (
           <p className="text-neutral-500 font-sans-ui italic">
             Long-form interviews are in progress.{" "}
             <Link
@@ -146,7 +161,7 @@ export default async function HomePage() {
           </p>
         ) : (
           <div className="grid md:grid-cols-3 gap-8">
-            {conversations.map((c) => (
+            {conversationsDeduped.map((c) => (
               <ArticleCard key={c.id} a={c} size="medium" />
             ))}
           </div>
