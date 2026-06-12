@@ -36,9 +36,9 @@ const article = {
   excerpt:
     "The 2026 Grammy season made it impossible to ignore. Across Best New Artist, Best Pop Duo, Best Global Music Album, Best Global Music Performance, and Best Contemporary Instrumental Album — five different categories — Indian-origin singers and musicians weren't just present. They were the conversation.",
   hero_image_url:
-    "https://images.unsplash.com/photo-1526218626217-dc65a29bb444?w=1600&q=80&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=1600&q=80&auto=format&fit=crop",
   hero_caption:
-    "A singer at the microphone, stage light spilling. The 2026 Grammy season cemented something the diaspora has been quietly aware of for a decade: Indian-origin singers have moved from cameo to centre. Photo: Kamil Feczko / Unsplash.",
+    "A band performing on stage. The 2026 Grammy season cemented something the diaspora has been quietly aware of for a decade: Indian-origin singers have moved from cameo to centre. Photo: Vishnu R Nair / Unsplash.",
   body_md: `Sometime in 2026 — somewhere between **Lara Raj's** twin Grammy nominations and **Charu Suri's** raga-jazz first — the conversation about Indian diaspora singers shifted. It is no longer a sentence the music press writes once a year. It is no longer Niche. The diaspora is on stage at the Grammys, on Spotify Wrapped, on the festival circuit, and on the algorithms — and the 2026 awards season just made it impossible to write around.
 
 This is the moment, restated in numbers.
