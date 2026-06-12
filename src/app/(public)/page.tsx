@@ -11,6 +11,7 @@ import { EditorsNote } from "@/components/EditorsNote";
 import { SeriesRail } from "@/components/SeriesRail";
 import { OtherSeries } from "@/components/OtherSeries";
 import { PullQuote } from "@/components/PullQuote";
+import { CURRENT_PULL_QUOTE } from "@/lib/pull-quote";
 import { FromTheDesks } from "@/components/FromTheDesks";
 import { FoundersRollRail } from "@/components/FoundersRollRail";
 import {
@@ -37,6 +38,12 @@ export default async function HomePage() {
       getLatestArticlePerDesk(),
     ]);
 
+  // The Latest section contains a pull-quote interstitial that cites a
+  // source article. Keep that article from also rendering as a card in
+  // the feed, so the quote and a card for the same piece don't sit
+  // together. Matched by slug.
+  const pullQuoteSlug = CURRENT_PULL_QUOTE.href.replace(/^\/article\//, "");
+
   // Running dedup set, so no article appears in more than one homepage module.
   // Priority order (each claims its pieces before the next can):
   //   cover → In Conversation → Trending → From the Desks → Latest
@@ -50,10 +57,13 @@ export default async function HomePage() {
   const trending = trendingRaw.filter((a) => !seen.has(a.id)).slice(0, 4);
   for (const a of trending) seen.add(a.id);
 
-  const perDesk = perDeskRaw.filter((a) => !seen.has(a.id));
+  const perDesk = perDeskRaw.filter(
+    (a) => !seen.has(a.id) && a.slug !== pullQuoteSlug
+  );
   for (const a of perDesk) seen.add(a.id);
 
-  const latest = await getLatestArticles(16, Array.from(seen));
+  const latestRaw = await getLatestArticles(18, Array.from(seen));
+  const latest = latestRaw.filter((a) => a.slug !== pullQuoteSlug);
 
   return (
     <div className="space-y-14">
