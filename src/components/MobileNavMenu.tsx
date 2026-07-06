@@ -144,8 +144,15 @@ export function MobileNavMenu() {
               </ul>
             </nav>
 
-            {/* Featured destinations — Hall of Fame + Diaspora Services */}
+            {/* Featured destinations — Girmitiya + Hall of Fame + Diaspora Services */}
             <div className="px-5 py-4 border-t border-rule space-y-2">
+              <Link
+                href="/girmitiya"
+                onClick={() => setOpen(false)}
+                className="block w-full text-center px-4 py-3 rounded-full border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-paper transition-colors"
+              >
+                Girmitiya
+              </Link>
               <Link
                 href="/hall-of-fame"
                 onClick={() => setOpen(false)}

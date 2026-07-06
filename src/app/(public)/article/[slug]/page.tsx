@@ -7,9 +7,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { articleLd, breadcrumbLd } from "@/lib/jsonld";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PhotoFrame } from "@/components/PhotoFrame";
+import { SmartImage } from "@/components/SmartImage";
 import { InlineNewsletterCTA, InlineCommissionCTA } from "@/components/ArticlePromos";
 import { splitAfterParagraph } from "@/lib/split-html";
 import { DESK_NAMES, type DeskSlug } from "@/lib/desks";
+import { REGION_BY_SLUG, parseRegions } from "@/lib/regions";
 import { absoluteUrl } from "@/lib/site";
 import { findSeriesContextForArticle } from "@/lib/series";
 
@@ -55,6 +57,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const sponsored = !!a.is_sponsored;
   const brief = !!a.is_brief;
   const seriesContext = findSeriesContextForArticle(`/article/${a.slug}`);
+  // Portrait-figure series use tall portrait heroes that must not be cropped —
+  // show them whole on a matte instead of the default full-bleed cover crop.
+  const portraitHero = seriesContext?.series.slug === "masters-who-crossed-the-ocean";
+  const regions = parseRegions(a.regions);
 
   return (
     <article>
@@ -186,8 +192,24 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <figure className="mb-10">
         {a.hero_image_url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={a.hero_image_url} alt={a.title} className="w-full max-h-[600px] object-cover object-top" />
+          portraitHero ? (
+            // Masters series: whole portrait on a plain matte (approved treatment).
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={a.hero_image_url}
+              alt={a.title}
+              className="w-full max-h-[600px] object-contain bg-stone-100 rounded-sm"
+            />
+          ) : (
+            // Every other article: show the whole photo, never cropped, with a
+            // blurred fill behind it — so portrait shots (e.g. a musician) aren't
+            // cut off at the top/bottom the way object-cover did.
+            <SmartImage
+              src={a.hero_image_url}
+              alt={a.title}
+              className="w-full aspect-[16/9] max-h-[600px] rounded-sm"
+            />
+          )
         ) : (
           <PhotoFrame aspect="16/10" label="Hero Photo" />
         )}
@@ -245,6 +267,23 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       {!sponsored && (
         <div className="max-w-prose mx-auto">
           <InlineCommissionCTA />
+        </div>
+      )}
+
+      {regions.length > 0 && (
+        <div className="max-w-prose mx-auto mt-10 pt-5 rule-top flex flex-wrap items-center gap-2">
+          <span className="font-sans-ui text-xs uppercase tracking-[0.15em] text-neutral-500 mr-1">
+            In this region
+          </span>
+          {regions.map((slug) => (
+            <Link
+              key={slug}
+              href={`/region/${slug}`}
+              className="inline-flex items-center rounded-full border border-rule px-3 py-1 text-xs font-sans-ui font-medium text-neutral-700 hover:border-ink hover:text-accent transition-colors"
+            >
+              {REGION_BY_SLUG[slug].name}
+            </Link>
+          ))}
         </div>
       )}
 

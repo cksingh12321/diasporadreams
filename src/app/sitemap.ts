@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPublishedSlugs, getAllAuthors, getAllHallOfFame } from "@/lib/db";
 import { DESKS } from "@/lib/desks";
+import { REGIONS } from "@/lib/regions";
 import { absoluteUrl } from "@/lib/site";
 
 // Cache the sitemap for an hour. Long enough that crawlers (including
@@ -25,6 +26,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "daily",
       priority: 0.8,
+    });
+  }
+
+  entries.push({
+    url: absoluteUrl("/region"),
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  });
+  for (const r of REGIONS) {
+    entries.push({
+      url: absoluteUrl(`/region/${r.slug}`),
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.7,
     });
   }
 

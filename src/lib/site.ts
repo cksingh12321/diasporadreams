@@ -1,6 +1,9 @@
 export const SITE_URL = (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 export const SITE_NAME = process.env.SITE_NAME || "Diaspora Dreams";
 export const SITE_TAGLINE = "Building Bridges Across Nations";
+
+/** Primary contact inbox — shown on Contact, Privacy, and Terms. */
+export const CONTACT_EMAIL = "diasporadream24@gmail.com";
 export const SITE_DESCRIPTION =
   "Diaspora Dreams — building bridges across nations. An editorial publication for the Indian diaspora: long-form journalism, interviews, and reportage from the desks of News, Politics, Business, Visas & Law, Interviews, Culture, Travel, and Study Abroad.";
 
@@ -11,7 +14,7 @@ export const SITE_DESCRIPTION =
  */
 export const SOCIAL = {
   x: "",
-  instagram: "https://www.instagram.com/diaspora.dream/",
+  instagram: "https://www.instagram.com/diaspora_dreams_/",
   facebook: "",
   linkedin: "https://www.linkedin.com/company/diasporadream/",
   youtube: "",

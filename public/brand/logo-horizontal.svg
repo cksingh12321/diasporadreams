@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="Diaspora Dreams">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&amp;display=swap');
+    .w  { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; fill: #1a1a1a; letter-spacing: -1.5px; }
+    .it { font-style: italic; }
+    .star { fill: #b03a2e; }
+  </style>
+  <text x="50%" y="58%" text-anchor="middle" dominant-baseline="middle" font-size="150" class="w">Diaspora<tspan class="star" font-size="86" dy="-18"> ✦ </tspan><tspan class="it" dy="18">Dreams</tspan></text>
+</svg>

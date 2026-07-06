@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { ContactForm } from "@/components/ContactForm";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_NAME, CONTACT_EMAIL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +33,16 @@ export default function ContactPage() {
           Story tip? Correction? Advertising enquiry? Letter to the editor?
           The newsroom reads every message. Pick a category below and tell us what's on your mind.
         </p>
+        <p className="mt-4 font-sans-ui text-sm text-neutral-600">
+          Prefer email? Write to us directly at{" "}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="font-semibold text-accent underline underline-offset-2 hover:text-ink"
+          >
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
       </header>
 
       <ContactForm />
@@ -40,6 +50,16 @@ export default function ContactPage() {
       <section className="mt-14 rule-top pt-8 font-sans-ui text-sm text-neutral-700">
         <p className="eyebrow text-neutral-500 mb-3">Other ways to reach us</p>
         <ul className="space-y-2">
+          <li>
+            <strong>Email the newsroom</strong> —{" "}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="underline hover:text-accent"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            . We read every message.
+          </li>
           <li>
             <strong>Read more about us</strong> — Our{" "}
             <Link href="/about" className="underline hover:text-accent">About page</Link> covers

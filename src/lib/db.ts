@@ -66,6 +66,7 @@ export type Article = {
   body_md: string;
   body_html: string | null;
   gallery_json: string | null;
+  regions: string | null;
   is_sponsored: number;
   sponsor_name: string | null;
   sponsor_url: string | null;
@@ -74,6 +75,7 @@ export type Article = {
   is_cover: number;
   is_in_conversation: number;
   published_at: string | null;
+  cover_at: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -156,6 +158,19 @@ export function getCoverStory() {
   );
 }
 
+/**
+ * Former cover stories — pieces that were once featured as the cover but no
+ * longer are. Surfaces them in a "Recent Cover Stories" rail so a cover doesn't
+ * vanish when it's replaced. Ordered by when they were featured (cover_at), not
+ * publish date — covers are hand-picked highlights, often not the newest pieces.
+ */
+export function getRecentCovers(limit = 3) {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_cover = 0 AND a.cover_at IS NOT NULL ORDER BY a.cover_at DESC LIMIT ?`,
+    [limit]
+  );
+}
+
 export function getInConversation(limit = 3) {
   return many<ArticleWithAuthor>(
     `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_sponsored = 0 AND a.is_in_conversation = 1 ORDER BY a.published_at DESC LIMIT ?`,
@@ -223,6 +238,36 @@ export function getArticlesByDesk(desk: string, limit = 20) {
 }
 
 /**
+ * Articles tagged with a given region. `regions` is a JSON array of slugs, so we
+ * match the quoted slug as a substring — safe because region slugs are a fixed
+ * set and none is a substring of another (e.g. `"gulf"` never matches inside
+ * `"asia-pacific"`). The slug is validated by the caller against REGION_SLUGS.
+ */
+export function getArticlesByRegion(region: string, limit = 40) {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.regions LIKE ? ORDER BY a.published_at DESC LIMIT ?`,
+    [`%"${region}"%`, limit]
+  );
+}
+
+/** Count of published articles per region slug — for the homepage region strip. */
+export async function getRegionCounts(): Promise<Record<string, number>> {
+  const rows = await many<{ regions: string | null }>(
+    `SELECT regions FROM articles WHERE status = 'published' AND regions IS NOT NULL`
+  );
+  const counts: Record<string, number> = {};
+  for (const { regions } of rows) {
+    try {
+      const arr = JSON.parse(regions || "[]");
+      if (Array.isArray(arr)) for (const s of arr) if (typeof s === "string") counts[s] = (counts[s] || 0) + 1;
+    } catch {
+      /* skip malformed */
+    }
+  }
+  return counts;
+}
+
+/**
  * Latest published article per desk — for the "From the desks" homepage
  * module. Uses a window function to pick the most recent piece per desk
  * in a single query. Excludes sponsored and brief pieces, which don't
@@ -239,6 +284,26 @@ export function getLatestArticlePerDesk() {
        ) WHERE rn = 1
      )
      ORDER BY a.published_at DESC`
+  );
+}
+
+/** Fetch published articles by an explicit slug list (for curated topic pages). */
+export function getArticlesBySlugs(slugs: string[]) {
+  if (slugs.length === 0) return Promise.resolve([] as ArticleWithAuthor[]);
+  const placeholders = slugs.map(() => "?").join(",");
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.slug IN (${placeholders})`,
+    slugs
+  );
+}
+
+/** Fetch hall-of-fame inductees by an explicit slug list (for curated pages). */
+export function getHallOfFameBySlugs(slugs: string[]) {
+  if (slugs.length === 0) return Promise.resolve([] as HallOfFame[]);
+  const placeholders = slugs.map(() => "?").join(",");
+  return many<HallOfFame>(
+    `SELECT * FROM hall_of_fame WHERE slug IN (${placeholders})`,
+    slugs
   );
 }
 

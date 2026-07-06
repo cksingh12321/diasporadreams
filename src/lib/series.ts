@@ -28,6 +28,13 @@ export type Series = {
   /** Longer prose description shown on the series page — one paragraph per array entry */
   description: string[];
   desk: string; // primary desk anchor for the series
+  /**
+   * Optional wide cover image for the series landing page (21:9 banner).
+   * Set this when the parts use portrait heroes that would crop badly in a
+   * wide banner. If omitted, the series page falls back to the first
+   * published part's hero image.
+   */
+  coverImage?: string;
   parts: SeriesPart[];
 };
 
@@ -114,6 +121,180 @@ export const SERIES: Series[] = [
       },
     ],
   },
+  {
+    slug: "masters-who-crossed-the-ocean",
+    name: "The Masters Who Crossed the Ocean",
+    tagline:
+      "Twelve Indian masters of the long twentieth century who carried yoga and Indian spirituality across the world — published one a day.",
+    description: [
+      "The globalisation of yoga and Indian spirituality is usually told as a Western discovery — a story of California studios and counterculture seekers. It was not. It began with a handful of Indian masters who physically crossed the ocean and made the case for their tradition on foreign soil, from a Chicago lecture hall in 1893 to a New York storefront in 1966.",
+      "This series profiles twelve of them across the long twentieth century — the monks, householders, and sages whose journeys outward shaped the spiritual life of the diaspora and the West. Each part is reported from primary biographical sources and written as journalism, not hagiography: real dates, real records, and the controversies where they exist.",
+      "Twelve parts, published one a day. Read together, they trace a single arc — how India taught the world to sit, to breathe, and to look inward.",
+    ],
+    desk: "yoga-spiritualism",
+    parts: [
+      {
+        number: 1,
+        title: "Swami Vivekananda — the sentence that opened the West",
+        href: "/article/swami-vivekananda-1893-chicago-vedanta-west",
+        status: "published",
+      },
+      { number: 2, title: "Paramahansa Yogananda — the autobiography that won the West", href: "/article/paramahansa-yogananda-autobiography-kriya-yoga-west", status: "published" },
+      { number: 3, title: "Tirumalai Krishnamacharya — the father of modern yoga", href: "/article/tirumalai-krishnamacharya-father-of-modern-yoga", status: "published" },
+      { number: 4, title: "B.K.S. Iyengar — alignment for the world", href: "/article/bks-iyengar-light-on-yoga-alignment", status: "published" },
+      { number: 5, title: "Maharishi Mahesh Yogi — meditation meets the mainstream", href: "/article/maharishi-mahesh-yogi-transcendental-meditation", status: "published" },
+      { number: 6, title: "Swami Prabhupada — bhakti in a New York storefront", href: "/article/swami-prabhupada-iskcon-bhakti-west", status: "published" },
+      { number: 7, title: "Sri Aurobindo — the philosopher-yogi", href: "/article/sri-aurobindo-integral-yoga-pondicherry", status: "published" },
+      { number: 8, title: "Anandamayi Ma — the joy-permeated mother", href: "/article/anandamayi-ma-joy-permeated-mother", status: "published" },
+      { number: 9, title: "Swami Sivananda — the teacher of teachers", href: "/article/swami-sivananda-divine-life-rishikesh", status: "published" },
+      { number: 10, title: "Swami Satchidananda — the saint who opened Woodstock", href: "/article/swami-satchidananda-woodstock-integral-yoga", status: "published" },
+      { number: 11, title: "Neem Karoli Baba — the guru behind 'Be Here Now'", href: "/article/neem-karoli-baba-be-here-now", status: "published" },
+      { number: 12, title: "Ramana Maharshi — the sage of self-inquiry", href: "/article/ramana-maharshi-self-inquiry-arunachala", status: "published" },
+    ],
+  },
+  {
+    slug: "children-of-the-girmit",
+    name: "Children of the Girmit",
+    tagline: "The Girmitiya diaspora, one country at a time — how the descendants of indenture built nations across the old plantation world.",
+    description: [
+      "Between 1834 and 1920, more than a million Indians were carried across the British Empire under indenture — the “girmit”, the agreement that gave a whole diaspora its name. They went to cut cane in colonies most Indians today could not place on a map: Mauritius, Trinidad, Guyana, Fiji, Suriname, South Africa.",
+      "This series tells their story one country at a time — who arrived, what they endured, and what their descendants became. It is the journalistic companion to our Girmitiya topic page and to GGLASC, the archive that traces these family lines back to the indenture ships.",
+    ],
+    desk: "heritage",
+    parts: [
+      { number: 1, title: "Mauritius — where indenture built a nation", href: "/article/girmit-mauritius-indo-mauritian-story", status: "published" },
+      { number: 2, title: "Trinidad and Tobago", href: null, status: "coming-soon" },
+      { number: 3, title: "Guyana", href: null, status: "coming-soon" },
+      { number: 4, title: "Fiji", href: null, status: "coming-soon" },
+      { number: 5, title: "Suriname", href: null, status: "coming-soon" },
+      { number: 6, title: "South Africa", href: null, status: "coming-soon" },
+    ],
+  },
+  {
+    slug: "the-living-gurus",
+    name: "The Living Gurus",
+    tagline: "The present-tense companion to The Masters Who Crossed the Ocean — today's Indian spiritual leaders and the global movements they command.",
+    description: [
+      "Where our historical series traced the figures who carried Indian spirituality abroad a century ago, this one looks at the gurus who lead worldwide, diaspora-spanning movements right now — their reach, their methods, and the controversies that travel with them.",
+      "These are living people, and the series treats them as journalism, not promotion: the following and the criticism, every claim sourced. We profile the widely-followed mainstream figures, not those primarily in the news for criminal convictions.",
+    ],
+    desk: "yoga-spiritualism",
+    parts: [
+      { number: 1, title: "Sadhguru (Jaggi Vasudev)", href: "/article/living-gurus-sadhguru-jaggi-vasudev-isha", status: "published" },
+      { number: 2, title: "Sri Sri Ravi Shankar", href: null, status: "coming-soon" },
+      { number: 3, title: "Mata Amritanandamayi (Amma)", href: null, status: "coming-soon" },
+      { number: 4, title: "Swami Chidanand Saraswati", href: null, status: "coming-soon" },
+      { number: 5, title: "Sister Shivani & the Brahma Kumaris", href: null, status: "coming-soon" },
+      { number: 6, title: "Baba Ramdev", href: null, status: "coming-soon" },
+    ],
+  },
+  {
+    slug: "the-diaspora-plate",
+    name: "The Diaspora Plate",
+    tagline: "How Indian food remade itself abroad — the dishes migration invented, from the British curry house to the Trinidadian roti shop.",
+    description: [
+      "Diaspora food is not Indian food transplanted; it is something new, invented in exile and shaped as much by the new country as the old. This series follows the great diaspora dishes and the cooks who created them.",
+      "Each part is a food-culture essay reported from real history — not a debate about what's “authentic”, but a celebration of what migration actually cooked up when an old kitchen met a new country.",
+    ],
+    desk: "culture",
+    parts: [
+      { number: 1, title: "Britain — chicken tikka masala", href: "/article/diaspora-plate-britain-chicken-tikka-masala", status: "published" },
+      { number: 2, title: "Trinidad — doubles and roti", href: null, status: "coming-soon" },
+      { number: 3, title: "South Africa — bunny chow", href: null, status: "coming-soon" },
+      { number: 4, title: "The Indian-Chinese kitchen", href: null, status: "coming-soon" },
+      { number: 5, title: "The American Indian restaurant", href: null, status: "coming-soon" },
+      { number: 6, title: "The Gulf", href: null, status: "coming-soon" },
+    ],
+  },
+  {
+    slug: "power-abroad",
+    name: "Power Abroad",
+    tagline: "The Indian diaspora's rise to political power — the prime ministers, presidents and leaders of Indian descent across the world.",
+    description: [
+      "Within a few generations, the children and grandchildren of Indian migrants have reached the very top of politics — in the West, and across the old indenture colonies. This series profiles them.",
+      "It is a map of arrival, not a scorecard of policy: how a diaspora that often began with nothing produced the people who now govern other nations.",
+    ],
+    desk: "politics",
+    parts: [
+      { number: 1, title: "Rishi Sunak (United Kingdom)", href: "/article/power-abroad-rishi-sunak-first-british-indian-pm", status: "published" },
+      { number: 2, title: "Kamala Harris (United States)", href: null, status: "coming-soon" },
+      { number: 3, title: "The Indo-Caribbean premiers", href: null, status: "coming-soon" },
+      { number: 4, title: "The dynasties of Mauritius", href: null, status: "coming-soon" },
+      { number: 5, title: "António Costa (Portugal)", href: null, status: "coming-soon" },
+      { number: 6, title: "Leo Varadkar (Ireland)", href: null, status: "coming-soon" },
+    ],
+  },
+  {
+    slug: "mother-tongues",
+    name: "Mother Tongues",
+    tagline: "What happened to Indian languages abroad — the tongues the diaspora kept, lost, and remade.",
+    description: [
+      "A language is the most intimate thing a diaspora carries, and the first it tends to lose or transform. This series follows the fate of Indian languages overseas — from the new languages born in the cane fields to the mother tongues now fading in their grandchildren's mouths.",
+      "Each part is an essay on one language and one community, reported with care for the linguistics and the human story alike.",
+    ],
+    desk: "heritage",
+    parts: [
+      { number: 1, title: "Fiji Hindi — the language the cane fields made", href: "/article/mother-tongues-fiji-hindi-girmitiya-language", status: "published" },
+      { number: 2, title: "Mauritian Bhojpuri", href: null, status: "coming-soon" },
+      { number: 3, title: "Tamil in Malaysia and Singapore", href: null, status: "coming-soon" },
+      { number: 4, title: "Gujarati in Britain", href: null, status: "coming-soon" },
+      { number: 5, title: "Telugu in America", href: null, status: "coming-soon" },
+      { number: 6, title: "Sarnami Hindustani (Suriname)", href: null, status: "coming-soon" },
+    ],
+  },
+  {
+    slug: "temples-of-the-diaspora",
+    name: "Temples of the Diaspora",
+    tagline: "A diaspora announces its permanence in stone — the great temples the Indian world built abroad, and what they mean.",
+    description: [
+      "The temples a diaspora raises on foreign soil are statements: that it is here to stay, and confident enough to build something monumental. This series visits the great ones, from hand-carved stone mandirs to ancient pilgrimage caves.",
+      "Each part profiles one temple — its building, its community, and its place in the story of Indians abroad — controversies included.",
+    ],
+    desk: "culture",
+    parts: [
+      { number: 1, title: "Akshardham, New Jersey", href: "/article/temples-diaspora-akshardham-new-jersey", status: "published" },
+      { number: 2, title: "BAPS Neasden, London", href: null, status: "coming-soon" },
+      { number: 3, title: "Sri Mariamman, Singapore", href: null, status: "coming-soon" },
+      { number: 4, title: "Batu Caves, Malaysia", href: null, status: "coming-soon" },
+      { number: 5, title: "The temples of Trinidad", href: null, status: "coming-soon" },
+      { number: 6, title: "BAPS Abu Dhabi", href: null, status: "coming-soon" },
+    ],
+  },
+  {
+    slug: "the-nri-money-guide",
+    name: "The NRI Money Guide",
+    tagline: "The money companion to the OCI's Guide — one careful explainer on each financial system an overseas Indian has to navigate back home.",
+    description: [
+      "From bank accounts to property, equities to tax, the overseas Indian's financial relationship with India is a maze of rules that change often and trip people up expensively. This series is one clear, sourced explainer at a time.",
+      "The standard is journalism, not financial advice: we explain how the systems work and where the pitfalls are, and tell you to confirm the current rules and your own position with your bank or a qualified adviser.",
+    ],
+    desk: "business",
+    parts: [
+      { number: 1, title: "NRE, NRO & FCNR accounts", href: "/article/nri-money-guide-nre-nro-fcnr-accounts", status: "published" },
+      { number: 2, title: "Repatriating money from India", href: null, status: "coming-soon" },
+      { number: 3, title: "Investing in Indian equities and mutual funds", href: null, status: "coming-soon" },
+      { number: 4, title: "Buying property in India", href: null, status: "coming-soon" },
+      { number: 5, title: "GIFT City and the new options", href: null, status: "coming-soon" },
+      { number: 6, title: "Tax for the NRI", href: null, status: "coming-soon" },
+    ],
+  },
+  {
+    slug: "the-crossing",
+    name: "The Crossing",
+    tagline: "The Indian student's journey abroad, end to end — choosing the country, clearing the visa, finding the money, and weighing the return.",
+    description: [
+      "Sending a child abroad to study is one of the largest decisions, and largest cheques, of an Indian family's life. This series walks the whole journey, with current data and clear eyes.",
+      "From the 2026 map of where to go to the question of whether to come home, each part takes one stage of the crossing and reports it straight.",
+    ],
+    desk: "education",
+    parts: [
+      { number: 1, title: "Where to study — the 2026 map", href: "/article/the-crossing-where-to-study-abroad-2026", status: "published" },
+      { number: 2, title: "The visa", href: null, status: "coming-soon" },
+      { number: 3, title: "The money", href: null, status: "coming-soon" },
+      { number: 4, title: "The culture shock", href: null, status: "coming-soon" },
+      { number: 5, title: "Coming home", href: null, status: "coming-soon" },
+    ],
+  },
 ];
 
 /**
@@ -126,7 +307,7 @@ export function getHomepageSeries(): Series | null {
 }
 
 /**
- * Other series surfaced on the homepage beneath the primary SeriesRail.
+ * Other series surfaced on the homepage beneath the flagship in the Series Shelf.
  * Compact treatment — signals existence without competing with the
  * primary anchor series.
  */

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 // Effective date — update whenever the policy materially changes.
 const EFFECTIVE_DATE = "4 June 2026";
-const PRIVACY_EMAIL = "privacy@diasporadream.com";
+const PRIVACY_EMAIL = "diasporadream24@gmail.com";
 
 export default function PrivacyPage() {
   return (
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
         <h2>1. Who we are</h2>
         <p>
           Diaspora Dreams is an editorial publication for the Indian diaspora,
-          available at <Link href="/">diasporadream.com</Link>. For the purposes of
+          available at <Link href="/">diasporadreams.com</Link>. For the purposes of
           data-protection law, Diaspora Dreams is the <em>data controller</em> for the
           personal data described in this policy — meaning we are the ones who decide
           how and why your data is used.

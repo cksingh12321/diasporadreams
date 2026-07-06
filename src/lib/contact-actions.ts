@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { insertInquiry, markInquiryRead, deleteInquiry } from "./db";
+import { sendInquiryNotification } from "./email";
 import { auth } from "./auth";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -68,6 +69,20 @@ export async function submitInquiry(
     data.category || "general",
     data.source || null
   );
+
+  // Email the newsroom inbox. Non-blocking: a mail failure must never
+  // break the user's submission (the message is already saved above).
+  try {
+    await sendInquiryNotification({
+      name: data.name,
+      email: data.email,
+      subject: data.subject,
+      message: data.message,
+      category: data.category || "general",
+    });
+  } catch (e) {
+    console.error("[contact] email notification failed:", e);
+  }
 
   return {
     ok: true,

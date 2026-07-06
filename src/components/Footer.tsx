@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DESKS } from "@/lib/desks";
+import { REGIONS } from "@/lib/regions";
 import { NewsletterMini } from "./NewsletterSignup";
 import { SocialLinks } from "./SocialLinks";
 
@@ -28,6 +29,16 @@ export function Footer() {
               </li>
             ))}
           </ul>
+          <p className="eyebrow mb-2 mt-5">
+            <Link href="/region" className="hover:text-accent">By region</Link>
+          </p>
+          <ul className="space-y-1">
+            {REGIONS.map((r) => (
+              <li key={r.slug}>
+                <Link href={`/region/${r.slug}`} className="hover:text-accent">{r.name}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <p className="eyebrow mb-2">More</p>
@@ -36,6 +47,7 @@ export function Footer() {
             <li><Link href="/contact" className="hover:text-accent">Contact</Link></li>
             <li><Link href="/hall-of-fame" className="hover:text-accent">Hall of Fame</Link></li>
             <li><Link href="/in-conversation" className="hover:text-accent">In Conversation</Link></li>
+            <li><Link href="/girmitiya" className="hover:text-accent">The Girmitiya</Link></li>
             <li><Link href="/series" className="hover:text-accent">Series</Link></li>
             <li><Link href="/services" className="hover:text-accent">Diaspora Services</Link></li>
             <li><Link href="/write-for-us" className="hover:text-accent">Write for us</Link></li>

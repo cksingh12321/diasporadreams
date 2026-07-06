@@ -16,6 +16,7 @@
 import Link from "next/link";
 import type { ArticleWithAuthor } from "@/lib/db";
 import { DESKS, DESK_BY_SLUG } from "@/lib/desks";
+import { SmartImage } from "./SmartImage";
 
 export function FromTheDesks({ articles }: { articles: ArticleWithAuthor[] }) {
   // Index by desk slug for ordered access using the canonical DESKS order.
@@ -64,11 +65,12 @@ export function FromTheDesks({ articles }: { articles: ArticleWithAuthor[] }) {
                 {/* Hero image — 16:10, only when an image exists for the article */}
                 {article.hero_image_url && (
                   <div className="overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <SmartImage
                       src={article.hero_image_url}
-                      alt=""
-                      className="w-full aspect-[16/10] object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                      alt={article.title}
+                      ar="16:10"
+                      className="aspect-[16/10]"
+                      imgClassName="group-hover:scale-[1.03] transition-transform duration-500"
                     />
                   </div>
                 )}

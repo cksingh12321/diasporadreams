@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 const EFFECTIVE_DATE = "4 June 2026";
-const PRIVACY_EMAIL = "privacy@diasporadream.com";
+const PRIVACY_EMAIL = "diasporadream24@gmail.com";
 
 export default function TermsPage() {
   return (
@@ -39,7 +39,7 @@ export default function TermsPage() {
       <div className="prose-article font-serif-read">
         <p>
           These Terms of Use govern your use of Diaspora Dreams, available at{" "}
-          <Link href="/">diasporadream.com</Link> (the &ldquo;Site&rdquo;). By using the
+          <Link href="/">diasporadreams.com</Link> (the &ldquo;Site&rdquo;). By using the
           Site you agree to these terms. If you do not agree, please do not use the
           Site.
         </p>

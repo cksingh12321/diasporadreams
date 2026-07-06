@@ -19,9 +19,9 @@ export type EditorsNote = {
 };
 
 export const CURRENT_NOTE: EditorsNote = {
-  effectiveDate: "9 June 2026",
+  effectiveDate: "19 June 2026",
   paragraphs: [
-    "Today the OCI's Guide to India is complete. Five parts: property, premier institutes, tax, inheritance, and — published today — the return. The one most diaspora families would benefit from reading the year before they buy the ticket.",
+    "This was the week the door swung both ways. A Boston judge struck down the $100,000 H-1B fee — a real win for Indian workers — and three days later the July visa bulletin marked the EB-2 and EB-5 green-card routes “unavailable” to Indians until at least October. One barrier fell. The bigger one, the queue itself, did not.",
   ],
   signature: "— The Editor",
 };

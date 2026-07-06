@@ -7,6 +7,7 @@ import { run, db } from "@/lib/db";
 import { renderMarkdown, stripMarkdown } from "@/lib/markdown";
 import { toSlug } from "@/lib/slug";
 import { isValidDesk } from "@/lib/desks";
+import { isValidRegion } from "@/lib/regions";
 import { z } from "zod";
 
 async function requireAuth() {
@@ -92,6 +93,11 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
   const excerpt = data.excerpt?.trim() || stripMarkdown(data.body_md, 240);
   const bodyHtml = renderMarkdown(data.body_md);
 
+  // Regions: a multi-value checkbox group (zero, one, or several). Read with
+  // getAll (Object.fromEntries only keeps the last value), validate, store as JSON.
+  const regionSlugs = formData.getAll("regions").map(String).filter(isValidRegion);
+  const regionsJson = regionSlugs.length ? JSON.stringify(regionSlugs) : null;
+
   // Validate gallery_json
   let galleryJson: string | null = null;
   if (data.gallery_json && data.gallery_json.trim()) {
@@ -124,18 +130,20 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
     await run(
       `UPDATE articles SET
         title=?, slug=?, desk=?, author_id=?, hero_image_url=?, hero_caption=?,
-        excerpt=?, body_md=?, body_html=?, gallery_json=?,
+        excerpt=?, body_md=?, body_html=?, gallery_json=?, regions=?,
         is_sponsored=?, sponsor_name=?, sponsor_url=?, is_brief=?,
         status=?, is_cover=?, is_in_conversation=?,
+        cover_at = CASE WHEN ? = 1 AND is_cover = 0 THEN ? ELSE cover_at END,
         published_at = CASE WHEN ? = 'published' AND published_at IS NULL THEN ? ELSE published_at END,
         updated_at=?
        WHERE id=?`,
       [
         data.title, slug, data.desk, data.author_id || null,
         data.hero_image_url || null, data.hero_caption || null,
-        excerpt, data.body_md, bodyHtml, galleryJson,
+        excerpt, data.body_md, bodyHtml, galleryJson, regionsJson,
         data.is_sponsored, data.is_sponsored ? (data.sponsor_name || null) : null, data.is_sponsored ? (data.sponsor_url || null) : null, data.is_brief,
         data.status, data.is_cover, data.is_in_conversation,
+        data.is_cover, now,
         data.status, now, now, data.id,
       ]
     );
@@ -149,14 +157,14 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
       exists(`SELECT 1 FROM articles WHERE slug = ?`, [s])
     );
     const result = await run(
-      `INSERT INTO articles (title, slug, desk, author_id, hero_image_url, hero_caption, excerpt, body_md, body_html, gallery_json, is_sponsored, sponsor_name, sponsor_url, is_brief, status, is_cover, is_in_conversation, published_at, created_at, updated_at)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      `INSERT INTO articles (title, slug, desk, author_id, hero_image_url, hero_caption, excerpt, body_md, body_html, gallery_json, regions, is_sponsored, sponsor_name, sponsor_url, is_brief, status, is_cover, is_in_conversation, cover_at, published_at, created_at, updated_at)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       [
         data.title, slug, data.desk, data.author_id || null,
         data.hero_image_url || null, data.hero_caption || null,
-        excerpt, data.body_md, bodyHtml, galleryJson,
+        excerpt, data.body_md, bodyHtml, galleryJson, regionsJson,
         data.is_sponsored, data.is_sponsored ? (data.sponsor_name || null) : null, data.is_sponsored ? (data.sponsor_url || null) : null, data.is_brief,
-        data.status, data.is_cover, data.is_in_conversation,
+        data.status, data.is_cover, data.is_in_conversation, data.is_cover ? now : null,
         data.status === "published" ? now : null, now, now,
       ]
     );

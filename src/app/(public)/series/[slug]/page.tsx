@@ -47,9 +47,11 @@ export default async function SeriesPage({
   // Use the chronologically-first published part's hero as the series cover.
   const heroMap = await getHeroImagesBySlugs(publishedSlugsFor(series));
   const firstPublished = series.parts.find((p) => p.status === "published");
-  const coverImage = firstPublished
-    ? heroMap[partSlug(firstPublished) || ""] || null
-    : null;
+  // Prefer an explicit wide cover image (set for series with portrait heroes
+  // that would crop in a 21:9 banner); otherwise derive from the first part.
+  const coverImage =
+    series.coverImage ||
+    (firstPublished ? heroMap[partSlug(firstPublished) || ""] || null : null);
 
   return (
     <article className="max-w-3xl mx-auto">
@@ -68,7 +70,7 @@ export default async function SeriesPage({
           <img
             src={coverImage}
             alt={`${series.name} — series cover`}
-            className="w-full aspect-[21/9] object-cover"
+            className="w-full aspect-[16/9] object-contain bg-stone-100"
           />
         )}
         <div className="bg-ink text-paper px-6 md:px-10 py-8 md:py-10">

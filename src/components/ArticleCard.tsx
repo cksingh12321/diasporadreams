@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ArticleWithAuthor } from "@/lib/db";
 import { PhotoFrame } from "./PhotoFrame";
 import { DeskBadge } from "./DeskBadge";
+import { SmartImage } from "./SmartImage";
 
 type Size = "lead" | "medium" | "small";
 
@@ -30,11 +31,12 @@ export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size
       <Link href={`/article/${a.slug}`} className="block overflow-hidden mb-3 rounded-md">
         <div className="overflow-hidden">
           {a.hero_image_url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <SmartImage
               src={a.hero_image_url}
               alt={a.title}
-              className={`w-full h-auto object-cover ${aspect === "4/3" ? "aspect-[4/3]" : "aspect-[16/10]"} group-hover:scale-[1.03] transition-transform duration-500`}
+              ar={aspect === "4/3" ? "4:3" : "16:10"}
+              className={aspect === "4/3" ? "aspect-[4/3]" : "aspect-[16/10]"}
+              imgClassName="group-hover:scale-[1.03] transition-transform duration-500"
             />
           ) : (
             <PhotoFrame aspect={aspect} />

@@ -3,7 +3,6 @@ import { DESKS } from "@/lib/desks";
 import { SearchBox } from "./SearchBox";
 import { SocialLinks } from "./SocialLinks";
 import { MobileNavMenu } from "./MobileNavMenu";
-import { SITE_TAGLINE } from "@/lib/site";
 
 export function Header() {
   return (
@@ -21,24 +20,40 @@ export function Header() {
           desktop nav rail below takes over. */}
       <div className="relative max-w-6xl mx-auto px-4 pt-6 pb-4 sm:pt-8 sm:pb-5 text-center">
         <MobileNavMenu />
-        <Link href="/" className="inline-block group" aria-label="Diaspora Dreams — home">
-          {/* Wordmark — sized for the viewport (375 → 640 → 768+) */}
-          <h1 className="font-display font-black flex items-baseline justify-center gap-2 sm:gap-4 md:gap-8 leading-none">
-            <span className="text-[2rem] sm:text-5xl md:text-7xl tracking-tight">Diaspora</span>
-            <span
-              aria-hidden
-              className="text-accent text-base sm:text-2xl md:text-3xl translate-y-[-0.15em] inline-block group-hover:rotate-180 group-hover:scale-110 transition-transform duration-700"
-            >
-              ✦
-            </span>
-            <span className="text-[2rem] sm:text-5xl md:text-7xl tracking-tight italic">Dreams</span>
-          </h1>
-          {/* Rule + tagline */}
-          <div className="mt-3 sm:mt-4 flex items-center justify-center gap-2 sm:gap-3">
-            <span className="flex-1 max-w-[60px] sm:max-w-[90px] border-t border-rule" aria-hidden />
-            <p className="eyebrow text-neutral-700 whitespace-nowrap text-[10px] sm:text-xs">{SITE_TAGLINE}</p>
-            <span className="flex-1 max-w-[60px] sm:max-w-[90px] border-t border-rule" aria-hidden />
-          </div>
+        {/* Masthead lockup: the DD seal sits to the LEFT of the wordmark
+            (Economist-style), and the whole row stays centred as a single
+            unit thanks to the inline-flex Link inside the text-center parent. */}
+        <Link href="/" className="inline-flex items-center justify-center gap-2 sm:gap-3 group" aria-label="Diaspora Dreams — home">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/avatar-crimson.png"
+            alt=""
+            aria-hidden="true"
+            width={1080}
+            height={1080}
+            className="shrink-0 w-auto h-9 sm:h-[52px] md:h-[68px] rounded-lg"
+          />
+          {/* Wordmark and tagline are separate crops of the original logo, so the
+              tagline can be sized down independently of the name. Same artwork —
+              just split so the strapline isn't locked to the wordmark's scale. */}
+          <span className="flex flex-col items-start">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-name.png"
+              alt="Diaspora Dreams"
+              width={1254}
+              height={116}
+              className="w-auto h-7 sm:h-11 md:h-14"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/logo-tagline.png"
+              alt="Building Bridges Across Nations"
+              width={1254}
+              height={60}
+              className="w-auto mt-1.5 h-3 sm:h-3.5 md:h-[18px]"
+            />
+          </span>
         </Link>
       </div>
 
@@ -56,6 +71,12 @@ export function Header() {
               {d.name}
             </Link>
           ))}
+          <Link
+            href="/girmitiya"
+            className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper"
+          >
+            Girmitiya
+          </Link>
           <Link
             href="/hall-of-fame"
             className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper"

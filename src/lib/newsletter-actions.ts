@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { insertSubscriber, getSubscriberByEmail, deleteSubscriber } from "./db";
+import { syncSubscriberToBeehiiv } from "./beehiiv";
 import { auth } from "./auth";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -44,6 +45,14 @@ export async function subscribeNewsletter(
 
   const existing = await getSubscriberByEmail(data.email);
   await insertSubscriber(data.email, data.name || null, data.source || null);
+
+  // Push to Beehiiv (the platform that sends the newsletter). Non-blocking:
+  // a sync failure must never break signup — the email is already saved above.
+  try {
+    await syncSubscriberToBeehiiv(data.email, data.source || null);
+  } catch (e) {
+    console.error("[newsletter] Beehiiv sync failed:", e);
+  }
 
   if (existing && !existing.unsubscribed_at) {
     return { ok: true, message: "You're already on the list. See you next month." };

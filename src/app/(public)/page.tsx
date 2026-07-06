@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
+import { SmartImage } from "@/components/SmartImage";
 import { HallOfFameRail } from "@/components/HallOfFameRail";
 import { NewsletterBanner } from "@/components/NewsletterSignup";
 import { PhotoFrame } from "@/components/PhotoFrame";
@@ -7,11 +8,11 @@ import { TrendingStrip } from "@/components/TrendingStrip";
 import { DeskBadge } from "@/components/DeskBadge";
 import { PartnersRail } from "@/components/PartnersRail";
 import { EditorsNote } from "@/components/EditorsNote";
-import { SeriesRail } from "@/components/SeriesRail";
-import { OtherSeries } from "@/components/OtherSeries";
+import { SeriesShelf } from "@/components/SeriesShelf";
 import { PullQuote } from "@/components/PullQuote";
 import { CURRENT_PULL_QUOTE } from "@/lib/pull-quote";
 import { FromTheDesks } from "@/components/FromTheDesks";
+import { RecentCovers } from "@/components/RecentCovers";
 import { FoundersRollRail } from "@/components/FoundersRollRail";
 import {
   getCoverStory,
@@ -21,12 +22,13 @@ import {
   getFoundersRoll,
   getSponsoredArticles,
   getLatestArticlePerDesk,
+  getRecentCovers,
 } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [cover, conversations, hof, foundersRoll, trendingRaw, sponsored, perDeskRaw] =
+  const [cover, conversations, hof, foundersRoll, trendingRaw, sponsored, perDeskRaw, recentCovers] =
     await Promise.all([
       getCoverStory(),
       getInConversation(3),
@@ -35,6 +37,7 @@ export default async function HomePage() {
       getLatestArticles(8), // over-fetch; deduped + sliced to 4 below
       getSponsoredArticles(3),
       getLatestArticlePerDesk(),
+      getRecentCovers(3),
     ]);
 
   // The Latest section contains a pull-quote interstitial that cites a
@@ -48,6 +51,9 @@ export default async function HomePage() {
   //   cover → In Conversation → Trending → From the Desks → Latest
   const seen = new Set<number>();
   if (typeof cover?.id === "number") seen.add(cover.id);
+  // Former covers get their own rail; claim them so they don't also surface
+  // in Trending / From the desks / Latest.
+  for (const c of recentCovers) seen.add(c.id);
 
   // In Conversation: exclude the cover (if it happens to be flagged both).
   const conversationsDeduped = conversations.filter((c) => !seen.has(c.id));
@@ -81,8 +87,7 @@ export default async function HomePage() {
             <div className="md:col-span-7">
               <Link href={`/article/${cover.slug}`} className="block group">
                 {cover.hero_image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={cover.hero_image_url} alt={cover.title} className="w-full aspect-[4/3] object-cover object-center rounded-sm" />
+                  <SmartImage src={cover.hero_image_url} alt={cover.title} ar="4:3" className="aspect-[4/3] rounded-sm" />
                 ) : (
                   <PhotoFrame aspect="4/3" label="Cover Photo" />
                 )}
@@ -141,6 +146,10 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* Recent cover stories — keeps former covers visible after they're
+          replaced, so a featured piece doesn't vanish from the homepage. */}
+      <RecentCovers articles={recentCovers} />
+
       {/* Hall of Fame — horizontal rail, promoted high.
           When working Hall is populated, this rail leads with the
           under-recognised cohort. Until then, the empty-state points
@@ -152,11 +161,8 @@ export default async function HomePage() {
           acknowledgement of universally-recognised diaspora figures. */}
       <FoundersRollRail figures={foundersRoll} />
 
-      {/* Editorial series module — surfaces multi-part reference works */}
-      <SeriesRail />
-
-      {/* Other series — compact 'Also from the publication' module */}
-      <OtherSeries />
+      {/* The Series Shelf — flagship series + the rest of the catalogue, one module */}
+      <SeriesShelf />
 
       {/* From the desks — color-coded breadth module, latest piece per desk */}
       <FromTheDesks articles={perDesk} />
@@ -227,7 +233,7 @@ export default async function HomePage() {
             <PullQuote />
 
             {/* Row 3: 3 medium cards (previously held a SeriesPromoCard that
-                duplicated the OCI's Guide already shown in the SeriesRail) */}
+                duplicated the OCI's Guide already shown in the Series Shelf) */}
             {latest.slice(6, 9).length > 0 && (
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
                 {latest.slice(6, 9).map((a) => (

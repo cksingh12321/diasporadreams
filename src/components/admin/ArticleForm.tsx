@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { saveArticle } from "@/app/admin/actions";
 import { DESKS } from "@/lib/desks";
+import { REGIONS, parseRegions } from "@/lib/regions";
 import { ImageUploader } from "./ImageUploader";
 import { BodyEditor } from "./BodyEditor";
 import { GalleryEditor } from "./GalleryEditor";
@@ -18,6 +19,7 @@ export function ArticleForm({
 }) {
   const [state, action, pending] = useActionState(saveArticle, {});
   const editing = !!article;
+  const currentRegions = parseRegions(article?.regions);
 
   return (
     <form action={action} className="space-y-5 font-sans-ui">
@@ -107,6 +109,30 @@ export function ArticleForm({
       <BodyEditor name="body_md" defaultValue={article?.body_md} />
 
       <GalleryEditor name="gallery_json" defaultValue={parseGallery(article?.gallery_json || null)} />
+
+      {/* Region facet — a piece can belong to several regions, or none */}
+      <fieldset className="border border-rule rounded-md p-4">
+        <legend className="px-2 text-xs font-sans-ui font-semibold uppercase tracking-wider text-neutral-600">
+          Regions <span className="normal-case font-normal text-neutral-400">(where in the diaspora — pick any that apply, or none)</span>
+        </legend>
+        <div className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+          {REGIONS.map((r) => (
+            <label key={r.slug} className="inline-flex items-start gap-2">
+              <input
+                type="checkbox"
+                name="regions"
+                value={r.slug}
+                defaultChecked={currentRegions.includes(r.slug)}
+                className="mt-1 accent-accent"
+              />
+              <span className="text-sm">
+                <strong>{r.name}</strong>
+                <span className="block text-xs text-neutral-500">{r.tagline}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <div className="flex flex-wrap items-center gap-6">
         <label className="inline-flex items-center gap-2">
