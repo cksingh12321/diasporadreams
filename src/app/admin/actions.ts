@@ -8,6 +8,8 @@ import { renderMarkdown, stripMarkdown } from "@/lib/markdown";
 import { toSlug } from "@/lib/slug";
 import { isValidDesk } from "@/lib/desks";
 import { isValidRegion } from "@/lib/regions";
+import { absoluteUrl } from "@/lib/site";
+import { pingIndexNow } from "@/lib/indexnow";
 import { z } from "zod";
 
 async function requireAuth() {
@@ -115,6 +117,10 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
     }
   }
 
+  // Slug of the saved row, captured from whichever branch runs, so we can
+  // notify IndexNow with the final article URL after the write.
+  let savedSlug = "";
+
   if (data.id) {
     const existing = (await db.execute({ sql: `SELECT slug FROM articles WHERE id = ?`, args: [data.id] }))
       .rows[0] as unknown as { slug: string } | undefined;
@@ -126,6 +132,7 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
             exists(`SELECT 1 FROM articles WHERE slug = ? AND id != ?`, [s, data.id!])
           )
         : existing.slug;
+    savedSlug = slug;
 
     await run(
       `UPDATE articles SET
@@ -156,6 +163,7 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
     const slug = await uniqueSlugAsync(baseSlug, (s) =>
       exists(`SELECT 1 FROM articles WHERE slug = ?`, [s])
     );
+    savedSlug = slug;
     const result = await run(
       `INSERT INTO articles (title, slug, desk, author_id, hero_image_url, hero_caption, excerpt, body_md, body_html, gallery_json, regions, is_sponsored, sponsor_name, sponsor_url, is_brief, status, is_cover, is_in_conversation, cover_at, published_at, created_at, updated_at)
        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
@@ -176,6 +184,18 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
 
   revalidatePath("/");
   revalidatePath("/admin/articles");
+
+  // Notify IndexNow (→ Bing → ChatGPT Search / Copilot) the moment a piece
+  // goes live, so it gets recrawled in hours. Only fires for published rows;
+  // the helper itself no-ops off production. Never blocks the redirect.
+  if (data.status === "published" && savedSlug) {
+    try {
+      await pingIndexNow([absoluteUrl(`/article/${savedSlug}`), absoluteUrl("/")]);
+    } catch {
+      /* IndexNow is best-effort — a failure must never break publishing */
+    }
+  }
+
   redirect("/admin/articles");
 }
 
