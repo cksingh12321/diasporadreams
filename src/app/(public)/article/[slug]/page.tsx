@@ -9,6 +9,8 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { SmartImage } from "@/components/SmartImage";
 import { InlineNewsletterCTA, InlineCommissionCTA } from "@/components/ArticlePromos";
+import { AffiliateBox } from "@/components/AffiliateBox";
+import { affiliateBoxForArticle } from "@/lib/affiliate";
 import { splitAfterParagraph } from "@/lib/split-html";
 import { DESK_NAMES, type DeskSlug } from "@/lib/desks";
 import { REGION_BY_SLUG, parseRegions } from "@/lib/regions";
@@ -72,6 +74,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   const sponsored = !!a.is_sponsored;
   const brief = !!a.is_brief;
+  // Affiliate resources box — hidden until a real tracking URL is configured
+  // (see src/lib/affiliate.ts), and never on paid posts or short briefs.
+  const affiliateBoxKey = !sponsored && !brief ? affiliateBoxForArticle(a) : null;
   const seriesContext = findSeriesContextForArticle(`/article/${a.slug}`);
   // Portrait-figure series use tall portrait heroes that must not be cropped —
   // show them whole on a matte instead of the default full-bleed cover crop.
@@ -251,6 +256,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           dangerouslySetInnerHTML={{ __html: bodyBottom }}
         />
       )}
+
+      {/* Affiliate resources — renders nothing until a partner URL is set */}
+      <AffiliateBox boxKey={affiliateBoxKey} />
 
       {sponsored && (
         <aside
