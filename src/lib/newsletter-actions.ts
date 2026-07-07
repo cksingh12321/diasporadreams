@@ -1,9 +1,9 @@
 "use server";
 
 import { z } from "zod";
-import { insertSubscriber, getSubscriberByEmail, deleteSubscriber } from "./db";
+import { insertSubscriber, getSubscriberByEmail, deleteSubscriber, getSubscriberCount } from "./db";
 import { syncSubscriberToBeehiiv } from "./beehiiv";
-import { sendWelcomeEmail } from "./email";
+import { sendWelcomeEmail, sendSubscriberAlert } from "./email";
 import { auth } from "./auth";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -65,6 +65,18 @@ export async function subscribeNewsletter(
       await sendWelcomeEmail({ email: data.email, name: data.name || null });
     } catch (e) {
       console.error("[newsletter] welcome email failed:", e);
+    }
+    // Alert the newsroom inbox too — same new-or-rejoined gate, non-blocking.
+    try {
+      await sendSubscriberAlert({
+        email: data.email,
+        name: data.name || null,
+        source: data.source || null,
+        totalActive: await getSubscriberCount().catch(() => null),
+        rejoined: !!existing,
+      });
+    } catch (e) {
+      console.error("[newsletter] subscriber alert failed:", e);
     }
   }
 

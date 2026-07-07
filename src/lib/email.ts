@@ -136,3 +136,50 @@ export async function sendWelcomeEmail(opts: {
     html,
   });
 }
+
+/**
+ * Alerts the newsroom inbox (CONTACT_EMAIL) that someone new joined the
+ * newsletter list. Fires alongside the subscriber's welcome email — new
+ * signups and reactivations only, so a re-submit by an active subscriber
+ * doesn't ping you. Same no-op-when-unconfigured contract as the others.
+ */
+export async function sendSubscriberAlert(opts: {
+  email: string;
+  name?: string | null;
+  source?: string | null;
+  totalActive?: number | null;
+  rejoined?: boolean;
+}): Promise<void> {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  if (!user || !pass) {
+    console.warn("[email] GMAIL_USER/GMAIL_APP_PASSWORD not set — skipping subscriber alert");
+    return;
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user, pass },
+  });
+
+  const body = [
+    opts.rejoined ? "A past subscriber rejoined The Monthly." : "A new reader joined The Monthly.",
+    "",
+    `Email:  ${opts.email}`,
+    `Name:   ${opts.name || "—"}`,
+    `Source: ${opts.source || "—"}`,
+    typeof opts.totalActive === "number" ? `Active subscribers: ${opts.totalActive}` : null,
+    "",
+    "————————————————",
+    `Manage the list: ${SITE_URL}/admin/subscribers`,
+  ]
+    .filter((l) => l !== null)
+    .join("\n");
+
+  await transporter.sendMail({
+    from: `"${SITE_NAME}" <${user}>`,
+    to: CONTACT_EMAIL,
+    subject: `${opts.rejoined ? "Rejoined" : "New"} subscriber: ${opts.email} — ${SITE_NAME}`,
+    text: body,
+  });
+}
