@@ -32,6 +32,24 @@ const DESK_NAMES = {
 const esc = (s) =>
   String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// High-quality 2x→1x downscale. `sips -Z` softens text, so instead render the
+// 2x PNG into an <img> sized to the 1x target and screenshot it at DSF 1 —
+// Chrome's resampler keeps the type crisp.
+function downscale(src2x, out1x, w, h) {
+  const rs = path.join("/tmp", `rescale-${path.basename(out1x)}.html`);
+  fs.writeFileSync(
+    rs,
+    `<!doctype html><html><head><style>html,body{margin:0;padding:0}img{display:block;width:${w}px;height:${h}px}</style></head><body><img src="file://${src2x}"></body></html>`
+  );
+  execSync(
+    `"${CHROME}" --headless=new --disable-gpu --hide-scrollbars --no-sandbox ` +
+      `--force-device-scale-factor=1 --virtual-time-budget=4000 --window-size=${w},${h} ` +
+      `--screenshot="${out1x}" "file://${rs}" 2>/dev/null`,
+    { stdio: "ignore" }
+  );
+  fs.unlinkSync(rs);
+}
+
 // Headline size tiers — keep long titles from overflowing the card.
 function headlineSize(title, hasPhoto) {
   const n = title.length;
@@ -135,7 +153,9 @@ async function main() {
       `--screenshot="${out2x}" "file://${tmp}" 2>/dev/null`,
     { stdio: "ignore" }
   );
-  execSync(`sips -Z 1350 "${out2x}" --out "${out1x}" >/dev/null 2>&1`);
+  // Downscale the 2x master to 1x by letting Chrome resample it — its filter
+  // keeps text edges crisp, whereas `sips -Z` visibly softens them.
+  downscale(out2x, out1x, 1080, 1350);
 
   console.log(`Card (${a.hero_image_url ? "photo-top" : "text-only"}) for "${a.title}"`);
   console.log(`  ${out1x}  (1080×1350)`);
