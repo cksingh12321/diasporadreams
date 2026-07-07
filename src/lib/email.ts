@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { CONTACT_EMAIL } from "./site";
+import { CONTACT_EMAIL, SITE_URL, SITE_NAME, SITE_TAGLINE } from "./site";
 
 /**
  * Sends contact-form submissions to the newsroom inbox via Gmail SMTP.
@@ -54,5 +54,85 @@ export async function sendInquiryNotification(opts: {
     replyTo: opts.email,
     subject: subjectLine,
     text: body,
+  });
+}
+
+/**
+ * Sends a welcome email to a NEW newsletter subscriber via Gmail SMTP.
+ *
+ * This is the site's own confirmation, sent the moment someone subscribes —
+ * independent of Beehiiv (whose Welcome Email automation was never enabled, so
+ * subscribers were getting nothing). The monthly issues themselves still go out
+ * from Beehiiv when an issue is sent; this only covers the instant welcome.
+ *
+ * No-ops (with a warning) if GMAIL_USER / GMAIL_APP_PASSWORD are unset, so a
+ * missing config never breaks signup. Callers wrap this in try/catch too.
+ */
+export async function sendWelcomeEmail(opts: {
+  email: string;
+  name?: string | null;
+}): Promise<void> {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  if (!user || !pass) {
+    console.warn("[email] GMAIL_USER/GMAIL_APP_PASSWORD not set — skipping welcome email");
+    return;
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user, pass },
+  });
+
+  const firstName = (opts.name || "").trim().split(/\s+/)[0];
+  const greeting = firstName ? `Hi ${firstName},` : "Hi there,";
+
+  const text = [
+    greeting,
+    "",
+    `Thanks for subscribing to ${SITE_NAME} — long-form journalism for the Indian diaspora worldwide.`,
+    "",
+    "Here's what to expect. Once a month we send The Monthly: the cover story, one long interview, and the news you might have missed from across our desks — Politics, Business, Visas & Law, Culture, Heritage, Education and more. One email a month, no spam, and you can unsubscribe any time.",
+    "",
+    "While you wait for the first dispatch, start here:",
+    SITE_URL,
+    "",
+    "Warmly,",
+    "The Editor",
+    `${SITE_NAME} — ${SITE_TAGLINE}`,
+    "",
+    "————————————————",
+    `You're receiving this because you subscribed at ${SITE_URL.replace(/^https?:\/\//, "")}. To unsubscribe, just reply to this email and say the word.`,
+  ].join("\n");
+
+  const html = `<!doctype html><html><body style="margin:0;background:#f3ead8;padding:24px 0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
+    <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#fbf9f5;border:1px solid #e3ddd1;border-radius:12px;overflow:hidden;">
+      <tr><td style="padding:32px 36px 20px;text-align:center;border-bottom:1px solid #e3ddd1;">
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:900;letter-spacing:-0.5px;color:#1a1a1a;">${SITE_NAME}</div>
+        <div style="color:#b03a2e;font-size:13px;font-weight:600;margin-top:4px;">${SITE_TAGLINE}</div>
+      </td></tr>
+      <tr><td style="padding:32px 36px;font-size:16px;line-height:1.65;color:#2b2b2b;">
+        <p style="margin:0 0 16px;">${greeting}</p>
+        <p style="margin:0 0 16px;">Thanks for subscribing to <em>${SITE_NAME}</em> — long-form journalism for the Indian diaspora worldwide.</p>
+        <p style="margin:0 0 16px;">Here's what to expect. Once a month we send <strong>The Monthly</strong>: the cover story, one long interview, and the news you might have missed from across our desks — Politics, Business, Visas &amp; Law, Culture, Heritage, Education and more. One email a month, no spam, and you can unsubscribe any time.</p>
+        <p style="margin:24px 0;text-align:center;">
+          <a href="${SITE_URL}" style="display:inline-block;background:#1a1a1a;color:#fbf9f5;text-decoration:none;font-weight:600;font-size:15px;padding:12px 28px;border-radius:8px;">Start reading &rarr;</a>
+        </p>
+        <p style="margin:0;color:#2b2b2b;">Warmly,<br>The Editor<br><span style="color:#6b6b6b;">${SITE_NAME}</span></p>
+      </td></tr>
+      <tr><td style="padding:18px 36px 28px;border-top:1px solid #e3ddd1;font-size:12px;line-height:1.5;color:#8a8378;">
+        You're receiving this because you subscribed at <a href="${SITE_URL}" style="color:#b03a2e;">${SITE_URL.replace(/^https?:\/\//, "")}</a>. To unsubscribe, just reply to this email and say the word.
+      </td></tr>
+    </table>
+  </td></tr></table>
+</body></html>`;
+
+  await transporter.sendMail({
+    from: `"${SITE_NAME}" <${user}>`,
+    to: opts.email,
+    subject: `Welcome to ${SITE_NAME} — you're on the list`,
+    text,
+    html,
   });
 }

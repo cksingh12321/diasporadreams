@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { insertSubscriber, getSubscriberByEmail, deleteSubscriber } from "./db";
 import { syncSubscriberToBeehiiv } from "./beehiiv";
+import { sendWelcomeEmail } from "./email";
 import { auth } from "./auth";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -54,6 +55,19 @@ export async function subscribeNewsletter(
     console.error("[newsletter] Beehiiv sync failed:", e);
   }
 
+  // Send an immediate welcome email from the site (Gmail SMTP), independent of
+  // Beehiiv. Only for genuinely new signups and reactivations — not for someone
+  // already actively subscribed (they'd get a duplicate on every re-submit).
+  // Non-blocking: a send failure must never break signup.
+  const alreadyActive = existing && !existing.unsubscribed_at;
+  if (!alreadyActive) {
+    try {
+      await sendWelcomeEmail({ email: data.email, name: data.name || null });
+    } catch (e) {
+      console.error("[newsletter] welcome email failed:", e);
+    }
+  }
+
   if (existing && !existing.unsubscribed_at) {
     return { ok: true, message: "You're already on the list. See you next month." };
   }
@@ -61,8 +75,8 @@ export async function subscribeNewsletter(
   return {
     ok: true,
     message: existing
-      ? "Welcome back — you're resubscribed."
-      : "Thanks — check your inbox next month for the first dispatch.",
+      ? "Welcome back — check your inbox for a welcome. The Monthly lands once a month."
+      : "Thanks — check your inbox for a welcome. The Monthly lands once a month.",
   };
 }
 
