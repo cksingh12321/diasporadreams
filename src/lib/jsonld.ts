@@ -1,16 +1,47 @@
 import type { ArticleWithAuthor, HallOfFame, Author } from "./db";
 import { parseGallery } from "./db";
-import { absoluteUrl, SITE_NAME, SITE_URL, SITE_DESCRIPTION } from "./site";
+import { absoluteUrl, SITE_NAME, SITE_URL, SITE_DESCRIPTION, SITE_TAGLINE, SOCIAL, CONTACT_EMAIL } from "./site";
 import { DESK_NAMES, type DeskSlug } from "./desks";
+
+// Stable identifier for the publisher entity, so every NewsArticle's publisher
+// resolves to the same Organization node (helps search engines and AI answer
+// engines treat the whole site as one trusted source).
+export const ORG_ID = `${SITE_URL}/#organization`;
+
+const PUBLISHER_LOGO = {
+  "@type": "ImageObject",
+  url: absoluteUrl("/logo.png"),
+  width: 600,
+  height: 124,
+} as const;
 
 export function organizationLd() {
   return {
     "@context": "https://schema.org",
     "@type": "NewsMediaOrganization",
+    "@id": ORG_ID,
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_DESCRIPTION,
-    logo: absoluteUrl("/logo.png"),
+    slogan: SITE_TAGLINE,
+    foundingDate: "2026",
+    logo: PUBLISHER_LOGO,
+    image: absoluteUrl("/logo.png"),
+    sameAs: [SOCIAL.instagram, SOCIAL.linkedin, SOCIAL.x, SOCIAL.facebook, SOCIAL.youtube].filter(Boolean),
+    knowsAbout: [
+      "Indian diaspora",
+      "Non-Resident Indians",
+      "Overseas Citizens of India",
+      "Indian immigration and visas",
+      "student visas",
+      "Indian culture",
+    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "editorial",
+      email: CONTACT_EMAIL,
+    },
+    areaServed: "Worldwide",
   };
 }
 
@@ -43,6 +74,21 @@ function approxWordCount(md: string | null | undefined): number | undefined {
   return text.split(/\s+/).length;
 }
 
+// Pull the external source links out of the body so they can be exposed as
+// schema `citation`s — a machine-readable signal that the piece is sourced from
+// primary reporting, which search and AI answer engines weigh as a trust cue.
+function extractCitations(md: string | null | undefined): string[] {
+  if (!md) return [];
+  const urls = new Set<string>();
+  const re = /\((https?:\/\/[^)\s]+)\)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(md))) {
+    const u = m[1];
+    if (!/diasporadreams?\.com/i.test(u)) urls.add(u);
+  }
+  return [...urls].slice(0, 30);
+}
+
 export function articleLd(article: ArticleWithAuthor) {
   const galleryUrls = parseGallery(article.gallery_json).map((g) => absoluteUrl(g.url));
   const images = [
@@ -52,6 +98,9 @@ export function articleLd(article: ArticleWithAuthor) {
   const sponsored = !!article.is_sponsored;
   const deskName = DESK_NAMES[article.desk as DeskSlug] || article.desk;
   const wordCount = approxWordCount(article.body_md);
+  // Only editorial pieces advertise their sources; a paid post's outbound links
+  // are promotional, not citations.
+  const citations = sponsored ? [] : extractCitations(article.body_md);
 
   return {
     "@context": "https://schema.org",
@@ -76,23 +125,21 @@ export function articleLd(article: ArticleWithAuthor) {
     articleSection: deskName,
     keywords: [deskName, "Indian diaspora", "NRI"].join(", "),
     ...(wordCount ? { wordCount } : {}),
+    ...(citations.length ? { citation: citations } : {}),
     author: article.author_name
       ? {
           "@type": "Person",
           name: article.author_name,
           url: article.author_slug ? absoluteUrl(`/author/${article.author_slug}`) : undefined,
+          worksFor: { "@id": ORG_ID },
         }
       : undefined,
     publisher: {
       "@type": "NewsMediaOrganization",
+      "@id": ORG_ID,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: absoluteUrl("/logo.png"),
-        width: 600,
-        height: 60,
-      },
+      logo: PUBLISHER_LOGO,
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(`/article/${article.slug}`) },
   };

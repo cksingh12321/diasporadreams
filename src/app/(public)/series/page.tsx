@@ -5,7 +5,12 @@ import { breadcrumbLd } from "@/lib/jsonld";
 import { SERIES } from "@/lib/series";
 import { SITE_NAME } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+// Cached render (ISR): generated once, served as static HTML to every reader
+// and crawler, then refreshed at most every 5 min. Was force-dynamic — a server
+// function ran on every hit and burned Vercel Fluid Active CPU. Admin publishes
+// call revalidatePath for instant updates; this TTL is the safety net for
+// direct-to-Turso script publishes.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: `Editorial Series — ${SITE_NAME}`,

@@ -26,24 +26,24 @@ export function Header() {
         <Link href="/" className="inline-flex items-center justify-center gap-2 sm:gap-3 group" aria-label="Diaspora Dreams — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/brand/avatar-crimson.png"
+            src="/brand/logo-seal.png"
             alt=""
             aria-hidden="true"
-            width={1080}
-            height={1080}
-            className="shrink-0 w-auto h-9 sm:h-[52px] md:h-[68px] rounded-lg"
+            width={1254}
+            height={1254}
+            className="hidden md:block shrink-0 w-auto md:h-[68px] rounded-lg"
           />
           {/* Wordmark and tagline are separate crops of the original logo, so the
               tagline can be sized down independently of the name. Same artwork —
               just split so the strapline isn't locked to the wordmark's scale. */}
-          <span className="flex flex-col items-start">
+          <span className="flex flex-col items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/logo-name.png"
               alt="Diaspora Dreams"
               width={1254}
               height={116}
-              className="w-auto h-7 sm:h-11 md:h-14"
+              className="w-auto h-6 sm:h-11 md:h-14"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

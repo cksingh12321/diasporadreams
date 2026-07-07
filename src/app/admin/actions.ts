@@ -182,7 +182,11 @@ export async function saveArticle(_prev: ActionState | undefined, formData: Form
     }
   }
 
-  revalidatePath("/");
+  // Public pages are now ISR-cached, so purge the whole public route tree
+  // (root layout) on publish/edit — the new or changed article then appears
+  // immediately in the homepage, its own page, and every desk/series/region
+  // listing, instead of waiting for the time-based revalidation window.
+  revalidatePath("/", "layout");
   revalidatePath("/admin/articles");
 
   // Notify IndexNow (→ Bing → ChatGPT Search / Copilot) the moment a piece
@@ -204,7 +208,7 @@ export async function deleteArticle(formData: FormData) {
   const id = Number(formData.get("id"));
   if (!id) return;
   await run(`DELETE FROM articles WHERE id = ?`, [id]);
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/admin/articles");
   redirect("/admin/articles");
 }

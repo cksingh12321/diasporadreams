@@ -10,6 +10,11 @@ const { auth } = NextAuth(authConfig);
 // fallback — is 308-redirected to the canonical domain so search engines,
 // bookmarks, and stray inbound links all consolidate on one address.
 //
+// NOTE: keeping the old domain here is only correct while it is still attached
+// to the Vercel project. To fully sever it, remove diasporadream.com from the
+// Vercel project's Domains AND drop its DNS records at the registrar; do that
+// first, THEN these two host entries can be deleted as dead code.
+//
 // Preview deployments (diasporadreams-<branch>-<hash>.vercel.app) are NOT
 // affected — only the exact hosts listed below are rewritten.
 const CANONICAL_HOST = "diasporadreams.com";
@@ -25,6 +30,7 @@ const LEGACY_HOSTS = new Set([
 // short slug can be repointed to a newer piece later.
 const SHORT_LINKS: Record<string, string> = {
   "/greencard": "/article/us-july-2026-visa-bulletin-eb2-eb5-unavailable-indians",
+  "/grammy": "/article/indian-diaspora-singers-grammy-2026-cultural-moment",
 };
 
 export default auth((req) => {
@@ -51,8 +57,24 @@ export default auth((req) => {
     url.search = "";
     return NextResponse.redirect(url, 307);
   }
-  // Non-matching hosts fall through; the authorized callback in authConfig
-  // handles /admin auth and returns true for everything else.
+
+  // Gate the admin area. Because this middleware supplies its OWN function to
+  // auth(), NextAuth does not auto-apply the authorized() callback — so the
+  // check must be made explicitly here. req.auth is the decoded session,
+  // populated by the auth() wrapper. Without this, /admin pages render for
+  // anyone (the editor looked logged-in but uploads/saves 401'd on an expired
+  // session). The login page itself stays open so people can sign in.
+  const { pathname } = req.nextUrl;
+  if (pathname.startsWith("/admin") && pathname !== "/admin/login" && !req.auth?.user) {
+    const url = req.nextUrl.clone();
+    // Pin to the canonical host so login never hops through the legacy domain.
+    url.host = CANONICAL_HOST;
+    url.protocol = "https:";
+    url.port = "";
+    url.pathname = "/admin/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
 });
 
 export const config = {

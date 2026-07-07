@@ -314,6 +314,13 @@ export function getArticleBySlug(slug: string) {
   );
 }
 
+// Same lookup but ignoring status — used only to let a signed-in admin preview
+// an unpublished draft at its real article URL. Never call this for public,
+// unauthenticated rendering.
+export function getArticleBySlugAnyStatus(slug: string) {
+  return one<ArticleWithAuthor>(`${ARTICLE_JOIN} WHERE a.slug = ?`, [slug]);
+}
+
 export function getRelatedArticles(article: ArticleWithAuthor, limit = 4) {
   return many<ArticleWithAuthor>(
     `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.is_sponsored = 0 AND a.id != ? AND a.desk = ? ORDER BY a.published_at DESC LIMIT ?`,

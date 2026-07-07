@@ -1,13 +1,23 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getHallOfFameBySlug } from "@/lib/db";
+import { getHallOfFameBySlug, getAllHallOfFame } from "@/lib/db";
 import { renderMarkdown } from "@/lib/markdown";
 import { JsonLd } from "@/components/JsonLd";
 import { personLd, breadcrumbLd } from "@/lib/jsonld";
 import { HOF_CATEGORY_BY_SLUG, type HallOfFameCategory } from "@/lib/hall-of-fame-categories";
 
-export const dynamic = "force-dynamic";
+// Cached render (ISR): generated once, served as static HTML, refreshed at most
+// hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
+// Fluid Active CPU). Detail/info pages change rarely; admin edits revalidate on
+// save, and new article slugs render on-demand on first visit.
+export const revalidate = 3600;
+
+// Prebuild Hall of Fame pages as static HTML so they're cached, not per-hit.
+export async function generateStaticParams() {
+  const rows = await getAllHallOfFame();
+  return rows.map((r) => ({ slug: r.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -94,7 +104,7 @@ export default async function HallOfFameDetail({ params }: { params: Promise<{ s
       </div>
 
       {/* The citation — what makes the case */}
-      {citationHtml ? (
+      {citationHtml && (
         <div>
           <h2 className="font-display font-bold text-xl mb-3 uppercase tracking-wider text-neutral-700">
             Citation
@@ -104,12 +114,22 @@ export default async function HallOfFameDetail({ params }: { params: Promise<{ s
             dangerouslySetInnerHTML={{ __html: citationHtml }}
           />
         </div>
-      ) : bioHtml ? (
-        <div
-          className="prose-article font-serif-read"
-          dangerouslySetInnerHTML={{ __html: bioHtml }}
-        />
-      ) : (
+      )}
+
+      {/* The detailed introduction — the life behind the citation */}
+      {bioHtml && (
+        <div className={citationHtml ? "mt-12 pt-8 rule-top" : ""}>
+          <h2 className="font-display font-bold text-xl mb-3 uppercase tracking-wider text-neutral-700">
+            Life &amp; work
+          </h2>
+          <div
+            className="prose-article font-serif-read"
+            dangerouslySetInnerHTML={{ __html: bioHtml }}
+          />
+        </div>
+      )}
+
+      {!citationHtml && !bioHtml && (
         <p className="text-center text-neutral-500 font-sans-ui italic">
           Citation forthcoming.
         </p>

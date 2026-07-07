@@ -3,7 +3,12 @@ import Link from "next/link";
 import { REGIONS } from "@/lib/regions";
 import { getRegionCounts } from "@/lib/db";
 
-export const dynamic = "force-dynamic";
+// Cached render (ISR): generated once, served as static HTML to every reader
+// and crawler, then refreshed at most every 5 min. Was force-dynamic — a server
+// function ran on every hit and burned Vercel Fluid Active CPU. Admin publishes
+// call revalidatePath for instant updates; this TTL is the safety net for
+// direct-to-Turso script publishes.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "By region — the Indian diaspora worldwide",

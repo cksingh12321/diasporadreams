@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getArticleBySlug, getRelatedArticles, parseGallery } from "@/lib/db";
+import { getArticleBySlug, getRelatedArticles, parseGallery, getAllPublishedSlugs } from "@/lib/db";
 import { renderMarkdown } from "@/lib/markdown";
 import { JsonLd } from "@/components/JsonLd";
 import { articleLd, breadcrumbLd } from "@/lib/jsonld";
@@ -15,7 +15,20 @@ import { REGION_BY_SLUG, parseRegions } from "@/lib/regions";
 import { absoluteUrl } from "@/lib/site";
 import { findSeriesContextForArticle } from "@/lib/series";
 
-export const dynamic = "force-dynamic";
+// Cached render (ISR): generated once, served as static HTML, refreshed at most
+// hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
+// Fluid Active CPU). Detail/info pages change rarely; admin edits revalidate on
+// save, and new article slugs render on-demand on first visit.
+export const revalidate = 3600;
+
+// Prebuild every published article as static HTML at build time. This moves the
+// per-article render (markdown → sanitized HTML, related-article lookup) out of
+// the metered runtime (Vercel Fluid Active CPU) and into the build step. New
+// slugs published after a build render on-demand on first visit, then cache.
+export async function generateStaticParams() {
+  const rows = await getAllPublishedSlugs();
+  return rows.map((r) => ({ slug: r.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -45,6 +58,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  // Published-only, so the page stays statically cacheable (no per-request
+  // auth() cookie read). Draft/unsaved previews live in the admin editor via
+  // /admin/articles/preview; a saved draft is not visible at its public URL.
   const a = await getArticleBySlug(slug);
   if (!a) notFound();
   const html = renderMarkdown(a.body_md);

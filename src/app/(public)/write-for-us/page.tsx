@@ -5,7 +5,11 @@ import { breadcrumbLd } from "@/lib/jsonld";
 import { PitchForm } from "@/components/PitchForm";
 import { SITE_NAME } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+// Cached render (ISR): generated once, served as static HTML, refreshed at most
+// hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
+// Fluid Active CPU). Detail/info pages change rarely; admin edits revalidate on
+// save, and new article slugs render on-demand on first visit.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: `Write for us — ${SITE_NAME}`,

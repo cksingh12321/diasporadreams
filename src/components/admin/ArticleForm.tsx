@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useRef } from "react";
 import { saveArticle } from "@/app/admin/actions";
 import { DESKS } from "@/lib/desks";
 import { REGIONS, parseRegions } from "@/lib/regions";
@@ -20,9 +20,33 @@ export function ArticleForm({
   const [state, action, pending] = useActionState(saveArticle, {});
   const editing = !!article;
   const currentRegions = parseRegions(article?.regions);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  async function handlePreview() {
+    const formEl = formRef.current;
+    if (!formEl) return;
+    // Open the tab synchronously (inside the click gesture) so the popup isn't
+    // blocked, then fill it with a server-rendered preview of the CURRENT,
+    // unsaved form content. Nothing is written to the database.
+    const w = window.open("", "_blank");
+    try {
+      const res = await fetch("/admin/articles/preview", {
+        method: "POST",
+        body: new FormData(formEl),
+      });
+      const html = await res.text();
+      if (w) {
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+      }
+    } catch {
+      if (w) w.close();
+    }
+  }
 
   return (
-    <form action={action} className="space-y-5 font-sans-ui">
+    <form ref={formRef} action={action} className="space-y-5 font-sans-ui">
       {editing && <input type="hidden" name="id" value={article!.id} />}
 
       <label className="block">
@@ -211,7 +235,7 @@ export function ArticleForm({
 
       {state?.error && <p className="text-sm text-accent">{state.error}</p>}
 
-      <div className="flex gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
           disabled={pending}
@@ -219,8 +243,19 @@ export function ArticleForm({
         >
           {pending ? "Saving…" : editing ? "Save changes" : "Create article"}
         </button>
+        <button
+          type="button"
+          onClick={handlePreview}
+          className="px-5 py-2 border border-rule hover:border-accent font-semibold"
+        >
+          Preview ↗
+        </button>
         <a href="/admin/articles" className="px-5 py-2 border border-rule hover:border-accent">Cancel</a>
       </div>
+      <p className="text-xs text-neutral-500">
+        <strong>Preview</strong> opens your <strong>current edits</strong> in a new tab — no need to
+        save first. Nothing is published; it just shows how the article reads, with your photos in place.
+      </p>
     </form>
   );
 }

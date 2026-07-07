@@ -4,17 +4,21 @@ import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { SITE_NAME } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
+// Cached render (ISR): generated once, served as static HTML, refreshed at most
+// hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
+// Fluid Active CPU). Detail/info pages change rarely; admin edits revalidate on
+// save, and new article slugs render on-demand on first visit.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: `Privacy Policy — ${SITE_NAME}`,
   description:
-    "How Diaspora Dreams collects, uses, and protects personal data — written in plain English, accurate to UK GDPR, EU GDPR, India DPDPA 2023, and the California Consumer Privacy Act.",
+    "How Diaspora Dreams collects, uses, and protects personal data — written in plain English, accurate to UK GDPR, EU GDPR, India DPDPA 2023, and the California Consumer Privacy Act. Includes our advertising and affiliate-link disclosure.",
   alternates: { canonical: "/privacy" },
 };
 
 // Effective date — update whenever the policy materially changes.
-const EFFECTIVE_DATE = "4 June 2026";
+const EFFECTIVE_DATE = "27 June 2026";
 const PRIVACY_EMAIL = "diasporadream24@gmail.com";
 
 export default function PrivacyPage() {
@@ -104,7 +108,47 @@ export default function PrivacyPage() {
           Google Analytics or any other behavioural analytics tool.
         </p>
 
-        <h2>3. Cookies</h2>
+        <h2>3. Advertising, affiliate links and sponsored content</h2>
+        <p>
+          Diaspora Dreams earns its keep in a few transparent ways, none of which
+          involves selling your personal data or running behavioural ad trackers on
+          this site:
+        </p>
+        <ul>
+          <li>
+            <strong>Sponsored content.</strong> Some articles are paid placements
+            commissioned by a brand. These are always clearly labelled as a
+            &ldquo;Paid post&rdquo; or &ldquo;Sponsored&rdquo;, name the sponsor, and
+            are gathered on our <Link href="/sponsored">sponsored archive</Link>. They
+            never masquerade as independent editorial.
+          </li>
+          <li>
+            <strong>Affiliate links.</strong> Some of our guides — particularly the
+            money, study-abroad and OCI reference pieces — link to third-party
+            services such as banks, remittance and forex providers, lenders, or
+            course-finders. If you click one and go on to use the service, Diaspora
+            Dreams may earn a commission, <strong>at no extra cost to you</strong>. We
+            include only services we judge genuinely useful, list them as starting
+            points rather than endorsements, and a commission never determines what we
+            recommend or report.
+          </li>
+          <li>
+            <strong>Our own services.</strong> We offer the commissioned and editorial
+            services described on our <Link href="/commission">work-with-us</Link>{" "}
+            page.
+          </li>
+        </ul>
+        <p>
+          When you follow an affiliate or any other outbound link, the destination is a
+          separate company with its own privacy policy, and it may set its own cookies
+          or record the click. We do not control those sites and are not responsible
+          for their practices — and we pass them no personal data ourselves beyond the
+          ordinary referral information a browser sends when you follow any link. Our
+          editorial-independence rule is simple: <strong>commercial relationships never
+          influence our reporting, and we never present advertising as journalism.</strong>
+        </p>
+
+        <h2>4. Cookies</h2>
         <p>
           The site uses a small number of <strong>strictly necessary cookies</strong>{" "}
           — for keeping authorised editors signed in, for preserving form state
@@ -120,7 +164,7 @@ export default function PrivacyPage() {
           required, we will ask for your consent.
         </p>
 
-        <h2>4. How long we keep data</h2>
+        <h2>5. How long we keep data</h2>
         <ul>
           <li>
             <strong>Newsletter subscriptions</strong> — kept while you are
@@ -144,7 +188,7 @@ export default function PrivacyPage() {
           </li>
         </ul>
 
-        <h2>5. Who we share data with</h2>
+        <h2>6. Who we share data with</h2>
         <p>
           We share personal data only with the providers we need to run the
           publication. Each of them processes data on our instructions, under a
@@ -184,7 +228,7 @@ export default function PrivacyPage() {
           publication or others — and only to the minimum extent legally required.
         </p>
 
-        <h2>6. International transfers</h2>
+        <h2>7. International transfers</h2>
         <p>
           Because we serve a global diaspora, your personal data may be processed in
           jurisdictions outside your country of residence — primarily the European
@@ -194,7 +238,7 @@ export default function PrivacyPage() {
           your data continues to be protected to the standard required by law.
         </p>
 
-        <h2>7. Your rights</h2>
+        <h2>8. Your rights</h2>
         <p>
           Depending on where you live, you have rights over your personal data —
           most of which are similar across the major data-protection regimes:
@@ -225,7 +269,7 @@ export default function PrivacyPage() {
           specific request.
         </p>
 
-        <h2>8. India DPDPA — grievance contact</h2>
+        <h2>9. India DPDPA — grievance contact</h2>
         <p>
           For the purposes of section 8(9) of the Digital Personal Data Protection
           Act, 2023, our grievance contact is{" "}
@@ -233,7 +277,7 @@ export default function PrivacyPage() {
           acknowledge grievances within seven days and resolve them within thirty.
         </p>
 
-        <h2>9. California residents</h2>
+        <h2>10. California residents</h2>
         <p>
           California residents have rights under the California Consumer Privacy Act
           as amended by the California Privacy Rights Act — including the right to
@@ -246,7 +290,7 @@ export default function PrivacyPage() {
           <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
         </p>
 
-        <h2>10. Children</h2>
+        <h2>11. Children</h2>
         <p>
           Diaspora Dreams is not directed at children under 16, and we do not
           knowingly collect personal data from anyone under 16. If you believe a
@@ -255,7 +299,7 @@ export default function PrivacyPage() {
           remove it.
         </p>
 
-        <h2>11. Security</h2>
+        <h2>12. Security</h2>
         <p>
           We take reasonable technical and organisational measures to protect your
           personal data, including encrypted transport (HTTPS), encrypted-at-rest
@@ -266,7 +310,7 @@ export default function PrivacyPage() {
           users and the relevant regulators as required.
         </p>
 
-        <h2>12. Changes to this policy</h2>
+        <h2>13. Changes to this policy</h2>
         <p>
           We will update this policy when our practices change. Material changes
           will be announced on this page and, where appropriate, by email to
@@ -274,7 +318,7 @@ export default function PrivacyPage() {
           reflects the most recent material change.
         </p>
 
-        <h2>13. Contact</h2>
+        <h2>14. Contact</h2>
         <p>
           Privacy enquiries: <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a><br />
           Editorial enquiries: <Link href="/contact">contact page</Link><br />

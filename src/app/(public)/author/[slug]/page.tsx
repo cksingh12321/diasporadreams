@@ -1,11 +1,21 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getAuthorBySlug, getArticlesByAuthor } from "@/lib/db";
+import { getAuthorBySlug, getArticlesByAuthor, getAllAuthors } from "@/lib/db";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 import { personLd, breadcrumbLd } from "@/lib/jsonld";
 
-export const dynamic = "force-dynamic";
+// Cached render (ISR): generated once, served as static HTML, refreshed at most
+// hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
+// Fluid Active CPU). Detail/info pages change rarely; admin edits revalidate on
+// save, and new article slugs render on-demand on first visit.
+export const revalidate = 3600;
+
+// Prebuild author pages as static HTML so they're cached, not rendered per hit.
+export async function generateStaticParams() {
+  const rows = await getAllAuthors();
+  return rows.map((r) => ({ slug: r.slug }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;

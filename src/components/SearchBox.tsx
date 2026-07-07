@@ -1,16 +1,20 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useState, useEffect, FormEvent } from "react";
 
+// The current query is supplied by the server via `initial` (the /search page
+// reads it from searchParams and passes it down). We deliberately DON'T call
+// useSearchParams() here: this box lives in the site header on every page, and
+// that hook would opt every otherwise-static page out of ISR caching (forcing a
+// Suspense boundary / dynamic render). The header box just starts empty.
 export function SearchBox({ initial = "" }: { initial?: string }) {
   const router = useRouter();
-  const params = useSearchParams();
-  const [q, setQ] = useState(initial || params.get("q") || "");
+  const [q, setQ] = useState(initial);
 
   useEffect(() => {
-    setQ(initial || params.get("q") || "");
-  }, [initial, params]);
+    setQ(initial);
+  }, [initial]);
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();

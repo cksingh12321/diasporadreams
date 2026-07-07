@@ -19,9 +19,10 @@ export type EditorsNote = {
 };
 
 export const CURRENT_NOTE: EditorsNote = {
-  effectiveDate: "19 June 2026",
+  effectiveDate: "2 July 2026",
   paragraphs: [
-    "This was the week the door swung both ways. A Boston judge struck down the $100,000 H-1B fee — a real win for Indian workers — and three days later the July visa bulletin marked the EB-2 and EB-5 green-card routes “unavailable” to Indians until at least October. One barrier fell. The bigger one, the queue itself, did not.",
+    "This week's cover is the tax that slipped in almost unnoticed. Since 1 January the United States has charged 1% on money sent abroad, and for months the diaspora braced for a levy on every dollar sent home. The reality is smaller and stranger: it exempts the bank and app transfers nearly every NRI uses, and stings only those still sending cash — the poorest senders, least able to spare it.",
+    "The pattern is becoming familiar. The $100,000 H-1B fee a court has since struck down, the wage-tilted visa lottery, and now this — each one narrower up close than the fear it announced. What has genuinely changed is the weather. For the first time, America has put a price, however small, on the act of sending money home.",
   ],
   signature: "— The Editor",
 };

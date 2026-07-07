@@ -7,7 +7,6 @@ import { PhotoFrame } from "@/components/PhotoFrame";
 import { TrendingStrip } from "@/components/TrendingStrip";
 import { DeskBadge } from "@/components/DeskBadge";
 import { PartnersRail } from "@/components/PartnersRail";
-import { EditorsNote } from "@/components/EditorsNote";
 import { SeriesShelf } from "@/components/SeriesShelf";
 import { PullQuote } from "@/components/PullQuote";
 import { CURRENT_PULL_QUOTE } from "@/lib/pull-quote";
@@ -25,7 +24,12 @@ import {
   getRecentCovers,
 } from "@/lib/db";
 
-export const dynamic = "force-dynamic";
+// Cached render (ISR): generated once, served as static HTML to every reader
+// and crawler, then refreshed at most every 5 min. Was force-dynamic — a server
+// function ran on every hit and burned Vercel Fluid Active CPU. Admin publishes
+// call revalidatePath for instant updates; this TTL is the safety net for
+// direct-to-Turso script publishes.
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [cover, conversations, hof, foundersRoll, trendingRaw, sponsored, perDeskRaw, recentCovers] =
@@ -108,8 +112,7 @@ export default async function HomePage() {
               </Link>
             </div>
             <div className="md:col-span-5">
-              <EditorsNote />
-              <div className="mt-6">
+              <div>
               <DeskBadge desk={cover.desk} prefix="The Cover Story ·" />
               <h2 className="font-display font-black text-4xl md:text-5xl leading-[1.05] mt-3 tracking-tight">
                 <Link href={`/article/${cover.slug}`} className="hover:text-accent">{cover.title}</Link>
