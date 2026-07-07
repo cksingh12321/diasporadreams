@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getHallOfFameBySlug, getAllHallOfFame } from "@/lib/db";
+import { getHallOfFameBySlug, getAllHallOfFame, getArticlesBySlugs } from "@/lib/db";
 import { renderMarkdown } from "@/lib/markdown";
 import { JsonLd } from "@/components/JsonLd";
 import { personLd, breadcrumbLd } from "@/lib/jsonld";
 import { HOF_CATEGORY_BY_SLUG, type HallOfFameCategory } from "@/lib/hall-of-fame-categories";
+import { DESK_NAMES, type DeskSlug } from "@/lib/desks";
 
 // Cached render (ISR): generated once, served as static HTML, refreshed at most
 // hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
@@ -45,6 +46,18 @@ export default async function HallOfFameDetail({ params }: { params: Promise<{ s
   const parentCrumb = isFoundersRoll
     ? { name: "Founders' Roll", url: "/hall-of-fame/founders-roll" }
     : { name: "Hall of Fame", url: "/hall-of-fame" };
+
+  // Related reading — a curated list of article slugs on the record. Fetch them
+  // and restore the curated order (SQL IN doesn't preserve it).
+  const relatedSlugs = (h.related_article_slugs || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const relatedFetched = relatedSlugs.length ? await getArticlesBySlugs(relatedSlugs) : [];
+  const relatedBySlug = new Map(relatedFetched.map((a) => [a.slug, a]));
+  const related = relatedSlugs
+    .map((s) => relatedBySlug.get(s))
+    .filter((a): a is (typeof relatedFetched)[number] => Boolean(a));
 
   return (
     <article className="max-w-3xl mx-auto">
@@ -133,6 +146,28 @@ export default async function HallOfFameDetail({ params }: { params: Promise<{ s
         <p className="text-center text-neutral-500 font-sans-ui italic">
           Citation forthcoming.
         </p>
+      )}
+
+      {related.length > 0 && (
+        <div className="mt-12 pt-8 rule-top">
+          <h2 className="font-display font-bold text-xl mb-4 uppercase tracking-wider text-neutral-700">
+            Related reading
+          </h2>
+          <ul className="space-y-4">
+            {related.map((a) => (
+              <li key={a.slug}>
+                <Link href={`/article/${a.slug}`} className="group block">
+                  <span className="font-sans-ui text-[10px] uppercase tracking-[0.18em] text-accent font-semibold">
+                    {DESK_NAMES[a.desk as DeskSlug] || a.desk}
+                  </span>
+                  <span className="block font-display font-semibold text-lg leading-snug group-hover:text-accent transition-colors">
+                    {a.title}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       <div className="mt-12 pt-6 rule-top text-center">
