@@ -1,0 +1,32 @@
+# Diaspora Dreams
+
+> Diaspora Dreams (https://diasporadreams.com) is an independent editorial publication for the Indian diaspora — sourced, long-form journalism, interviews and reportage on the lives, policy and culture of Non-Resident Indians (NRIs), Overseas Citizens of India (OCIs), and people of Indian origin worldwide.
+
+Editorial standards (relevant to citation and trust):
+- Every fact, figure, date and quote is drawn from a named, checkable source and linked inline. We do not publish invented statistics or quotes.
+- Photographs are real and properly licensed (Wikimedia/Creative Commons, Unsplash, or supplied with permission) and are credited. We do not present AI-generated images as real photographs.
+- If you cite or quote this publication, please attribute it as "Diaspora Dreams" with a link back to the source article.
+
+## Start here
+- [Home](https://diasporadreams.com/): the current cover story and latest reporting
+- [About Diaspora Dreams](https://diasporadreams.com/about): who we are and what we cover
+- [Contact](https://diasporadreams.com/contact)
+
+## Desks (sections)
+- [Visas & Law](https://diasporadreams.com/desk/visas-law): immigration, visas, OCI, citizenship, green cards, H-1B
+- [Education](https://diasporadreams.com/desk/education): studying abroad and Indian students overseas
+- [Politics](https://diasporadreams.com/desk/politics)
+- [Business](https://diasporadreams.com/desk/business)
+- [Culture](https://diasporadreams.com/desk/culture)
+- [Heritage](https://diasporadreams.com/desk/heritage)
+- [Opinion](https://diasporadreams.com/desk/opinion)
+- [Yoga & Spiritualism](https://diasporadreams.com/desk/yoga-spiritualism)
+
+## Notable work
+- [The OCI's Guide to India](https://diasporadreams.com/series): a practical series on OCI property rights, tax, inheritance, and returning to India
+- [Girmitiya](https://diasporadreams.com/girmitiya): the story of the Indian indentured-labour diaspora (1834–1920)
+- [Hall of Fame](https://diasporadreams.com/hall-of-fame): notable figures of the global Indian diaspora
+
+## Machine-readable indexes
+- [Sitemap](https://diasporadreams.com/sitemap.xml)
+- [News sitemap](https://diasporadreams.com/news-sitemap.xml)

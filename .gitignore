@@ -16,3 +16,13 @@ public/uploads/*
 .turso/
 .vercel
 .env*
+
+# Social-media working assets (posted manually to Instagram/LinkedIn, NOT served
+# by the site) — kept local so ~58M of video frames/carousels don't bloat the
+# repo. The article images the site actually serves live in public/article-img/
+# and ARE committed.
+public/brand/social/grammy-carousel/
+public/brand/social/grammy-photos/
+public/brand/social/grammy-reel-frames/
+public/brand/social/grammy-reel.mp4
+public/brand/social/indian-diaspora-singers-grammy-2026-cultural-moment*.png
