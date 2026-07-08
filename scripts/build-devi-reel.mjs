@@ -59,13 +59,13 @@ function renderPng(inner, extraCss, out) {
 
 // persistent TOP brand bar
 const TOP_CSS = `
-  .brand{position:absolute;top:64px;left:60px;display:flex;align-items:center;gap:22px;}
+  .brand{position:absolute;top:150px;left:60px;display:flex;align-items:center;gap:22px;}
   .seal{width:96px;height:96px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.45);}
   .wordmark{font-family:'Playfair Display',serif;font-weight:900;font-size:40px;line-height:.92;color:#fff;letter-spacing:-.5px;text-shadow:0 2px 12px rgba(0,0,0,.6);}
   .wordmark span{display:block;}
   .credit{margin-top:12px;font-size:25px;font-weight:600;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9);}
   .credit svg{filter:drop-shadow(0 1px 5px rgba(0,0,0,.7));margin-right:8px;}
-  .tag{position:absolute;top:70px;right:60px;text-align:right;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);}
+  .tag{position:absolute;top:156px;right:60px;text-align:right;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6);}
   .tag .yr{font-family:'Playfair Display',serif;font-weight:700;font-size:44px;line-height:1;}
   .tag .sec{font-size:24px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.9;margin-top:6px;}`;
 const TOP_HTML = `<div class="brand"><img class="seal" src="${SEAL}">
