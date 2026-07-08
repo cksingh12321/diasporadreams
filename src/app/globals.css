@@ -53,6 +53,7 @@ img, svg { transition: none; }
 .prose-article figure img { margin: 0 auto; }
 .prose-article figcaption { font-family: theme("fontFamily.sans"); font-size: .85rem; color: #6b6b6b; text-align: center; margin-top: .5rem; }
 .prose-article hr { border: 0; border-top: 1px solid theme("colors.rule"); margin: 2rem 0; }
+.prose-article iframe { display: block; max-width: 100%; margin: 2rem auto; border: 1px solid theme("colors.rule"); border-radius: 4px; }
 
 mark { background: #fef3a4; padding: 0 2px; }
 

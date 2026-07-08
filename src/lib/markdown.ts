@@ -9,15 +9,19 @@ marked.setOptions({
 const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   allowedTags: sanitizeHtml.defaults.allowedTags.concat([
     "img", "figure", "figcaption", "h1", "h2", "h3", "mark", "del", "sub", "sup",
+    "iframe",
   ]),
   allowedAttributes: {
     ...sanitizeHtml.defaults.allowedAttributes,
     a: ["href", "name", "target", "rel", "title"],
     img: ["src", "alt", "title", "width", "height", "loading"],
+    iframe: ["src", "width", "height", "frameborder", "scrolling", "allowtransparency", "loading", "title"],
     code: ["class"],
     pre: ["class"],
     span: ["class"],
   },
+  // Social embeds only — any iframe pointing elsewhere is stripped.
+  allowedIframeHostnames: ["www.instagram.com", "www.youtube.com", "www.youtube-nocookie.com"],
   allowedSchemes: ["http", "https", "mailto", "data"],
   transformTags: {
     // Open links to external sites in a new tab
