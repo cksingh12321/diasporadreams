@@ -31,7 +31,7 @@ export function Header() {
             aria-hidden="true"
             width={1254}
             height={1254}
-            className="hidden md:block shrink-0 w-auto md:h-[68px] rounded-lg"
+            className="block shrink-0 w-auto h-9 sm:h-14 md:h-[68px] rounded-lg"
           />
           {/* Wordmark and tagline are separate crops of the original logo, so the
               tagline can be sized down independently of the name. Same artwork —
