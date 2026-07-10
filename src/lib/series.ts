@@ -257,7 +257,7 @@ export const SERIES: Series[] = [
       { number: 3, title: "Sri Mariamman, Singapore", href: "/article/temples-diaspora-sri-mariamman-singapore", status: "published" },
       { number: 4, title: "Batu Caves, Malaysia", href: "/article/temples-diaspora-batu-caves-malaysia", status: "published" },
       { number: 5, title: "The temples of Trinidad", href: null, status: "coming-soon" },
-      { number: 6, title: "BAPS Abu Dhabi", href: null, status: "coming-soon" },
+      { number: 6, title: "BAPS Abu Dhabi", href: "/article/temples-diaspora-baps-abu-dhabi", status: "published" },
     ],
   },
   {
