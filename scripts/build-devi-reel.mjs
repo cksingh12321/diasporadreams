@@ -37,7 +37,7 @@ const SEGS = [
   { kind: "vid", src: "/tmp/clipB.mp4", dur: 8.0, ss: 1.0,                      // finale procession
     copy: `<h1 class="head">Cardi B &amp; Isha Ambani, front row.</h1>` },
   { kind: "img", src: path.join(DL, "Artboard_38.png"), dur: 3.0,              // finale bow
-    copy: `<h1 class="head">The full story &rarr;</h1><div class="cta">diasporadreams.com</div>` },
+    copy: `<h1 class="head">The full story &rarr;</h1><div class="cta">diasporadreams.com</div><div class="follow">Follow @diaspora_dreams_ for the diaspora&rsquo;s week.</div>` },
 ];
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,7 +83,8 @@ const BOT_CSS = `
   .copy{position:absolute;left:60px;right:60px;bottom:360px;}
   .kick{display:inline-block;font-size:27px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#fff;background:#b03a2e;padding:9px 18px;border-radius:5px;margin-bottom:24px;}
   .head{font-family:'Playfair Display',serif;font-weight:900;font-size:78px;line-height:1.05;letter-spacing:-1px;color:#f4c66a;text-shadow:0 3px 20px rgba(0,0,0,.7);margin:0;}
-  .cta{margin-top:20px;font-size:44px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8);}`;
+  .cta{margin-top:20px;font-size:44px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8);}
+  .follow{margin-top:18px;font-size:28px;font-weight:600;color:#fff;opacity:.85;text-shadow:0 2px 10px rgba(0,0,0,.85);}`;
 const botPngs = SEGS.map((s, i) => {
   const out = `/tmp/devi-bot${i}.png`;
   renderPng(`<div class="band"></div><div class="copy">${s.copy}</div>`, BOT_CSS, out);

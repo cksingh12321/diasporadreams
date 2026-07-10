@@ -41,7 +41,7 @@ const SEGS = [
   { kind: "photo", src: "albanese.jpg", dur: 2.9, kb: "in",
     copy: `<h1 class="head">A stadium full, for a visiting Indian PM.</h1><div class="sub">Indians are among Australia&rsquo;s fastest-growing communities.</div>` },
   { kind: "photo", src: "rangoli-stadium.jpg", dur: 3.0, kb: "out",
-    copy: `<h1 class="head">The full story &rarr;</h1><div class="cta">diasporadreams.com</div>` },
+    copy: `<h1 class="head">The full story &rarr;</h1><div class="cta">diasporadreams.com</div><div class="follow">Follow @diaspora_dreams_ for the diaspora&rsquo;s week.</div>` },
 ];
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +65,8 @@ const CSS = `
   .head{font-family:'Playfair Display',serif;font-weight:900;font-size:76px;line-height:1.05;letter-spacing:-1px;color:#f4c66a;text-shadow:0 3px 20px rgba(0,0,0,.7);margin:0;}
   .sub{margin-top:22px;font-size:34px;line-height:1.28;font-weight:600;color:#fff;opacity:.95;text-shadow:0 2px 12px rgba(0,0,0,.85);}
   .cta{margin-top:20px;font-size:46px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8);}
+  /* follow ask — deliberately smaller than the site CTA (site stays the star) */
+  .follow{margin-top:18px;font-size:28px;font-weight:600;color:#fff;opacity:.85;text-shadow:0 2px 10px rgba(0,0,0,.85);}
   /* stat card (opaque frame) */
   .cardbg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 18%,#20180f 0%,#141210 70%);}
   .mid{position:absolute;left:70px;right:70px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:center;}
