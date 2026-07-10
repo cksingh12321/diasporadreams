@@ -24,8 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const h = await getHallOfFameBySlug(slug);
   if (!h) return {};
+  // If the citation opens "Born <name>, …", surface that birth/original name in
+  // the <title> too — people search the birth name (e.g. "krishna pandit bhanji"
+  // for Ben Kingsley), and it belongs in the title tag, not just the body.
+  const aka = /^Born\s+([^,]+),/.exec(h.citation || "")?.[1]?.trim();
+  const titleName = aka && !h.name.includes(aka) ? `${h.name} (${aka})` : h.name;
   return {
-    title: `${h.name} — Hall of Fame`,
+    title: `${titleName} — Hall of Fame`,
     description: h.citation || h.bio || `${h.name} — Hall of Fame inductee on Diaspora Dreams`,
     alternates: { canonical: `/hall-of-fame/${h.slug}` },
   };
