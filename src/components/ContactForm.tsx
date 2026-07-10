@@ -92,6 +92,22 @@ export function ContactForm({ source = "contact" }: { source?: string }) {
         />
       </label>
 
+      {/* Opt-in only — unchecked by default. Ticking this is the reader's
+          consent to be added to the newsletter; without it, the email is used
+          solely to answer the enquiry. */}
+      <label className="flex items-start gap-3 cursor-pointer">
+        <input
+          type="checkbox"
+          name="subscribe"
+          value="on"
+          className="mt-1 h-4 w-4 shrink-0 accent-[#b03a2e]"
+        />
+        <span className="text-sm text-neutral-700">
+          Also add me to <em>The Monthly</em> — one email a month with the cover story,
+          an interview, and the diaspora news you missed. Unsubscribe any time.
+        </span>
+      </label>
+
       {state.error && <p className="text-sm text-accent">{state.error}</p>}
 
       <div className="flex items-center justify-between gap-4">
