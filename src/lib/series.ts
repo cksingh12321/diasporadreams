@@ -184,8 +184,8 @@ export const SERIES: Series[] = [
       { number: 2, title: "Sri Sri Ravi Shankar", href: "/article/living-gurus-sri-sri-ravi-shankar-art-of-living", status: "published" },
       { number: 3, title: "Mata Amritanandamayi (Amma)", href: "/article/living-gurus-mata-amritanandamayi-amma", status: "published" },
       { number: 4, title: "Swami Chidanand Saraswati", href: "/article/living-gurus-swami-chidanand-saraswati-parmarth", status: "published" },
-      { number: 5, title: "Sister Shivani & the Brahma Kumaris", href: null, status: "coming-soon" },
-      { number: 6, title: "Baba Ramdev", href: null, status: "coming-soon" },
+      { number: 5, title: "Sister Shivani & the Brahma Kumaris", href: "/article/living-gurus-sister-shivani-brahma-kumaris", status: "published" },
+      { number: 6, title: "Baba Ramdev", href: "/article/living-gurus-baba-ramdev-patanjali", status: "published" },
     ],
   },
   {
@@ -202,8 +202,8 @@ export const SERIES: Series[] = [
       { number: 2, title: "Trinidad — doubles and roti", href: "/article/diaspora-plate-trinidad-doubles-roti", status: "published" },
       { number: 3, title: "South Africa — bunny chow", href: "/article/diaspora-plate-south-africa-bunny-chow", status: "published" },
       { number: 4, title: "The Indian-Chinese kitchen", href: "/article/diaspora-plate-indian-chinese-hakka-kitchen", status: "published" },
-      { number: 5, title: "The American Indian restaurant", href: null, status: "coming-soon" },
-      { number: 6, title: "The Gulf", href: null, status: "coming-soon" },
+      { number: 5, title: "The American Indian restaurant", href: "/article/diaspora-plate-american-indian-restaurant", status: "published" },
+      { number: 6, title: "The Gulf", href: "/article/diaspora-plate-gulf-indian-food", status: "published" },
     ],
   },
   {
@@ -220,8 +220,8 @@ export const SERIES: Series[] = [
       { number: 2, title: "Kamala Harris (United States)", href: "/article/power-abroad-kamala-harris-indian-american", status: "published" },
       { number: 3, title: "The Indo-Caribbean premiers", href: "/article/power-abroad-indo-caribbean-premiers", status: "published" },
       { number: 4, title: "The dynasties of Mauritius", href: "/article/power-abroad-mauritius-dynasties-ramgoolam-jugnauth", status: "published" },
-      { number: 5, title: "António Costa (Portugal)", href: null, status: "coming-soon" },
-      { number: 6, title: "Leo Varadkar (Ireland)", href: null, status: "coming-soon" },
+      { number: 5, title: "António Costa (Portugal)", href: "/article/power-abroad-antonio-costa-portugal-goa", status: "published" },
+      { number: 6, title: "Leo Varadkar (Ireland)", href: "/article/power-abroad-leo-varadkar-ireland", status: "published" },
     ],
   },
   {
@@ -239,7 +239,7 @@ export const SERIES: Series[] = [
       { number: 3, title: "Tamil in Malaysia and Singapore", href: "/article/mother-tongues-tamil-malaysia-singapore", status: "published" },
       { number: 4, title: "Gujarati in Britain", href: "/article/mother-tongues-gujarati-in-britain", status: "published" },
       { number: 5, title: "Telugu in America", href: "/article/mother-tongues-telugu-in-america", status: "published" },
-      { number: 6, title: "Sarnami Hindustani (Suriname)", href: null, status: "coming-soon" },
+      { number: 6, title: "Sarnami Hindustani (Suriname)", href: "/article/mother-tongues-sarnami-hindustani-suriname", status: "published" },
     ],
   },
   {
@@ -256,7 +256,7 @@ export const SERIES: Series[] = [
       { number: 2, title: "BAPS Neasden, London", href: "/article/temples-diaspora-baps-neasden-london", status: "published" },
       { number: 3, title: "Sri Mariamman, Singapore", href: "/article/temples-diaspora-sri-mariamman-singapore", status: "published" },
       { number: 4, title: "Batu Caves, Malaysia", href: "/article/temples-diaspora-batu-caves-malaysia", status: "published" },
-      { number: 5, title: "The temples of Trinidad", href: null, status: "coming-soon" },
+      { number: 5, title: "The temples of Trinidad", href: "/article/temples-diaspora-trinidad-temple-in-the-sea", status: "published" },
       { number: 6, title: "BAPS Abu Dhabi", href: "/article/temples-diaspora-baps-abu-dhabi", status: "published" },
     ],
   },
@@ -275,7 +275,7 @@ export const SERIES: Series[] = [
       { number: 3, title: "Investing in Indian equities and mutual funds", href: "/article/nri-money-guide-investing-equities-mutual-funds", status: "published" },
       { number: 4, title: "Buying property in India", href: "/article/nri-money-guide-buying-property-in-india", status: "published" },
       { number: 5, title: "GIFT City and the new options", href: "/article/nri-money-guide-gift-city-ifsc", status: "published" },
-      { number: 6, title: "Tax for the NRI", href: null, status: "coming-soon" },
+      { number: 6, title: "Tax for the NRI", href: "/article/nri-money-guide-tax-for-the-nri", status: "published" },
     ],
   },
   {
@@ -292,7 +292,7 @@ export const SERIES: Series[] = [
       { number: 2, title: "The visa", href: "/article/the-crossing-student-visa-2026", status: "published" },
       { number: 3, title: "The money", href: "/article/the-crossing-money-financing-study-abroad", status: "published" },
       { number: 4, title: "The culture shock", href: "/article/the-crossing-culture-shock", status: "published" },
-      { number: 5, title: "Coming home", href: null, status: "coming-soon" },
+      { number: 5, title: "Coming home", href: "/article/the-crossing-coming-home", status: "published" },
     ],
   },
 ];
