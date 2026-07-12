@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getAllPublishedSlugs, getAllAuthors, getAllHallOfFame } from "@/lib/db";
 import { DESKS } from "@/lib/desks";
 import { REGIONS } from "@/lib/regions";
+import { COUNTRIES } from "@/lib/countries";
+import { getCountryCounts } from "@/lib/db";
 import { absoluteUrl } from "@/lib/site";
 
 // Cache the sitemap for an hour. Long enough that crawlers (including
@@ -44,6 +46,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.7,
     });
+  }
+
+  // Country landing pages — only those that actually have tagged articles.
+  const countryCounts = await getCountryCounts();
+  for (const c of COUNTRIES) {
+    if ((countryCounts[c.slug] || 0) > 0) {
+      entries.push({
+        url: absoluteUrl(`/country/${c.slug}`),
+        lastModified: now,
+        changeFrequency: "weekly",
+        priority: 0.6,
+      });
+    }
   }
 
   const [articles, authors, hof] = await Promise.all([

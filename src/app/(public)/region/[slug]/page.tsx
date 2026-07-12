@@ -5,7 +5,8 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { REGIONS, getRegion, isValidRegion } from "@/lib/regions";
-import { getArticlesByRegion } from "@/lib/db";
+import { countriesForRegion } from "@/lib/countries";
+import { getArticlesByRegion, getCountryCounts } from "@/lib/db";
 
 // Cached render (ISR): generated once, served as static HTML to every reader
 // and crawler, then refreshed at most every 5 min. Was force-dynamic — a server
@@ -33,7 +34,12 @@ export default async function RegionPage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   if (!isValidRegion(slug)) notFound();
   const region = getRegion(slug)!;
-  const articles = await getArticlesByRegion(slug, 60);
+  const [articles, countryCounts] = await Promise.all([
+    getArticlesByRegion(slug, 60),
+    getCountryCounts(),
+  ]);
+  // Country filters — only the countries in this region that actually have stories.
+  const countryFilters = countriesForRegion(slug).filter((c) => (countryCounts[c.slug] || 0) > 0);
 
   return (
     <div>
@@ -50,6 +56,22 @@ export default async function RegionPage({ params }: { params: Promise<{ slug: s
         <p className="mt-4 font-sans-ui text-sm">
           <Link href="/region" className="text-accent hover:text-ink">← All regions</Link>
         </p>
+
+        {countryFilters.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center gap-1.5">
+            <span className="font-sans-ui text-xs text-neutral-500 mr-1">Filter by country:</span>
+            {countryFilters.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/country/${c.slug}`}
+                className="font-sans-ui text-[11px] leading-none text-neutral-600 border border-rule rounded-full px-2 py-1 hover:border-ink hover:text-ink transition-colors"
+              >
+                {c.name}
+                <span className="ml-1 text-neutral-400">{countryCounts[c.slug]}</span>
+              </Link>
+            ))}
+          </div>
+        )}
       </header>
 
       {articles.length === 0 ? (

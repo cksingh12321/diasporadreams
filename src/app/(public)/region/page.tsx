@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { REGIONS } from "@/lib/regions";
-import { getRegionCounts } from "@/lib/db";
+import { countriesForRegion } from "@/lib/countries";
+import { getRegionCounts, getCountryCounts } from "@/lib/db";
 
 // Cached render (ISR): generated once, served as static HTML to every reader
 // and crawler, then refreshed at most every 5 min. Was force-dynamic — a server
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RegionIndexPage() {
-  const counts = await getRegionCounts();
+  const [counts, countryCounts] = await Promise.all([getRegionCounts(), getCountryCounts()]);
 
   return (
     <div>
@@ -35,11 +36,13 @@ export default async function RegionIndexPage() {
         {REGIONS.map((r) => {
           const n = counts[r.slug] || 0;
           return (
-            <li key={r.slug}>
-              <Link
-                href={`/region/${r.slug}`}
-                className="group block border border-rule rounded-lg p-6 h-full hover:border-ink transition-colors"
-              >
+            // The whole tile is bordered, but the country tags are their own
+            // links, so they sit OUTSIDE the region <Link> (no nested anchors).
+            <li
+              key={r.slug}
+              className="group border border-rule rounded-lg p-6 h-full hover:border-ink transition-colors"
+            >
+              <Link href={`/region/${r.slug}`} className="block">
                 <div className="flex items-baseline justify-between gap-3">
                   <h2 className="font-display font-black text-2xl group-hover:text-accent transition-colors">
                     {r.name}
@@ -49,17 +52,27 @@ export default async function RegionIndexPage() {
                   </span>
                 </div>
                 <p className="mt-2 text-neutral-600 font-sans-ui text-sm leading-relaxed">{r.tagline}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {r.countries.map((c) => (
-                    <span
-                      key={c}
-                      className="font-sans-ui text-[11px] leading-none text-neutral-600 border border-rule rounded-full px-2 py-1 group-hover:border-ink/40 transition-colors"
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
               </Link>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {countriesForRegion(r.slug).map((c) => {
+                  const cn = countryCounts[c.slug] || 0;
+                  const base =
+                    "font-sans-ui text-[11px] leading-none border border-rule rounded-full px-2 py-1 transition-colors";
+                  return cn > 0 ? (
+                    <Link
+                      key={c.slug}
+                      href={`/country/${c.slug}`}
+                      className={`${base} text-neutral-700 hover:border-ink hover:text-ink`}
+                    >
+                      {c.name}
+                    </Link>
+                  ) : (
+                    <span key={c.slug} className={`${base} text-neutral-400`}>
+                      {c.name}
+                    </span>
+                  );
+                })}
+              </div>
             </li>
           );
         })}

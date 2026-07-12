@@ -67,6 +67,7 @@ export type Article = {
   body_html: string | null;
   gallery_json: string | null;
   regions: string | null;
+  countries: string | null;
   is_sponsored: number;
   sponsor_name: string | null;
   sponsor_url: string | null;
@@ -259,6 +260,36 @@ export async function getRegionCounts(): Promise<Record<string, number>> {
   for (const { regions } of rows) {
     try {
       const arr = JSON.parse(regions || "[]");
+      if (Array.isArray(arr)) for (const s of arr) if (typeof s === "string") counts[s] = (counts[s] || 0) + 1;
+    } catch {
+      /* skip malformed */
+    }
+  }
+  return counts;
+}
+
+/**
+ * Articles tagged with a given country. `countries` is a JSON array of slugs;
+ * we match the quoted slug as a substring, exactly like getArticlesByRegion.
+ * Country slugs are a fixed set and none is a substring of another. The caller
+ * validates the slug against COUNTRY_SLUGS.
+ */
+export function getArticlesByCountry(country: string, limit = 40) {
+  return many<ArticleWithAuthor>(
+    `${ARTICLE_JOIN} WHERE a.status = 'published' AND a.countries LIKE ? ORDER BY a.published_at DESC LIMIT ?`,
+    [`%"${country}"%`, limit]
+  );
+}
+
+/** Count of published articles per country slug — for gating clickable tags. */
+export async function getCountryCounts(): Promise<Record<string, number>> {
+  const rows = await many<{ countries: string | null }>(
+    `SELECT countries FROM articles WHERE status = 'published' AND countries IS NOT NULL`
+  );
+  const counts: Record<string, number> = {};
+  for (const { countries } of rows) {
+    try {
+      const arr = JSON.parse(countries || "[]");
       if (Array.isArray(arr)) for (const s of arr) if (typeof s === "string") counts[s] = (counts[s] || 0) + 1;
     } catch {
       /* skip malformed */
