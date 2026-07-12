@@ -5,7 +5,7 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { getRegion } from "@/lib/regions";
-import { COUNTRIES, getCountry, isValidCountry, countriesForRegion } from "@/lib/countries";
+import { COUNTRIES, getCountry, isValidCountry, countriesForRegion, countryWithArticle } from "@/lib/countries";
 import { getArticlesByCountry, getCountryCounts } from "@/lib/db";
 
 // Cached render (ISR), same as the region pages — a static URL per country,
@@ -25,9 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const country = getCountry(slug);
   if (!country) return {};
   const region = getRegion(country.region);
+  const withThe = countryWithArticle(country.slug);
   return {
-    title: `The Indian diaspora in ${country.name}`,
-    description: `Stories from Diaspora Dreams on the Indian diaspora in ${country.name}${region ? ` — part of our ${region.name} coverage` : ""}.`,
+    title: `The Indian diaspora in ${withThe}`,
+    description: `Stories from Diaspora Dreams on the Indian diaspora in ${withThe}${region ? ` — part of our ${region.name} coverage` : ""}.`,
     alternates: { canonical: `/country/${country.slug}` },
   };
 }
@@ -63,7 +64,7 @@ export default async function CountryPage({ params }: { params: Promise<{ slug: 
       <header className="rule-bottom pb-6 mb-10">
         <p className="eyebrow">By country{region ? ` · ${region.name}` : ""}</p>
         <h1 className="font-display font-black text-4xl md:text-5xl mt-1">
-          The Indian diaspora in {country.name}
+          The Indian diaspora in {countryWithArticle(country.slug)}
         </h1>
         <p className="mt-4 font-sans-ui text-sm flex flex-wrap gap-x-5 gap-y-1">
           {region && (

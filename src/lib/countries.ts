@@ -90,6 +90,17 @@ export function getCountry(slug: string) {
   return COUNTRIES.find((c) => c.slug === slug);
 }
 
+/** Slugs whose name reads with a definite article ("the United States"). */
+const TAKES_THE = new Set(["united-states", "united-kingdom", "uae", "netherlands"]);
+
+/** Country name with its definite article where English wants one, e.g.
+ * "the United States", "the UAE" — but "Russia", "Canada", "Australia". */
+export function countryWithArticle(slug: string): string {
+  const c = getCountry(slug);
+  if (!c) return "";
+  return (TAKES_THE.has(c.slug) ? "the " : "") + c.name;
+}
+
 export function isValidCountry(slug: string): boolean {
   return COUNTRY_SLUGS.includes(slug);
 }
