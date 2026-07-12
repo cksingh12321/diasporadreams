@@ -36,6 +36,10 @@ export const COUNTRIES: CountryMeta[] = [
   { slug: "germany", name: "Germany", region: "uk-europe", match: /\b(Germany|German|Berlin|Munich|Frankfurt)\b/i },
   { slug: "france", name: "France", region: "uk-europe", match: /\b(France|French|Paris)\b/i },
   { slug: "italy", name: "Italy", region: "uk-europe", match: /\b(Italy|Italian|Rome|Milan)\b/i },
+  { slug: "spain", name: "Spain", region: "uk-europe", match: /\b(Spain|Spanish|Madrid|Barcelona|Canary Islands|Catalonia)\b/i },
+  { slug: "switzerland", name: "Switzerland", region: "uk-europe", match: /\b(Switzerland|Swiss|Zurich|Geneva|Basel)\b/i },
+  { slug: "sweden", name: "Sweden", region: "uk-europe", match: /\b(Sweden|Swedish|Stockholm|Gothenburg)\b/i },
+  { slug: "belgium", name: "Belgium", region: "uk-europe", match: /\b(Belgium|Belgian|Antwerp|Brussels)\b/i },
 
   // — Russia & Eurasia —
   { slug: "russia", name: "Russia", region: "russia-eurasia", match: /\b(Russia|Russian|Moscow|Kazan|Volgograd|Saint Petersburg|St\.?\s?Petersburg|Siberia)\b/i },
@@ -59,6 +63,8 @@ export const COUNTRIES: CountryMeta[] = [
   { slug: "tanzania", name: "Tanzania", region: "africa", match: /\b(Tanzania|Tanzanian|Dar es Salaam|Zanzibar)\b/i },
   { slug: "nigeria", name: "Nigeria", region: "africa", match: /\b(Nigeria|Nigerian|Lagos|Abuja)\b/i },
   { slug: "mauritius", name: "Mauritius", region: "africa", match: /\b(Mauritius|Mauritian|Port Louis)\b/i },
+  { slug: "zimbabwe", name: "Zimbabwe", region: "africa", match: /\b(Zimbabwe|Zimbabwean|Harare|Bulawayo)\b/i },
+  { slug: "zambia", name: "Zambia", region: "africa", match: /\b(Zambia|Zambian|Lusaka)\b/i },
 
   // — Asia-Pacific —
   { slug: "australia", name: "Australia", region: "asia-pacific", match: /\b(Australia|Australian|Sydney|Melbourne|Canberra|Brisbane|Perth)\b/i },
@@ -66,6 +72,11 @@ export const COUNTRIES: CountryMeta[] = [
   { slug: "singapore", name: "Singapore", region: "asia-pacific", match: /\b(Singapore|Singaporean)\b/i },
   { slug: "malaysia", name: "Malaysia", region: "asia-pacific", match: /\b(Malaysia|Malaysian|Kuala Lumpur|Penang)\b/i },
   { slug: "fiji", name: "Fiji", region: "asia-pacific", match: /\b(Fiji|Fijian|Suva)\b/i },
+  { slug: "myanmar", name: "Myanmar", region: "asia-pacific", match: /\b(Myanmar|Burma|Burmese|Yangon|Rangoon)\b/i },
+  { slug: "sri-lanka", name: "Sri Lanka", region: "asia-pacific", match: /\b(Sri Lanka|Sri Lankan|Ceylon|Colombo)\b/i },
+  { slug: "nepal", name: "Nepal", region: "asia-pacific", match: /\b(Nepal|Nepali|Nepalese|Kathmandu|Madhesi)\b/i },
+  { slug: "thailand", name: "Thailand", region: "asia-pacific", match: /\b(Thailand|Thai|Bangkok)\b/i },
+  { slug: "japan", name: "Japan", region: "asia-pacific", match: /\b(Japan|Japanese|Tokyo|Osaka|Nishikasai)\b/i },
 
   // — Caribbean & South America —
   { slug: "trinidad-tobago", name: "Trinidad & Tobago", region: "caribbean-south-america", match: /\b(Trinidad|Tobago|Trinidadian|Port of Spain)\b/i },

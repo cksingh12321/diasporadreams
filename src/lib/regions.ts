@@ -58,13 +58,13 @@ export const REGIONS: RegionMeta[] = [
   {
     slug: "africa",
     name: "Africa",
-    tagline: "South Africa, the East African trading communities, and Mauritius.",
+    tagline: "South Africa, the East and Southern African trading communities, and Mauritius.",
     match: /\b(South Africa|South African|Durban|Johannesburg|Kenya|Kenyan|Uganda|Ugandan|Tanzania|Nigeria|Ghana|Zambia|Zimbabwe|East Africa|Mauritius|Mauritian|R[ée]union)\b/i,
   },
   {
     slug: "asia-pacific",
     name: "Asia-Pacific",
-    tagline: "Australia, New Zealand, Singapore, Southeast Asia, and Fiji.",
+    tagline: "Australia, New Zealand, and the Indian communities of South and Southeast Asia and the Pacific.",
     match: /\b(Australia|Australian|New Zealand|Singapore|Malaysia|Southeast Asia|Fiji|Fijian)\b/i,
   },
   {
