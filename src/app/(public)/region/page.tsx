@@ -49,6 +49,16 @@ export default async function RegionIndexPage() {
                   </span>
                 </div>
                 <p className="mt-2 text-neutral-600 font-sans-ui text-sm leading-relaxed">{r.tagline}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {r.countries.map((c) => (
+                    <span
+                      key={c}
+                      className="font-sans-ui text-[11px] leading-none text-neutral-600 border border-rule rounded-full px-2 py-1 group-hover:border-ink/40 transition-colors"
+                    >
+                      {c}
+                    </span>
+                  ))}
+                </div>
               </Link>
             </li>
           );
