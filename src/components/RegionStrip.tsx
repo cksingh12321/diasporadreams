@@ -26,10 +26,9 @@ export async function RegionStrip() {
             <li key={r.slug}>
               <Link
                 href={`/region/${r.slug}`}
-                className="group inline-flex items-baseline gap-1.5 font-sans-ui text-sm hover:text-accent transition-colors"
+                className="font-sans-ui text-sm font-semibold hover:text-accent transition-colors"
               >
-                <span className="font-semibold">{r.name}</span>
-                <span className="text-[11px] text-neutral-400 group-hover:text-accent">{counts[r.slug]}</span>
+                {r.name}
               </Link>
             </li>
           ))}
