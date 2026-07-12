@@ -48,6 +48,11 @@ export const COUNTRIES: CountryMeta[] = [
   { slug: "kyrgyzstan", name: "Kyrgyzstan", region: "russia-eurasia", match: /\b(Kyrgyzstan|Kyrgyz|Bishkek)\b/i },
   { slug: "belarus", name: "Belarus", region: "russia-eurasia", match: /\b(Belarus|Belarusian|Minsk)\b/i },
 
+  // — Israel & the Levant —
+  { slug: "israel", name: "Israel", region: "israel-levant", match: /\b(Israel|Israeli|Jerusalem|Tel Aviv|Haifa|Beersheba|Bene Israel|Cochin Jew|Baghdadi Jew|Aliyah|Nevatim)\b/i },
+  { slug: "jordan", name: "Jordan", region: "israel-levant", match: /\b(Jordan|Jordanian|Amman)\b/i },
+  { slug: "lebanon", name: "Lebanon", region: "israel-levant", match: /\b(Lebanon|Lebanese|Beirut)\b/i },
+
   // — The Gulf —
   { slug: "uae", name: "UAE", region: "gulf", match: /\b(UAE|United Arab Emirates|Dubai|Abu Dhabi|Sharjah|Emirati|Emirates)\b/i },
   { slug: "saudi-arabia", name: "Saudi Arabia", region: "gulf", match: /\b(Saudi Arabia|Saudi|Riyadh|Jeddah|Mecca|Medina)\b/i },

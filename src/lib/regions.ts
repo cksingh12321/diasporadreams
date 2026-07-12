@@ -18,6 +18,7 @@ export type RegionSlug =
   | "uk-europe"
   | "russia-eurasia"
   | "gulf"
+  | "israel-levant"
   | "africa"
   | "asia-pacific"
   | "caribbean-south-america";
@@ -54,6 +55,12 @@ export const REGIONS: RegionMeta[] = [
     name: "The Gulf",
     tagline: "The UAE, Saudi Arabia, and the working diaspora of the Middle East.",
     match: /\b(Gulf|UAE|Dubai|Abu Dhabi|Saudi|Qatar|Kuwait|Oman|Bahrain)\b/i,
+  },
+  {
+    slug: "israel-levant",
+    name: "Israel & the Levant",
+    tagline: "Israel's Indian-origin Jews, and the caregivers, traders and workers of the eastern Mediterranean.",
+    match: /\b(Israel|Israeli|Jerusalem|Tel Aviv|Haifa|Bene Israel|Cochin Jew|Baghdadi Jew|Aliyah|Jordan|Jordanian|Amman|Lebanon|Lebanese|Beirut|Levant|Palestin)\b/i,
   },
   {
     slug: "africa",
