@@ -13,7 +13,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "By region — the Indian diaspora worldwide",
   description:
-    "Explore Diaspora Dreams by where the story lives: North America, the UK & Europe, the Gulf, Asia-Pacific, and the old indenture diaspora.",
+    "Explore Diaspora Dreams by where the story lives: North America, the UK & Europe, Russia & Eurasia, the Gulf, Asia-Pacific, and the old indenture diaspora.",
   alternates: { canonical: "/region" },
 };
 

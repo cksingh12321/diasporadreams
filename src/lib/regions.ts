@@ -16,6 +16,7 @@
 export type RegionSlug =
   | "north-america"
   | "uk-europe"
+  | "russia-eurasia"
   | "gulf"
   | "africa"
   | "asia-pacific"
@@ -41,6 +42,12 @@ export const REGIONS: RegionMeta[] = [
     name: "UK & Europe",
     tagline: "Britain, Ireland, and the Indian communities of the Continent.",
     match: /\b(United Kingdom|U\.K\.|UK|Britain|British|England|London|Southampton|Westminster|House of Commons|Parliament|Ireland|Irish|BAFTA)\b/,
+  },
+  {
+    slug: "russia-eurasia",
+    name: "Russia & Eurasia",
+    tagline: "Russia, Central Asia, and the Indian students and workers of the old Soviet world.",
+    match: /\b(Russia|Russian|Moscow|Kazan|Volgograd|Saint Petersburg|St\.?\s?Petersburg|Siberia|Eurasia|Kazakhstan|Uzbekistan|Kyrgyz|Central Asia|Soviet|USSR|rouble|ruble)\b/i,
   },
   {
     slug: "gulf",
