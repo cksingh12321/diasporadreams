@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { REGIONS } from "@/lib/regions";
 import { countriesForRegion } from "@/lib/countries";
-import { getRegionCounts, getCountryCounts } from "@/lib/db";
+import { getCountryCounts } from "@/lib/db";
 
 // Cached render (ISR): generated once, served as static HTML to every reader
 // and crawler, then refreshed at most every 5 min. Was force-dynamic — a server
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function RegionIndexPage() {
-  const [counts, countryCounts] = await Promise.all([getRegionCounts(), getCountryCounts()]);
+  const countryCounts = await getCountryCounts();
 
   return (
     <div>
@@ -34,7 +34,6 @@ export default async function RegionIndexPage() {
 
       <ul className="grid sm:grid-cols-2 gap-5">
         {REGIONS.map((r) => {
-          const n = counts[r.slug] || 0;
           return (
             // The whole tile is bordered, but the country tags are their own
             // links, so they sit OUTSIDE the region <Link> (no nested anchors).
@@ -43,14 +42,9 @@ export default async function RegionIndexPage() {
               className="group border border-rule rounded-lg p-6 h-full hover:border-ink transition-colors"
             >
               <Link href={`/region/${r.slug}`} className="block">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h2 className="font-display font-black text-2xl group-hover:text-accent transition-colors">
-                    {r.name}
-                  </h2>
-                  <span className="font-sans-ui text-xs text-neutral-500 whitespace-nowrap">
-                    {n} {n === 1 ? "story" : "stories"}
-                  </span>
-                </div>
+                <h2 className="font-display font-black text-2xl group-hover:text-accent transition-colors">
+                  {r.name}
+                </h2>
                 <p className="mt-2 text-neutral-600 font-sans-ui text-sm leading-relaxed">{r.tagline}</p>
               </Link>
               <div className="mt-3 flex flex-wrap gap-1.5">
