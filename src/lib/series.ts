@@ -186,6 +186,7 @@ export const SERIES: Series[] = [
       { number: 4, title: "Swami Chidanand Saraswati", href: "/article/living-gurus-swami-chidanand-saraswati-parmarth", status: "published" },
       { number: 5, title: "Sister Shivani & the Brahma Kumaris", href: "/article/living-gurus-sister-shivani-brahma-kumaris", status: "published" },
       { number: 6, title: "Baba Ramdev", href: "/article/living-gurus-baba-ramdev-patanjali", status: "published" },
+      { number: 7, title: "Sidheshwar Brahmrishi Gurudev (‘Siddhguru’)", href: "/article/living-gurus-siddheshwar-brahmrishi-gurudev-siddhguru", status: "published" },
     ],
   },
   {
