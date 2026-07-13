@@ -20,6 +20,14 @@ const nextConfig = {
 
       // Renamed desk: study-abroad → education
       { source: "/desk/study-abroad", destination: "/desk/education", permanent: true },
+
+      // Consolidated the old promotional Siddhguru page into the sourced
+      // Living Gurus profile — 308 passes its accrued search equity across.
+      {
+        source: "/article/enlightened-being-exploring-the-divine-essence-of-sri-siddheshwar-brahmrishi-gurudev",
+        destination: "/article/living-gurus-siddheshwar-brahmrishi-gurudev-siddhguru",
+        permanent: true,
+      },
     ];
   },
 };
