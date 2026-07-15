@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { NewsletterPopup } from "@/components/NewsletterPopup";
 import { RegionStrip } from "@/components/RegionStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/jsonld";
@@ -20,6 +21,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           traffic grows enough to monetise; flip NEXT_PUBLIC_ADS_ENABLED and
           re-add the slot then. */}
       <Footer />
+      <NewsletterPopup />
     </>
   );
 }

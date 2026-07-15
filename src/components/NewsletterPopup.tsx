@@ -1,0 +1,162 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
+import { subscribeNewsletter, type SubscribeState } from "@/lib/newsletter-actions";
+
+/**
+ * NewsletterPopup — a small, dismissible bottom-corner slide-in that invites
+ * readers to The Monthly. Deliberately NOT a full-screen interstitial: a
+ * corner card that never blocks content, so it stays clear of Google's
+ * intrusive-interstitial penalty (which would hurt the exact rankings we work
+ * for) and doesn't ambush a first-time reader.
+ *
+ * Engagement-gated (shows after a dwell OR a scroll, whichever comes first) and
+ * shown ONCE — a localStorage flag suppresses it forever after the reader
+ * dismisses or subscribes. Reuses the same subscribeNewsletter server action as
+ * every other signup surface (Beehiiv sync + welcome email + newsroom alert),
+ * tagged source "popup".
+ */
+const KEY = "dd_nl_popup_v1"; // bump the suffix to re-show to everyone after a redesign
+const DWELL_MS = 25_000; // show after 25s on site …
+const SCROLL_FRAC = 0.5; // … or once the reader is halfway down a page
+
+const initial: SubscribeState = {};
+
+export function NewsletterPopup() {
+  const pathname = usePathname();
+  const [mounted, setMounted] = useState(false); // gates the entrance transition
+  const [visible, setVisible] = useState(false);
+  const [closed, setClosed] = useState(false);
+  const [state, action, pending] = useActionState(subscribeNewsletter, initial);
+
+  // The homepage already carries the full-width Monthly banner — showing the
+  // popup there too is redundant. Let it work everywhere else (article and
+  // section pages, where readers dwell and the banner isn't in view).
+  const suppressed = pathname === "/";
+
+  // decide whether/when to reveal
+  useEffect(() => {
+    if (suppressed) return;
+    try {
+      if (localStorage.getItem(KEY)) return; // already dismissed or subscribed
+    } catch {
+      /* private mode — just proceed */
+    }
+    let fired = false;
+    const reveal = () => {
+      if (fired) return;
+      fired = true;
+      setVisible(true);
+      requestAnimationFrame(() => setMounted(true));
+      cleanup();
+    };
+    const timer = window.setTimeout(reveal, DWELL_MS);
+    const onScroll = () => {
+      const el = document.documentElement;
+      const max = el.scrollHeight - el.clientHeight;
+      if (max > 0 && el.scrollTop / max >= SCROLL_FRAC) reveal();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    function cleanup() {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+    }
+    return cleanup;
+  }, [suppressed]);
+
+  // remember a successful subscribe so it never shows again
+  useEffect(() => {
+    if (state.ok) {
+      try {
+        localStorage.setItem(KEY, "subscribed");
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [state.ok]);
+
+  const dismiss = () => {
+    try {
+      localStorage.setItem(KEY, "dismissed");
+    } catch {
+      /* ignore */
+    }
+    setMounted(false);
+    window.setTimeout(() => setClosed(true), 200);
+  };
+
+  if (!visible || closed) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-label="Subscribe to The Monthly newsletter"
+      className={`fixed z-50 bottom-4 right-4 left-4 sm:left-auto sm:w-[380px] font-sans-ui
+        transition-all duration-300 ease-out
+        ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
+    >
+      <div
+        className="relative border border-rule rounded-2xl shadow-[0_12px_40px_rgba(20,16,12,0.22)] overflow-hidden"
+        style={{ backgroundColor: "#f7f2e9" }}
+      >
+        {/* brand accent bar */}
+        <div className="h-1.5 bg-accent" />
+        <button
+          type="button"
+          onClick={dismiss}
+          aria-label="Dismiss"
+          className="absolute top-3 right-3 w-7 h-7 grid place-items-center rounded-full text-neutral-500 hover:bg-ink hover:text-paper transition-colors text-lg leading-none"
+        >
+          ×
+        </button>
+
+        <div className="p-5">
+          <span className="inline-flex items-center gap-2 rounded-full bg-ink text-paper px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.15em]">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+            The Monthly
+          </span>
+
+          {state.ok ? (
+            <p className="mt-3 font-display font-bold text-lg text-ink">{state.message}</p>
+          ) : (
+            <>
+              <h2 className="mt-3 font-display font-black text-2xl leading-tight tracking-tight text-ink">
+                Read the diaspora&rsquo;s month.
+              </h2>
+              <p className="mt-1.5 text-sm text-neutral-600 leading-relaxed">
+                One email a month from <em>Diaspora Dreams</em> — the cover story, an interview,
+                and the news you missed. Free.
+              </p>
+
+              <form action={action} className="mt-4 flex flex-col gap-2">
+                <input type="hidden" name="source" value="popup" />
+                {/* honeypot */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="you@somewhere.com"
+                  autoComplete="email"
+                  className="w-full bg-paper border border-rule rounded-full px-4 py-2.5 outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 text-sm"
+                />
+                <button
+                  type="submit"
+                  disabled={pending}
+                  className="bg-ink text-paper rounded-full px-4 py-2.5 hover:bg-accent disabled:opacity-60 font-semibold text-sm"
+                >
+                  {pending ? "Subscribing…" : "Subscribe →"}
+                </button>
+              </form>
+              {state.error && <p className="mt-2 text-xs text-accent">{state.error}</p>}
+              <p className="mt-2.5 text-[11px] text-neutral-400">
+                No spam. Unsubscribe any time.
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
