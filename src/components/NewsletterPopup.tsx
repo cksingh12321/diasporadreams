@@ -16,8 +16,11 @@ import { subscribeNewsletter, type SubscribeState } from "@/lib/newsletter-actio
  * every other signup surface (Beehiiv sync + welcome email + newsroom alert),
  * tagged source "popup".
  */
+const KEY = "dd_nl_popup_v3";
 const DWELL_MS = 8_000; // show after 8s on site …
 const SCROLL_FRAC = 0.35; // … or once the reader is ~a third down a page
+const SNOOZE_DISMISS = 4 * 60 * 60 * 1000; // dismissers: re-ask after ~4 hours
+const SNOOZE_SUBSCRIBE = 30 * 24 * 60 * 60 * 1000; // subscribers: leave alone a month
 
 const initial: SubscribeState = {};
 
@@ -27,9 +30,15 @@ export function NewsletterPopup() {
   const [closed, setClosed] = useState(false);
   const [state, action, pending] = useActionState(subscribeNewsletter, initial);
 
-  // No persistence by request: the popup reappears on every page load. Dismiss
-  // hides it for the current view only; a refresh brings it back.
+  // Snooze window (stored as an expiry timestamp): subscribers are left alone
+  // for a month, dismissers re-asked after a few hours. Outside the window it
+  // shows again on the next page load.
   useEffect(() => {
+    try {
+      if (Date.now() < Number(localStorage.getItem(KEY) || 0)) return; // still snoozed
+    } catch {
+      /* private mode — just proceed */
+    }
     let fired = false;
     const reveal = () => {
       if (fired) return;
@@ -57,7 +66,23 @@ export function NewsletterPopup() {
     return cleanup;
   }, []);
 
+  // A successful subscribe → leave them alone for a month.
+  useEffect(() => {
+    if (state.ok) {
+      try {
+        localStorage.setItem(KEY, String(Date.now() + SNOOZE_SUBSCRIBE));
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [state.ok]);
+
   const dismiss = () => {
+    try {
+      localStorage.setItem(KEY, String(Date.now() + SNOOZE_DISMISS));
+    } catch {
+      /* ignore */
+    }
     setMounted(false);
     window.setTimeout(() => setClosed(true), 200);
   };
