@@ -16,7 +16,6 @@ import { subscribeNewsletter, type SubscribeState } from "@/lib/newsletter-actio
  * every other signup surface (Beehiiv sync + welcome email + newsroom alert),
  * tagged source "popup".
  */
-const KEY = "dd_nl_popup_v2"; // bump the suffix to re-show to everyone after a redesign
 const DWELL_MS = 8_000; // show after 8s on site …
 const SCROLL_FRAC = 0.35; // … or once the reader is ~a third down a page
 
@@ -28,13 +27,9 @@ export function NewsletterPopup() {
   const [closed, setClosed] = useState(false);
   const [state, action, pending] = useActionState(subscribeNewsletter, initial);
 
-  // decide whether/when to reveal
+  // No persistence by request: the popup reappears on every page load. Dismiss
+  // hides it for the current view only; a refresh brings it back.
   useEffect(() => {
-    try {
-      if (localStorage.getItem(KEY)) return; // already dismissed or subscribed
-    } catch {
-      /* private mode — just proceed */
-    }
     let fired = false;
     const reveal = () => {
       if (fired) return;
@@ -62,23 +57,7 @@ export function NewsletterPopup() {
     return cleanup;
   }, []);
 
-  // remember a successful subscribe so it never shows again
-  useEffect(() => {
-    if (state.ok) {
-      try {
-        localStorage.setItem(KEY, "subscribed");
-      } catch {
-        /* ignore */
-      }
-    }
-  }, [state.ok]);
-
   const dismiss = () => {
-    try {
-      localStorage.setItem(KEY, "dismissed");
-    } catch {
-      /* ignore */
-    }
     setMounted(false);
     window.setTimeout(() => setClosed(true), 200);
   };
