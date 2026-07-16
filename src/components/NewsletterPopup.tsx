@@ -1,6 +1,5 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { subscribeNewsletter, type SubscribeState } from "@/lib/newsletter-actions";
 
@@ -17,27 +16,20 @@ import { subscribeNewsletter, type SubscribeState } from "@/lib/newsletter-actio
  * every other signup surface (Beehiiv sync + welcome email + newsroom alert),
  * tagged source "popup".
  */
-const KEY = "dd_nl_popup_v1"; // bump the suffix to re-show to everyone after a redesign
-const DWELL_MS = 25_000; // show after 25s on site …
-const SCROLL_FRAC = 0.5; // … or once the reader is halfway down a page
+const KEY = "dd_nl_popup_v2"; // bump the suffix to re-show to everyone after a redesign
+const DWELL_MS = 8_000; // show after 8s on site …
+const SCROLL_FRAC = 0.35; // … or once the reader is ~a third down a page
 
 const initial: SubscribeState = {};
 
 export function NewsletterPopup() {
-  const pathname = usePathname();
   const [mounted, setMounted] = useState(false); // gates the entrance transition
   const [visible, setVisible] = useState(false);
   const [closed, setClosed] = useState(false);
   const [state, action, pending] = useActionState(subscribeNewsletter, initial);
 
-  // The homepage already carries the full-width Monthly banner — showing the
-  // popup there too is redundant. Let it work everywhere else (article and
-  // section pages, where readers dwell and the banner isn't in view).
-  const suppressed = pathname === "/";
-
   // decide whether/when to reveal
   useEffect(() => {
-    if (suppressed) return;
     try {
       if (localStorage.getItem(KEY)) return; // already dismissed or subscribed
     } catch {
@@ -51,19 +43,24 @@ export function NewsletterPopup() {
       requestAnimationFrame(() => setMounted(true));
       cleanup();
     };
-    const timer = window.setTimeout(reveal, DWELL_MS);
-    const onScroll = () => {
-      const el = document.documentElement;
-      const max = el.scrollHeight - el.clientHeight;
-      if (max > 0 && el.scrollTop / max >= SCROLL_FRAC) reveal();
+    // Robust scroll read across browsers/layouts.
+    const scrolledEnough = () => {
+      const y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const max = (document.documentElement.scrollHeight || document.body.scrollHeight) - window.innerHeight;
+      return max > 200 && y / max >= SCROLL_FRAC;
     };
+    const onScroll = () => {
+      if (scrolledEnough()) reveal();
+    };
+    const timer = window.setTimeout(reveal, DWELL_MS); // fallback dwell
     window.addEventListener("scroll", onScroll, { passive: true });
+    if (scrolledEnough()) reveal(); // already scrolled on load
     function cleanup() {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
     }
     return cleanup;
-  }, [suppressed]);
+  }, []);
 
   // remember a successful subscribe so it never shows again
   useEffect(() => {
