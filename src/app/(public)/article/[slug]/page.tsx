@@ -8,7 +8,7 @@ import { articleLd, breadcrumbLd } from "@/lib/jsonld";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { SmartImage } from "@/components/SmartImage";
-import { InlineNewsletterCTA, InlineCommissionCTA } from "@/components/ArticlePromos";
+import { InlineNewsletterCTA, InlineCommissionCTA, HandbookCTA, articleWantsHandbook } from "@/components/ArticlePromos";
 import { AffiliateBox } from "@/components/AffiliateBox";
 import { affiliateBoxForArticle } from "@/lib/affiliate";
 import { splitAfterParagraph } from "@/lib/split-html";
@@ -77,6 +77,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   // Affiliate resources box — hidden until a real tracking URL is configured
   // (see src/lib/affiliate.ts), and never on paid posts or short briefs.
   const affiliateBoxKey = !sponsored && !brief ? affiliateBoxForArticle(a) : null;
+  // OCI/NRI pieces get the handbook offer (a distilled version of what they're
+  // reading) in place of the generic newsletter CTA — far higher intent.
+  const showHandbook = !sponsored && !brief && articleWantsHandbook(a.slug);
   const seriesContext = findSeriesContextForArticle(`/article/${a.slug}`);
   // Portrait-figure series use tall portrait heroes that must not be cropped —
   // show them whole on a matte instead of the default full-bleed cover crop.
@@ -246,7 +249,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       {bodyBottom && (
         <div className="max-w-prose mx-auto">
-          <InlineNewsletterCTA />
+          {showHandbook ? <HandbookCTA /> : <InlineNewsletterCTA />}
         </div>
       )}
 

@@ -11,6 +11,62 @@
 import Link from "next/link";
 import { getHomepageSeries } from "@/lib/series";
 import { InlineNewsletter } from "./NewsletterSignup";
+import { LEAD_MAGNET } from "@/lib/site";
+
+/**
+ * Whether an article should show the OCI Handbook CTA instead of the generic
+ * newsletter prompt. True for the OCI / NRI-money cluster — the exact readers
+ * the handbook is built for, and our best-ranking commercial pages. Callers
+ * also gate on !is_brief and !is_sponsored.
+ */
+const HANDBOOK_TOPIC = /(oci|nri|remittance|repatriat|fema)/i;
+export function articleWantsHandbook(slug: string): boolean {
+  return HANDBOOK_TOPIC.test(slug);
+}
+
+/**
+ * Mid-article handbook offer — shown on OCI/NRI articles in place of the
+ * generic newsletter CTA. Leads with the free handbook (a distilled version of
+ * the very piece the reader is on), which converts far better than a plain
+ * "subscribe" ask at the reader's highest-attention moment.
+ */
+export function HandbookCTA({ source = "article-oci-handbook" }: { source?: string }) {
+  return (
+    <aside
+      aria-label={`Free download: ${LEAD_MAGNET.title}`}
+      className="my-10 rounded-xl border border-rule overflow-hidden"
+    >
+      <div className="bg-ink text-paper px-6 py-5">
+        <p className="font-sans-ui text-[10px] uppercase tracking-[0.2em] font-semibold text-accent">
+          Free for subscribers
+        </p>
+        <p className="font-display font-black text-2xl mt-1 leading-tight">
+          Get the whole guide as a handbook.
+        </p>
+        <p className="mt-2 text-sm text-paper/70 max-w-md leading-relaxed">
+          <em>{LEAD_MAGNET.title}</em> — property, tax, inheritance, returning &amp; schooling in
+          India, distilled into 14 pages with checklists. Yours free when you join The Monthly.
+        </p>
+      </div>
+      <div className="bg-gradient-to-br from-amber-50 via-paper to-stone-100 px-6 py-5">
+        <div className="max-w-sm">
+          <InlineNewsletter source={source} />
+        </div>
+        <p className="mt-2.5 text-[11px] text-neutral-500 font-sans-ui">
+          Already subscribed?{" "}
+          <a
+            href={LEAD_MAGNET.path}
+            target="_blank"
+            rel="noopener"
+            className="underline underline-offset-2 hover:text-accent font-semibold"
+          >
+            Download the handbook →
+          </a>
+        </p>
+      </div>
+    </aside>
+  );
+}
 
 /**
  * Mid-article newsletter prompt. Sits where the MPU used to be — the
