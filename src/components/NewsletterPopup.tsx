@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { subscribeNewsletter, type SubscribeState } from "@/lib/newsletter-actions";
+import { LEAD_MAGNET } from "@/lib/site";
 
 /**
  * NewsletterPopup — a small, dismissible bottom-corner slide-in that invites
@@ -119,15 +120,26 @@ export function NewsletterPopup() {
           </span>
 
           {state.ok ? (
-            <p className="mt-3 font-display font-bold text-lg text-ink">{state.message}</p>
+            <div className="mt-3">
+              <p className="font-display font-bold text-lg text-ink leading-snug">{state.message}</p>
+              <p className="mt-1.5 text-sm text-neutral-600">Your handbook is ready — grab it here:</p>
+              <a
+                href={LEAD_MAGNET.path}
+                target="_blank"
+                rel="noopener"
+                className="mt-2.5 inline-block bg-accent text-paper rounded-full px-4 py-2.5 hover:bg-ink font-semibold text-sm"
+              >
+                Download the handbook ↓
+              </a>
+            </div>
           ) : (
             <>
               <h2 className="mt-3 font-display font-black text-2xl leading-tight tracking-tight text-ink">
-                Read the diaspora&rsquo;s month.
+                The OCI Holder&rsquo;s 2026 Handbook &mdash; free.
               </h2>
               <p className="mt-1.5 text-sm text-neutral-600 leading-relaxed">
-                One email a month from <em>Diaspora Dreams</em> — the cover story, an interview,
-                and the news you missed. Free.
+                Join <em>The Monthly</em> and we&rsquo;ll send you our 14-page guide to property, tax,
+                inheritance, returning &amp; schooling in India. One email a month after that. Free.
               </p>
 
               <form action={action} className="mt-4 flex flex-col gap-2">
@@ -147,12 +159,12 @@ export function NewsletterPopup() {
                   disabled={pending}
                   className="bg-ink text-paper rounded-full px-4 py-2.5 hover:bg-accent disabled:opacity-60 font-semibold text-sm"
                 >
-                  {pending ? "Subscribing…" : "Subscribe →"}
+                  {pending ? "Sending…" : "Get the handbook →"}
                 </button>
               </form>
               {state.error && <p className="mt-2 text-xs text-accent">{state.error}</p>}
               <p className="mt-2.5 text-[11px] text-neutral-400">
-                No spam. Unsubscribe any time.
+                Free PDF. One email a month. Unsubscribe any time.
               </p>
             </>
           )}

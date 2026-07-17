@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>The OCI Holder's 2026 Handbook — Diaspora Dreams</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 17mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1c1712;
+    background: #f7f2e9;
+    font-size: 10.4pt;
+    line-height: 1.5;
+  }
+  .sans { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+
+  /* ---------- COVER ---------- */
+  .cover {
+    page-break-after: always;
+    min-height: 258mm;
+    display: flex;
+    flex-direction: column;
+    background: #17130f;
+    color: #f7f2e9;
+    margin: -16mm -15mm 0;
+    padding: 26mm 20mm 22mm;
+    position: relative;
+  }
+  .cover .accent { position: absolute; left: 0; top: 0; bottom: 0; width: 8mm; background: #b03a2e; }
+  .cover .seal { width: 60px; height: 60px; border-radius: 50%; display:block; }
+  .cover .kicker {
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    text-transform: uppercase; letter-spacing: 0.28em; font-size: 9pt; font-weight: 700;
+    color: #e6b9b2; margin-top: 30mm;
+  }
+  .cover h1 { font-size: 40pt; line-height: 1.02; font-weight: 900; margin: 8mm 0 0; letter-spacing: -0.5px; }
+  .cover h1 .thin { display:block; font-size: 21pt; font-weight: 400; font-style: italic; color:#d8cdb8; margin-top: 6mm; letter-spacing: 0; }
+  .cover .rule { height: 2px; background: #b03a2e; width: 60mm; margin: 14mm 0 8mm; }
+  .cover .sub { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11pt; color:#cabfa d; color:#cbc0ac; max-width: 120mm; line-height:1.55; }
+  .cover .foot { margin-top: auto; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-size:9.5pt; color:#b6ab97; display:flex; justify-content:space-between; align-items:flex-end; }
+  .cover .foot .brand { font-family: Georgia, serif; font-size: 13pt; color:#f7f2e9; font-weight:700; }
+  .cover .foot .tag { color:#e6b9b2; font-size:8.5pt; letter-spacing:0.12em; text-transform:uppercase; }
+
+  /* ---------- GENERAL ---------- */
+  h2.chapter {
+    page-break-before: always;
+    font-size: 20pt; font-weight: 900; letter-spacing:-0.3px; line-height:1.1;
+    margin: 0 0 1mm; padding-top: 2mm;
+  }
+  h2.chapter .num {
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    display:block; font-size:9pt; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:#b03a2e; margin-bottom:3mm;
+  }
+  .lede { font-style: italic; color:#4a4034; font-size:11pt; margin: 2mm 0 5mm; line-height:1.5; }
+  h3 { font-size: 12.5pt; font-weight: 700; margin: 6mm 0 1.5mm; color:#17130f; }
+  p { margin: 0 0 2.6mm; }
+  a { color: #9c342a; text-decoration: none; }
+  strong { color:#17130f; }
+  ul, ol { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: 1.4mm; }
+  .divider { border:0; border-top:1px solid #d9cfbb; margin: 5mm 0; }
+  section { page-break-inside: auto; }
+
+  /* boxes */
+  .callout {
+    background: #efe6d3; border-left: 3px solid #b03a2e; border-radius: 2px;
+    padding: 4mm 5mm; margin: 4mm 0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-size:9.6pt; line-height:1.5;
+    page-break-inside: avoid;
+  }
+  .callout .h { font-weight:700; text-transform:uppercase; letter-spacing:0.14em; font-size:8.5pt; color:#9c342a; display:block; margin-bottom:2mm; }
+  .checklist {
+    background:#fff; border:1px solid #ddd3bf; border-radius:4px; padding:4mm 5mm; margin:4mm 0;
+    page-break-inside: avoid;
+  }
+  .checklist .h { font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-weight:700; font-size:9pt; letter-spacing:0.14em; text-transform:uppercase; color:#17130f; margin-bottom:2.5mm; }
+  .checklist ul { list-style:none; padding-left:0; margin:0; }
+  .checklist li { position:relative; padding-left:7mm; margin-bottom:2mm; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-size:9.6pt; line-height:1.45; }
+  .checklist li:before { content:"☐"; position:absolute; left:0; top:-0.5mm; color:#b03a2e; font-size:12pt; }
+
+  table { width:100%; border-collapse: collapse; margin:4mm 0; font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-size:9.2pt; page-break-inside: avoid; }
+  th { text-align:left; background:#17130f; color:#f7f2e9; padding:2.4mm 3mm; font-size:8.6pt; text-transform:uppercase; letter-spacing:0.08em; }
+  td { padding:2.4mm 3mm; border-bottom:1px solid #e0d6c2; vertical-align:top; }
+  tr:nth-child(even) td { background:#efe6d3; }
+
+  .pitfalls { counter-reset: pf; }
+  .pitfall { page-break-inside: avoid; margin-bottom:3mm; padding-left:9mm; position:relative; }
+  .pitfall:before { counter-increment: pf; content: counter(pf); position:absolute; left:0; top:0; width:6mm; height:6mm; background:#b03a2e; color:#fff; border-radius:50%; text-align:center; font-family:-apple-system,sans-serif; font-size:8.5pt; font-weight:700; line-height:6mm; }
+  .pitfall b { color:#17130f; }
+
+  /* contents */
+  .toc { font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+  .toc .row { display:flex; align-items:baseline; padding:2.4mm 0; border-bottom:1px solid #e0d6c2; }
+  .toc .n { color:#b03a2e; font-weight:800; width:9mm; font-size:11pt; }
+  .toc .t { font-weight:600; font-size:11pt; color:#17130f; }
+  .toc .d { color:#6a5f4f; font-size:9pt; margin-top:0.5mm; }
+
+  .intro-title { font-size:15pt; font-weight:900; margin:0 0 3mm; }
+  .disclaimer { font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-size:8.6pt; color:#6a5f4f; line-height:1.5; background:#efe6d3; padding:3.5mm 4mm; border-radius:3px; margin:4mm 0; }
+
+  /* back page */
+  .back h2.chapter { color:#17130f; }
+  .resource { font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-size:9.6pt; margin-bottom:2.5mm; }
+  .resource b { color:#17130f; }
+  .monthly-box { background:#17130f; color:#f7f2e9; border-radius:6px; padding:6mm 6mm; margin:5mm 0; }
+  .monthly-box .k { color:#e6b9b2; text-transform:uppercase; letter-spacing:0.2em; font-size:8.5pt; font-weight:700; font-family:-apple-system,sans-serif; }
+  .monthly-box h3 { color:#f7f2e9; font-size:16pt; margin:2mm 0 2mm; }
+  .monthly-box p { color:#cbc0ac; font-family:-apple-system,sans-serif; font-size:9.6pt; }
+  .monthly-box ul { color:#e8dfcd; font-family:-apple-system,sans-serif; font-size:9.6pt; }
+  .monthly-box strong { color:#f4ede0; }
+  .monthly-box em { color:#e6b9b2; }
+</style>
+</head>
+<body>
+
+<!-- ===================== COVER ===================== -->
+<div class="cover">
+  <span class="accent"></span>
+  <img class="seal" src="LOGO_PLACEHOLDER" alt="Diaspora Dreams" />
+  <div class="kicker">A Diaspora Dreams Field Guide · 2026 Edition</div>
+  <h1>The OCI Holder's<br/>2026 Handbook
+    <span class="thin">Property, tax, inheritance, returning &amp; educating a child — the essentials, distilled.</span>
+  </h1>
+  <div class="rule"></div>
+  <div class="sub">A plain-language companion for the Overseas Citizen of India cardholder navigating life back home — what the card lets you do, what changed in 2026, and the paperwork that decides whether your India works for you or against you.</div>
+  <div class="foot">
+    <div>
+      <div class="brand">Diaspora Dreams</div>
+      <div class="tag">Building Bridges Across Nations</div>
+    </div>
+    <div>diasporadreams.com</div>
+  </div>
+</div>
+
+<!-- ===================== INTRO / CONTENTS ===================== -->
+<section>
+  <p class="intro-title">How to use this handbook</p>
+  <p>Every rule here is drawn from <em>Diaspora Dreams</em>' long-form OCI reporting, which traces each figure back to a primary source — the Foreign Exchange Management Act, the Income-tax Act, Ministry of Home Affairs notifications, the Reserve Bank of India, Supreme Court judgments, and the official admissions portals. This is the <strong>distilled version</strong>: the rules, the numbers, the doors in and out, and the mistakes that cost diaspora families the most. Where you want the full argument and the source links, each chapter points you to the complete guide on the site.</p>
+
+  <div class="disclaimer">
+    <strong>This handbook is journalism, not legal, tax, or financial advice.</strong> The Indian rules change with almost every Finance Act and notification, and the right answer for any individual turns on facts specific to them — residency, country, the state a property sits in, the source of funds, the chain of title. Treat this as an informed map, not a substitute for a qualified Indian chartered accountant and, where property or estates are involved, a lawyer in the relevant Indian jurisdiction.
+  </div>
+
+  <div class="callout">
+    <span class="h">What's new in 2026 — read this first</span>
+    <ul style="margin:0; padding-left:5mm;">
+      <li><strong>The card goes digital.</strong> Under the Citizenship (Amendment) Rules 2026, India is rolling out a fully digital <strong>e-OCI</strong> system — with a new fine for those who don't keep passport details updated.</li>
+      <li><strong>Residency net tightens.</strong> From <strong>1 April 2026</strong>, the 120-day residency threshold for OCIs/NRIs with Indian-source income above ₹15 lakh is reinforced — more high-income cardholders will cross into tax residency.</li>
+      <li><strong>Moving home got cheaper.</strong> The Transfer of Residence duty-free allowance rose to <strong>₹7.5 lakh</strong> (from ₹5 lakh) under the Baggage Rules, 2026.</li>
+      <li><strong>Probate eased.</strong> The Repealing and Amending Bill, 2025 removes the mandatory-probate rule (Section 213) for Hindus, Sikhs, Jains, Buddhists and Parsis in Mumbai, Chennai and Kolkata — <em>check that the notification has issued before relying on it.</em></li>
+      <li><strong>Outbound-money threshold up.</strong> The LRS TCS threshold rose to <strong>₹10 lakh</strong> a year (from ₹7 lakh).</li>
+    </ul>
+  </div>
+
+  <p class="intro-title" style="margin-top:6mm;">What's inside</p>
+  <div class="toc">
+    <div class="row"><span class="n">1</span><div><div class="t">What the OCI actually is</div><div class="d">A lifetime visa, not citizenship — what it gives, what it withholds, and what India has quietly changed since 2015.</div></div></div>
+    <div class="row"><span class="n">2</span><div><div class="t">Property — buying, selling, repatriating</div><div class="d">What you can own, the farmland wall, the three doors around it, and the money on the way out.</div></div></div>
+    <div class="row"><span class="n">3</span><div><div class="t">Tax — the six layers</div><div class="d">Residency, source, accounts, TDS, treaty relief and TCS — and how they combine for you.</div></div></div>
+    <div class="row"><span class="n">4</span><div><div class="t">Inheritance &amp; wills</div><div class="d">Which law governs the estate, the daughters' rights, and why a will costs nothing and saves years.</div></div></div>
+    <div class="row"><span class="n">5</span><div><div class="t">Returning to India</div><div class="d">The one day that decides your tax year, the RNOR glide path, customs, and banking on a clock.</div></div></div>
+    <div class="row"><span class="n">6</span><div><div class="t">Educating a child in India</div><div class="d">Four pathways into the IITs, NITs, AIIMS and the private universities — and the 2021 cut-off that splits them.</div></div></div>
+  </div>
+</section>
+
+<!-- ===================== CH 1 ===================== -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter One</span>What the OCI actually is</h2>
+  <p class="lede">The Overseas Citizen of India card is a lifetime visa to India that carries most — but not all — of the practical rights of Indian citizenship. It is a document, not a status. It does not make you a citizen.</p>
+
+  <p>India does not permit dual citizenship; Article 9 of the Constitution makes that explicit. What the card does is let a foreign citizen of Indian origin enter, leave, live in, work in, study in, own most property in, and run businesses in India without a visa or residency permit. For most cardholders — the professional, the second-generation child visiting grandparents, the retiree wintering in India — it works exactly as intended.</p>
+
+  <h3>What the card gives you</h3>
+  <ul>
+    <li>A <strong>multiple-entry, lifelong visa</strong> — you enter on the OCI card alongside your foreign passport.</li>
+    <li><strong>No FRRO registration</strong>, for a stay of any length.</li>
+    <li><strong>Parity with NRIs</strong> in most financial, educational and economic matters — NRE/NRO accounts, mutual funds, university fee structures.</li>
+    <li>The right to <strong>own most residential and commercial property</strong>, to <strong>work and run businesses</strong> in most sectors, and to <strong>practise most professions</strong> on the same registration terms as citizens.</li>
+  </ul>
+
+  <h3>What it withholds</h3>
+  <ul>
+    <li>You <strong>cannot vote</strong>, stand for office, or hold a government job.</li>
+    <li>You <strong>cannot buy agricultural land, farmhouses or plantations</strong> — the single most common surprise (see Chapter 2).</li>
+    <li>You <strong>need special permission</strong> for journalism, research, missionary work, mountaineering in protected areas, and visits to certain restricted regions.</li>
+    <li>You <strong>do not get an Indian passport</strong> — you travel on your foreign one, with the OCI card alongside.</li>
+  </ul>
+
+  <h3>What India has changed — and why most cardholders didn't notice</h3>
+  <p>"Lifelong" and "permanent" are technically true and practically misleading. The <strong>2021 MHA notification</strong> re-cast OCI holders from near-citizens to "foreign nationals enjoying special privileges," consolidating the permission requirements above. Cards must be <strong>re-issued on passport renewal</strong> for holders under 20 and once after 50. And the status <strong>can be cancelled</strong> — the grounds in the Citizenship Act include a broadly-worded public-interest clause that has been used against journalists and activists. The numbers are small; the precedent is established.</p>
+
+  <div class="callout">
+    <span class="h">The honest posture</span>
+    Treat the OCI as a privilege to be maintained, renewed and stayed-informed-about — not as a settled status that will never change. That single shift in mindset prevents most of the trouble cardholders run into.
+  </div>
+
+  <div class="checklist">
+    <div class="h">OCI quick-check</div>
+    <ul>
+      <li>Passport details on your OCI card match your <em>current</em> passport (a mismatch is the #1 cause of airport trouble).</li>
+      <li>If your passport was renewed and you're under 20 or over 50, file for OCI re-issuance — don't assume the card "still works."</li>
+      <li>Never buy agricultural land under OCI status; speak to an advocate before any rural land transaction.</li>
+      <li>Applying for journalism/research/restricted-area access? File the permission well in advance.</li>
+      <li>Carry the OCI card <em>and</em> passport together — some airlines won't board you for India without seeing the card.</li>
+    </ul>
+  </div>
+  <p class="sans" style="font-size:9pt;color:#6a5f4f;">Full guide: <em>The OCI is not citizenship — what it actually is</em> · diasporadreams.com</p>
+</section>
+
+<!-- ===================== CH 2 ===================== -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter Two</span>Property — buying, selling, repatriating</h2>
+  <p class="lede">Yes, OCIs can buy residential and commercial property in India — any number, no value ceiling, no RBI approval. What they cannot touch is farmland. The 2021 Supreme Court scare did not change this.</p>
+
+  <p>Property rights sit under the <strong>Foreign Exchange Management Act, 1999 (FEMA)</strong> and its <strong>Non-debt Instruments Rules, 2019</strong>. The <strong>2021 MHA notification</strong> confirmed OCIs are at parity with NRIs for buying and selling immovable property — <em>except</em> agricultural land, farmhouses and plantations. The day-to-day detail lives in the RBI's Master Direction.</p>
+
+  <h3>What you can buy</h3>
+  <p>Any number of <strong>residential</strong> and <strong>commercial</strong> properties, no ceiling, no prior RBI approval, no need to be physically present. Payment must run through banking channels — remittance from abroad, or from an NRE/NRO/FCNR account. Joint ownership with another OCI or NRI is fine; with a non-resident foreigner who never held Indian citizenship, it is not.</p>
+
+  <h3>What you cannot buy — and the three doors around it</h3>
+  <p>No <strong>agricultural land, farmhouse or plantation</strong> — not one acre, not with approval, not through an Indian company. The definition of "agricultural land" is wider than the words suggest: a hill retreat, a Coorg coffee estate, a Konkan orchard, a Nashik vineyard are all off-limits. Three narrow exceptions:</p>
+  <table>
+    <tr><th>Door</th><th>What it allows</th></tr>
+    <tr><td><b>Inheritance</b><br/>(widest)</td><td>You may inherit <em>any</em> immovable property, including farmland, from a resident or a lawfully-holding NRI/OCI. No RBI approval needed.</td></tr>
+    <tr><td><b>Gift from a relative</b><br/>(narrower)</td><td>Residential/commercial only, from a resident or NRI/OCI "relative." Agricultural land as a gift is treated by conservative advice as <em>not</em> permitted.</td></tr>
+    <tr><td><b>Pre-acquisition</b><br/>(closes behind you)</td><td>Farmland you owned <em>while still an Indian citizen</em> you may keep — but you cannot acquire more.</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="h">The 2021 case that nearly broke things</span>
+    <em>Asha John Divianathan v. Vikram Malhotra</em> (Supreme Court, Feb 2021) voided a foreign-citizen transfer made without RBI permission — and diaspora WhatsApp groups panicked. But the case interpreted the old <strong>FERA 1973</strong>, repealed in 2000. The RBI's <strong>11 January 2022 clarification</strong> confirmed in writing that under today's FEMA regime NRIs and OCIs need <em>no</em> prior RBI approval — except for farmland. The position has been stable since. The case is a reminder that foreign-exchange law has teeth, not a rule change.
+  </div>
+
+  <h3>The money: in, out, and what the tax authority takes</h3>
+  <ul>
+    <li><strong>In:</strong> banking channels only. Cash and informal routes create immediate FEMA exposure.</li>
+    <li><strong>Capital gains on sale:</strong> held over 24 months → long-term. <strong>20% with indexation</strong> for property acquired before 23 July 2024; <strong>12.5% without indexation</strong> for acquisitions on/after that date. Under 24 months → short-term, at slab rates.</li>
+    <li><strong>TDS trap:</strong> the buyer must withhold tax on the <em>entire sale price</em>, not the gain — 20% (LTCG) or 30% (STCG) plus surcharge and cess. This routinely over-withholds. The remedy is a <strong>Lower Deduction Certificate</strong>, applied for <em>before</em> the sale.</li>
+    <li><strong>Repatriation:</strong> up to <strong>US$1 million per financial year</strong> via your NRO account, with <strong>Form 15CA</strong> (self-declaration) and <strong>Form 15CB</strong> (a CA's certificate) filed <em>before</em> the transfer.</li>
+  </ul>
+
+  <div class="checklist">
+    <div class="h">Five pitfalls that trip buyers</div>
+    <ul>
+      <li>"Buying" farmland in a relative's name — a benami transaction; the paper owner is the legal owner and you have no enforceable claim.</li>
+      <li>Cash payments outside a banking channel — FEMA penalties plus tax exposure.</li>
+      <li>Not verifying the seller's title and FEMA history — a foreign-citizen link in the chain of title is your risk.</li>
+      <li>Letting TDS crystallise without a Lower Deduction Certificate — recovering the over-withholding takes an ITR cycle and, sometimes, years.</li>
+      <li>Doing Form 15CA/15CB after the fact — banks won't release funds without them first.</li>
+    </ul>
+  </div>
+  <p class="sans" style="font-size:9pt;color:#6a5f4f;">Full guide: <em>Can OCI cardholders buy property in India? The 2026 rules</em> · diasporadreams.com</p>
+</section>
+
+<!-- ===================== CH 3 ===================== -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter Three</span>Tax — the six layers</h2>
+  <p class="lede">OCI status by itself decides nothing about your tax. What decides it is residency, source, where your money sits, withholding, treaty relief, and the catch on outbound money. Here they are, in order.</p>
+
+  <h3>Layer 1 — Residency (days, not status)</h3>
+  <p>You are resident in India for a financial year if you're present <strong>182 days or more</strong>; or <strong>60 days or more</strong> in the year <em>and</em> 365+ across the four prior years. For persons of Indian origin with Indian-source income over <strong>₹15 lakh</strong>, that 60-day trigger extends to <strong>120 days</strong> — reinforced from 1 April 2026. Even if you become resident this way, you're usually classed <strong>Resident but Not Ordinarily Resident (RNOR)</strong>, taxed only on Indian-source income. For the OCI abroad most of the year, the position holds: <strong>NRI for tax, taxed in India only on Indian-source income.</strong></p>
+
+  <h3>Layer 2 — Source</h3>
+  <p>Taxable in India: rent from Indian property, capital gains on Indian assets, interest on Indian deposits, dividends from Indian companies, business income, salary for services rendered in India, pension from a former Indian employer. Foreign-source income — your Toronto salary, a London flat's rent, US dividends — is <strong>outside the Indian net</strong>, even if remitted to India.</p>
+
+  <h3>Layer 3 — The accounts</h3>
+  <table>
+    <tr><th>Account</th><th>Holds</th><th>Interest taxed in India?</th></tr>
+    <tr><td><b>NRE</b></td><td>Foreign earnings remitted in (rupees)</td><td><b>No</b> — tax-free; fully repatriable</td></tr>
+    <tr><td><b>FCNR</b></td><td>Foreign-currency fixed deposit</td><td><b>No</b> — tax-free; no FX risk</td></tr>
+    <tr><td><b>NRO</b></td><td>Indian-source income (rent, dividends, pension)</td><td><b>Yes</b> — fully taxable, TDS applies</td></tr>
+  </table>
+  <p>The rule of thumb: foreign earnings → NRE/FCNR; Indian earnings → NRO. Don't mis-credit between them — banks reject it and it creates audit risk.</p>
+
+  <h3>Layer 4 — TDS (withholding)</h3>
+  <p>Section 195 withholds at source on most Indian-source income: <strong>rent 30%</strong> (no threshold — from the first rupee), <strong>NRO interest 30%</strong>, <strong>dividends 20%</strong>, capital gains 20%/12.5% on the whole sale price. Withholding is gross; your real liability is usually lower. A <strong>Lower Deduction Certificate</strong> (section 197), obtained before the income is paid, fixes it. Note the section 87A rebate that zeroes tax up to ₹7 lakh is <em>not</em> available to non-residents.</p>
+
+  <h3>Layer 5 — DTAA (the reducer)</h3>
+  <p>India's Double Taxation Avoidance Agreements cap Indian tax on cross-border income below the domestic rate — dividends often to 5–15%, interest to 10–15%. To claim it, give the deductor a <strong>Tax Residency Certificate</strong> plus <strong>Form 10F</strong> and a no-permanent-establishment declaration, <em>before</em> the income is paid. Miss that, and you deduct at the full domestic rate and chase relief later by refund.</p>
+
+  <h3>Layer 6 — TCS on outbound money</h3>
+  <p>Under the Liberalised Remittance Scheme, money sent <em>out</em> of India above <strong>₹10 lakh</strong> a year attracts TCS — 0% for loan-funded education, 2% for other education/medical/tour packages, <strong>20% for everything else</strong>. It applies to residents (including OCIs who've moved to India and still send money abroad), and all of it is reclaimable against your year-end tax.</p>
+
+  <div class="callout">
+    <span class="h">Both sides report — don't assume invisibility</span>
+    FBAR (US), and equivalents in the UK, Canada and Australia, require you to declare Indian accounts. Under the Common Reporting Standard, India reports your accounts to foreign tax authorities automatically. "Out of sight" is not a strategy; FBAR penalties alone can equal the account balance.
+  </div>
+
+  <div class="checklist">
+    <div class="h">The discipline that keeps tax cheap</div>
+    <ul>
+      <li>PAN in place before any significant Indian transaction.</li>
+      <li>TRC + Form 10F filed with your bank <em>early in the year</em>, before interest/dividends are paid.</li>
+      <li>Lower Deduction Certificate applied for <em>before</em> any major asset sale.</li>
+      <li>Annual ITR filed even when no tax is due — it's how you reclaim over-withheld TDS.</li>
+      <li>Reciprocal foreign-side disclosure (FBAR/FATCA/CRS) done in full, on time.</li>
+    </ul>
+  </div>
+  <p class="sans" style="font-size:9pt;color:#6a5f4f;">Full guide: <em>Do OCI cardholders pay tax in India? The 2026 guide</em> · diasporadreams.com</p>
+</section>
+
+<!-- ===================== CH 4 ===================== -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter Four</span>Inheritance &amp; wills</h2>
+  <p class="lede">Most Indian estates run on default settings: no will, no plan, no conversation. For an OCI thirteen time zones away, that default is the slow tax — months of paperwork, frozen accounts, sibling disputes. This is the chapter where preparing costs almost nothing and not preparing costs years.</p>
+
+  <h3>Which law governs the estate</h3>
+  <p>Indian inheritance is three laws, chosen by the deceased's religion at death: the <strong>Hindu Succession Act, 1956</strong> (Hindus, Sikhs, Jains, Buddhists); <strong>Muslim personal law</strong>; and the <strong>Indian Succession Act, 1925</strong> (Christians, Parsis, Jews — and the framework for wills generally). For most OCI families, a Hindu parent dying intestate means Section 8 and "Class I" heirs — widow, sons, daughters and mother taking equal shares.</p>
+
+  <div class="callout">
+    <span class="h">Daughters are coparceners — the Vineeta Sharma rule</span>
+    In <em>Vineeta Sharma v. Rakesh Sharma</em> (2020), the Supreme Court settled that daughters have coparcenary rights by birth in ancestral property, <strong>equal to sons and regardless of whether the father was alive in 2005</strong>. The thirty-year North Indian arrangement — a wedding for the daughters, the land for the sons — is no longer the legal default. It is still the social default in many families. The gap is where the litigation lives.
+  </div>
+
+  <h3>Why most Indian fathers don't write wills — and why yours should</h3>
+  <p>A will costs almost nothing: a clear, witnessed document, ideally with a doctor or lawyer to attest capacity. Yet most don't get written — for cultural reasons (the old default was assumed), superstition (that writing one hastens death), and the difficulty of the family conversation. The OCI child's job is to make the case that <em>not</em> writing a will is itself a decision — to leave the children fighting in a district court. Often that case can only be made by a sibling still in India, or a trusted family lawyer the OCI funds.</p>
+
+  <h3>Two changes worth knowing</h3>
+  <ul>
+    <li><strong>Probate eased (2025).</strong> The Repealing and Amending Bill, 2025 omits Section 213 of the Indian Succession Act — ending mandatory probate for Hindus, Sikhs, Jains, Buddhists and Parsis in Mumbai, Chennai and Kolkata. <em>Confirm the notification has issued before relying on it.</em> Even where not required, probate is often still the smart move — banks and sub-registrars act far more readily on a probated will.</li>
+    <li><strong>No inheritance tax.</strong> India abolished estate duty in 1985. The inheritance itself isn't taxed — only the income it later earns (rent, interest, gains) is, on standard NRI rules.</li>
+  </ul>
+
+  <h3>The two-jurisdiction problem</h3>
+  <p>Immovable property is governed by the law where it sits; movables by the deceased's domicile. A father's Powai flat, Toronto accounts and your London home can pull in three regimes. The clean answer for most cross-border estates is <strong>two wills</strong> — one for Indian assets (drafted by an Indian lawyer), one for the rest — each expressly referring to the other so the later one doesn't accidentally revoke the earlier.</p>
+
+  <h3>What actually happens at the bank</h3>
+  <p>Inheriting in India is a procession of counters — bank, locker, sub-registrar, tehsildar, housing society — each wanting the original death certificate, the will or letters of administration, the legal-heir certificate, an indemnity bond on the right stamp, and one document you didn't know existed. For the OCI, two things save the trip: a <strong>Power of Attorney</strong> to a trusted person in India, and getting the documentary core in order <em>before you leave</em> — 10–15 certified death certificates, the legal-heir certificate, the original/probated will. Repatriate inherited proceeds through your NRO account, up to US$1m a year, with Form 15CA/15CB.</p>
+
+  <div class="checklist">
+    <div class="h">The estate conversation — before there's anything to manage</div>
+    <ul>
+      <li>Ask your parents whether a will exists — and where.</li>
+      <li>If not, fund the lawyer and let a resident sibling or trusted cousin lead the conversation.</li>
+      <li>For cross-border assets, set up two coordinated wills, not one boilerplate will.</li>
+      <li>Keep certified death certificates and a legal-heir certificate to hand; grant a POA in India.</li>
+      <li>Remember: inheritance isn't taxed — its future income is.</li>
+    </ul>
+  </div>
+  <p class="sans" style="font-size:9pt;color:#6a5f4f;">Full guide: <em>Inheritance, wills, and the OCI estate</em> · diasporadreams.com</p>
+</section>
+
+<!-- ===================== CH 5 ===================== -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter Five</span>Returning to India</h2>
+  <p class="lede">Roughly 300,000 NRIs return each year, and the trend is rising. The plane is the easy part. The return runs through tax-residency arithmetic, customs at the cargo port, and bank accounts that must be redesignated on a clock. Here are the four levers.</p>
+
+  <h3>Lever 1 — The one day that decides your tax year</h3>
+  <p>Land on <strong>1 October</strong> and you hit 182 days in that financial year — a tax resident. Land on <strong>2 October</strong> and you're at 181 — non-resident. One day; an enormous difference in treatment. Plan the calendar around the 182 figure (with the ₹15-lakh/120-day caveat from Chapter 3).</p>
+
+  <h3>Lever 2 — RNOR, the three-year glide path</h3>
+  <p>Even once resident, a returning person of Indian origin usually qualifies as <strong>RNOR for up to three financial years</strong> — during which <strong>foreign income stays untaxed in India</strong>: foreign salary, overseas rental, foreign interest/dividends/gains, foreign pensions. Only Indian-source income is taxed — the same exposure you had as an NRI. This window is when to time the big events: sell the US house, crystallise long-held gains, start the 401(k) drawdown, unwind a UK pension. Miss it and the same unwind happens under full Indian tax on worldwide income, up to 30% plus surcharge and cess.</p>
+
+  <div class="callout">
+    <span class="h">Transfer of Residence — a once-in-a-lifetime customs entitlement</span>
+    Relocating with your household? The <strong>Baggage Rules, 2026</strong> raised the ToR duty-free allowance to <strong>₹7.5 lakh</strong> (stays of two years+). A named list of appliances qualifies for <strong>15% concessional duty</strong> instead of the 38.5% baggage rate. It's a <em>one-shot lifetime</em> entitlement: inventory the household before packing, ship to the <strong>cargo port</strong> (JNPT, Chennai, Kolkata, the ICDs) not the airport, use the Red Channel with the ToR form pre-filled, and engage a clearing agent (₹15,000–₹40,000). The duty saving on a mid-range move runs ₹5–10 lakh.
+  </div>
+
+  <h3>Lever 3 — Banking redesignation, on a clock</h3>
+  <p>The day you become resident under FEMA, your accounts must be redesignated — this is not optional. <strong>NRE and NRO</strong> convert to resident rupee accounts (interest becomes taxable as resident interest). <strong>FCNR(B)</strong> can run to maturity but not be renewed. An <strong>RFC account</strong> lets returnees keep foreign-currency exposure. Operating an NRE account after becoming resident is a technical FEMA breach — redesignate within 30 days as a safe norm.</p>
+
+  <h3>Lever 4 — The host-country exit</h3>
+  <p>Don't leave loose ends behind you: <strong>US</strong> — partial-year departure return; green-card holders should consider Form I-407 abandonment (US citizens/green-card holders stay taxable on global income until they formally exit). <strong>UK</strong> — file the P85, get an NT code for continuing UK income. <strong>Canada</strong> — notify the CRA; watch deemed-disposition tax. <strong>Australia</strong> — final return with the cease-residence date. <strong>Gulf/Singapore</strong> — mostly clean, but close pensions and tenancies properly.</p>
+
+  <div class="checklist">
+    <div class="h">The return, six months out</div>
+    <ul>
+      <li>Model the 182-day line and choose an arrival date deliberately.</li>
+      <li>Map your RNOR window and time foreign-asset sales inside it.</li>
+      <li>Plan the Transfer of Residence shipment and paperwork before you pack.</li>
+      <li>Diarise account redesignation for the week you land.</li>
+      <li>Complete the host-country departure filings.</li>
+      <li>Build in reversibility — rent for year one before you buy; the emotional return has no spreadsheet.</li>
+    </ul>
+  </div>
+  <p class="sans" style="font-size:9pt;color:#6a5f4f;">Full guide: <em>Returning to India — the OCI's relocation guide</em> · diasporadreams.com</p>
+</section>
+
+<!-- ===================== CH 6 ===================== -->
+<section>
+  <h2 class="chapter"><span class="num">Chapter Six</span>Educating a child in India</h2>
+  <p class="lede">The pathways into India's best universities for diaspora children exist and are well-defined — spread across four schemes, two exam systems, and one date that splits the rule book in two.</p>
+
+  <h3>The four pathways</h3>
+  <table>
+    <tr><th>For…</th><th>Route</th><th>Key facts</th></tr>
+    <tr><td><b>IITs</b></td><td>JEE Advanced (foreign/OCI-F track)</td><td>IITs <em>don't</em> use DASA. Foreign/OCI-F candidates skip JEE Main and sit JEE Advanced directly; up to 10% supernumerary seats; three attempts.</td></tr>
+    <tr><td><b>NITs, IIITs, SPAs</b></td><td>DASA (via JEE Main)</td><td>JEE Main compulsory. ~US$4,000/semester (non-SAARC); Gulf-worker children (CIWG) pay Indian-national fees; ~15% of seats.</td></tr>
+    <tr><td><b>Medicine / AIIMS</b></td><td>NEET-UG via MCC</td><td>AIIMS has <b>no NRI quota</b>. NEET-UG is non-negotiable. Only ~7 Foreign-National seats across AIIMS (~US$75,000) vs subsidised All-India-Quota seats.</td></tr>
+    <tr><td><b>Ashoka, JGU, Krea, FLAME</b></td><td>Direct application</td><td>Essays, transcripts, recommendations; SAT/ACT/IB accepted. ₹8–15 lakh/year — below US/UK cost.</td></tr>
+  </table>
+  <p>Overlaid on all four is the <strong>ICCR scholarship scheme</strong> — full/partial funding for foreign-national and certain OCI/PIO students, provided the child completed schooling (to Class XII) <em>abroad</em> and hasn't studied in India for 3–5 years prior.</p>
+
+  <div class="callout">
+    <span class="h">The 4 March 2021 cut-off — check your card's issue date first</span>
+    OCI cards issued <strong>before 4 March 2021</strong> let a child choose to apply as a foreign national <em>or</em> at par with Indian nationals. Cards issued <strong>on or after 4 March 2021</strong> are treated as foreign-national only. The issue date appears on every application document and determines which exam, route and fee apply — check it early in the planning cycle.
+  </div>
+
+  <div class="checklist">
+    <div class="h">Five pitfalls that cost a place</div>
+    <ul>
+      <li>Assuming IIT participates in DASA — it doesn't; that's the JEE Advanced foreign track.</li>
+      <li>Missing the ICCR five-year non-residence rule (a child at an Indian boarding school is ineligible).</li>
+      <li>Confusing the AIIMS Foreign-National seat with an "NRI seat" — there is no NRI quota at AIIMS.</li>
+      <li>Under-planning documentation — AIU equivalence certificates alone take 6–12 weeks.</li>
+      <li>Reading the headline tuition, not the all-in cost — hostel, mess, deposits, return visits.</li>
+    </ul>
+  </div>
+  <p class="sans" style="font-size:9pt;color:#6a5f4f;">Full guide: <em>How OCI students apply to India's premier institutes</em> · diasporadreams.com</p>
+</section>
+
+<!-- ===================== BACK PAGE ===================== -->
+<section class="back">
+  <h2 class="chapter"><span class="num">Where to go next</span>Official channels &amp; the full guides</h2>
+
+  <h3>Do it through the official portals — they're free</h3>
+  <div class="resource"><b>OCI &amp; visa services</b> — ociservices.gov.in (the government's own channel; avoid paid middlemen for the basics).</div>
+  <div class="resource"><b>Property, accounts &amp; repatriation (FEMA)</b> — the Reserve Bank of India, rbi.org.in.</div>
+  <div class="resource"><b>Tax, Form 10F, residency &amp; returns</b> — the Income Tax Department, incometax.gov.in.</div>
+  <div class="resource"><b>OCI rights &amp; notifications</b> — Ministry of Home Affairs (Foreigners Division), mha.gov.in.</div>
+  <div class="resource"><b>Admissions</b> — jeeadv.ac.in, dasanit.org, mcc.nic.in, a2ascholarships.iccr.gov.in, and each institute's own page.</div>
+  <p class="sans" style="font-size:9pt;color:#6a5f4f;margin-top:2mm;">For anything consequential — a property sale, an estate, a relocation, a residency question — a qualified Indian chartered accountant, and a lawyer in the relevant state, will save you many times their fee.</p>
+
+  <h3>Read the full, sourced guides</h3>
+  <p>Every chapter here is the short version. The complete guides on the site carry the argument in full, the exact figures in context, and a linked annexure of primary sources for each claim:</p>
+  <ul class="sans" style="font-size:9.4pt;">
+    <li>The OCI is not citizenship — what it actually is</li>
+    <li>Can OCI cardholders buy property in India? The 2026 rules</li>
+    <li>Do OCI cardholders pay tax in India? The 2026 guide</li>
+    <li>Inheritance, wills, and the OCI estate</li>
+    <li>Returning to India — the OCI's relocation guide</li>
+    <li>How OCI students apply to India's premier institutes</li>
+  </ul>
+  <p class="sans" style="font-size:9.4pt;">All at <strong>diasporadreams.com</strong> → the OCI's Guide to India.</p>
+
+  <div class="monthly-box">
+    <div class="k">You're reading this because you joined The Monthly</div>
+    <h3>One email a month. The diaspora, in full.</h3>
+    <p>This handbook is our thank-you for subscribing. Once a month, The Monthly brings you three things you won't find on the site: <strong>The Letter</strong> — a short editor's essay, newsletter-only; <strong>the five-minute Brief</strong> — what actually mattered for people like you, and what to ignore; and <strong>Deadline Watch</strong> — the visa, OCI, tax and remittance changes that affect you, flagged before you miss them.</p>
+    <p style="margin-bottom:0;">Free. No spam. Unsubscribe any time. — <em>The Editor, Diaspora Dreams</em></p>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Reminder:</strong> This handbook is journalism, not legal, tax, or financial advice, and reflects the rules as understood in 2026. Figures and provisions change with Finance Acts and notifications. Verify the current position and consult a qualified professional before acting. © 2026 Diaspora Dreams · Building Bridges Across Nations.
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { CONTACT_EMAIL, SITE_URL, SITE_NAME, SITE_TAGLINE } from "./site";
+import { CONTACT_EMAIL, SITE_URL, SITE_NAME, SITE_TAGLINE, LEAD_MAGNET } from "./site";
 
 /**
  * Sends contact-form submissions to the newsroom inbox via Gmail SMTP.
@@ -86,15 +86,19 @@ export async function sendWelcomeEmail(opts: {
 
   const firstName = (opts.name || "").trim().split(/\s+/)[0];
   const greeting = firstName ? `Hi ${firstName},` : "Hi there,";
+  const handbookUrl = `${SITE_URL}${LEAD_MAGNET.path}`;
 
   const text = [
     greeting,
     "",
     `Thanks for subscribing to ${SITE_NAME} — long-form journalism for the Indian diaspora worldwide.`,
     "",
-    "Here's what to expect. Once a month we send The Monthly: the cover story, one long interview, and the news you might have missed from across our desks — Politics, Business, Visas & Law, Culture, Heritage, Education and more. One email a month, no spam, and you can unsubscribe any time.",
+    `First, your welcome gift: ${LEAD_MAGNET.title} — our 14-page guide to buying property, tax, inheritance, returning, and educating a child in India, distilled from our reporting and sourced to the primary law. Download it here:`,
+    handbookUrl,
     "",
-    "While you wait for the first dispatch, start here:",
+    "Then, once a month, The Monthly brings you three things you won't find on the site: The Letter (a short editor's essay, newsletter-only), the five-minute Brief (what actually mattered for people like you, and what to ignore), and Deadline Watch (the visa, OCI, tax and remittance changes that affect you, flagged before you miss them). One email a month, no spam, and you can unsubscribe any time.",
+    "",
+    "Explore the site while you wait for the first dispatch:",
     SITE_URL,
     "",
     "Warmly,",
@@ -115,11 +119,17 @@ export async function sendWelcomeEmail(opts: {
       <tr><td style="padding:32px 36px;font-size:16px;line-height:1.65;color:#2b2b2b;">
         <p style="margin:0 0 16px;">${greeting}</p>
         <p style="margin:0 0 16px;">Thanks for subscribing to <em>${SITE_NAME}</em> — long-form journalism for the Indian diaspora worldwide.</p>
-        <p style="margin:0 0 16px;">Here's what to expect. Once a month we send <strong>The Monthly</strong>: the cover story, one long interview, and the news you might have missed from across our desks — Politics, Business, Visas &amp; Law, Culture, Heritage, Education and more. One email a month, no spam, and you can unsubscribe any time.</p>
-        <p style="margin:24px 0;text-align:center;">
-          <a href="${SITE_URL}" style="display:inline-block;background:#1a1a1a;color:#fbf9f5;text-decoration:none;font-weight:600;font-size:15px;padding:12px 28px;border-radius:8px;">Start reading &rarr;</a>
+        <p style="margin:0 0 8px;">First, your welcome gift:</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3ead8;border:1px solid #e3ddd1;border-radius:10px;margin:0 0 20px;"><tr><td style="padding:20px 22px;">
+          <div style="font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:19px;color:#1a1a1a;line-height:1.2;">${LEAD_MAGNET.title}</div>
+          <p style="margin:8px 0 16px;font-size:14px;line-height:1.55;color:#4a4034;">A 14-page field guide to buying property, tax, inheritance, returning, and educating a child in India — distilled from our reporting and sourced to the primary law.</p>
+          <a href="${handbookUrl}" style="display:inline-block;background:#b03a2e;color:#fbf9f5;text-decoration:none;font-weight:700;font-size:15px;padding:12px 26px;border-radius:8px;">Download the handbook (PDF) &darr;</a>
+        </td></tr></table>
+        <p style="margin:0 0 16px;">Then, once a month, <strong>The Monthly</strong> brings you three things you won't find on the site: <strong>The Letter</strong>, a short editor's essay written only for subscribers; <strong>the five-minute Brief</strong>, what actually mattered for people like you and what to ignore; and <strong>Deadline Watch</strong>, the visa, OCI, tax and remittance changes that affect you — flagged before you miss them. One email a month, no spam, unsubscribe any time.</p>
+        <p style="margin:20px 0 0;">
+          <a href="${SITE_URL}" style="color:#b03a2e;text-decoration:underline;font-weight:600;font-size:15px;">Explore the site while you wait &rarr;</a>
         </p>
-        <p style="margin:0;color:#2b2b2b;">Warmly,<br>The Editor<br><span style="color:#6b6b6b;">${SITE_NAME}</span></p>
+        <p style="margin:20px 0 0;color:#2b2b2b;">Warmly,<br>The Editor<br><span style="color:#6b6b6b;">${SITE_NAME}</span></p>
       </td></tr>
       <tr><td style="padding:18px 36px 28px;border-top:1px solid #e3ddd1;font-size:12px;line-height:1.5;color:#8a8378;">
         You're receiving this because you subscribed at <a href="${SITE_URL}" style="color:#b03a2e;">${SITE_URL.replace(/^https?:\/\//, "")}</a>. To unsubscribe, just reply to this email and say the word.

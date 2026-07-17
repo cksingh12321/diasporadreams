@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { subscribeNewsletter, type SubscribeState } from "@/lib/newsletter-actions";
+import { LEAD_MAGNET } from "@/lib/site";
 
 const initial: SubscribeState = {};
 
@@ -29,14 +30,25 @@ export function NewsletterBanner({ source = "homepage" }: { source?: string }) {
           The diaspora,<br className="hidden sm:inline" /> once a month.
         </h2>
         <p className="mt-4 text-neutral-700 max-w-xl mx-auto leading-relaxed">
-          A monthly digest from <em>Diaspora Dreams</em> — the cover story, one long interview,
-          and the news you missed from across our eight desks. Free. No spam. Unsubscribe any time.
+          Subscribe and we&rsquo;ll send you <strong>{LEAD_MAGNET.title}</strong> free — our 14-page
+          guide to property, tax, inheritance, returning &amp; schooling in India. Then, once a month:
+          The Letter, a five-minute Brief, and Deadline Watch. No spam. Unsubscribe any time.
         </p>
 
         {state.ok ? (
-          <div className="mt-8 inline-flex items-center gap-3 bg-paper border border-rule rounded-full px-6 py-3 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <p className="font-display font-bold text-lg text-ink">{state.message}</p>
+          <div className="mt-8 flex flex-col items-center gap-4">
+            <div className="inline-flex items-center gap-3 bg-paper border border-rule rounded-full px-6 py-3 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <p className="font-display font-bold text-lg text-ink">{state.message}</p>
+            </div>
+            <a
+              href={LEAD_MAGNET.path}
+              target="_blank"
+              rel="noopener"
+              className="inline-block bg-accent text-paper rounded-full px-6 py-3 font-semibold hover:bg-ink shadow-sm"
+            >
+              Download your handbook ↓
+            </a>
           </div>
         ) : (
           <form action={action} className="mt-8 flex flex-col sm:flex-row gap-2 max-w-lg mx-auto font-sans-ui">
@@ -93,11 +105,21 @@ export function NewsletterMini({ source = "footer" }: { source?: string }) {
     <div>
       <p className="eyebrow mb-2">The Monthly</p>
       <p className="text-sm text-neutral-600 mb-3">
-        One email a month. The cover story, an interview, and the news you missed.
+        Subscribe for a free 14-page OCI handbook, then one email a month.
       </p>
 
       {state.ok ? (
-        <p className="text-sm text-accent font-semibold">{state.message}</p>
+        <div>
+          <p className="text-sm text-accent font-semibold">{state.message}</p>
+          <a
+            href={LEAD_MAGNET.path}
+            target="_blank"
+            rel="noopener"
+            className="mt-1.5 inline-block text-sm font-semibold underline underline-offset-2 hover:text-accent"
+          >
+            Download your handbook ↓
+          </a>
+        </div>
       ) : (
         <form action={action} className="flex flex-col gap-2 font-sans-ui">
           <input type="hidden" name="source" value={source} />
