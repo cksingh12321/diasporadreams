@@ -308,7 +308,7 @@ export const SERIES: Series[] = [
     desk: "culture",
     parts: [
       { number: 1, title: "The NRI film — how DDLJ made the diaspora Bollywood's muse", href: "/article/nri-film-ddlj-bollywood-diaspora", status: "published" },
-      { number: 2, title: "The diaspora auteurs — Mira Nair, Deepa Mehta, Gurinder Chadha", href: null, status: "coming-soon" },
+      { number: 2, title: "The diaspora auteurs — Mira Nair, Deepa Mehta, Gurinder Chadha", href: "/article/diaspora-auteurs-mira-nair-deepa-mehta-gurinder-chadha", status: "published" },
       { number: 3, title: "Bend It Like Beckham and British Asian cinema", href: null, status: "coming-soon" },
       { number: 4, title: "Hollywood's Indians — Dev Patel to Priyanka Chopra", href: null, status: "coming-soon" },
       { number: 5, title: "The overseas box office", href: null, status: "coming-soon" },
