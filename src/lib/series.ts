@@ -296,6 +296,27 @@ export const SERIES: Series[] = [
       { number: 5, title: "Coming home", href: "/article/the-crossing-coming-home", status: "published" },
     ],
   },
+  {
+    slug: "the-diaspora-screen",
+    name: "The Diaspora Screen",
+    tagline:
+      "Indian cinema and the diaspora — the films made for us abroad, the film-makers we produced, and the stories the screen tells about leaving.",
+    description: [
+      "For the Indian abroad, cinema has always been more than entertainment; it is the loudest, most portable piece of home. This series looks at Indian cinema through the diaspora's eyes — the films Bollywood built for its overseas audience, the directors and actors of Indian descent who remade cinema in other countries, and the stories the screen tells about leaving and belonging.",
+      "Each part is a standalone essay reported as journalism, not a review — the history, the economics, and the meaning, with the diaspora kept at the centre of the frame.",
+    ],
+    desk: "culture",
+    parts: [
+      { number: 1, title: "The NRI film — how DDLJ made the diaspora Bollywood's muse", href: "/article/nri-film-ddlj-bollywood-diaspora", status: "published" },
+      { number: 2, title: "The diaspora auteurs — Mira Nair, Deepa Mehta, Gurinder Chadha", href: null, status: "coming-soon" },
+      { number: 3, title: "Bend It Like Beckham and British Asian cinema", href: null, status: "coming-soon" },
+      { number: 4, title: "Hollywood's Indians — Dev Patel to Priyanka Chopra", href: null, status: "coming-soon" },
+      { number: 5, title: "The overseas box office", href: null, status: "coming-soon" },
+      { number: 6, title: "Tamil cinema's other homelands", href: null, status: "coming-soon" },
+      { number: 7, title: "Streaming the diaspora", href: null, status: "coming-soon" },
+      { number: 8, title: "The diaspora on screen", href: null, status: "coming-soon" },
+    ],
+  },
 ];
 
 /**
