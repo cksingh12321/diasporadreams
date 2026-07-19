@@ -309,12 +309,12 @@ export const SERIES: Series[] = [
     parts: [
       { number: 1, title: "The NRI film — how DDLJ made the diaspora Bollywood's muse", href: "/article/nri-film-ddlj-bollywood-diaspora", status: "published" },
       { number: 2, title: "The diaspora auteurs — Mira Nair, Deepa Mehta, Gurinder Chadha", href: "/article/diaspora-auteurs-mira-nair-deepa-mehta-gurinder-chadha", status: "published" },
-      { number: 3, title: "Bend It Like Beckham and British Asian cinema", href: null, status: "coming-soon" },
-      { number: 4, title: "Hollywood's Indians — Dev Patel to Priyanka Chopra", href: null, status: "coming-soon" },
-      { number: 5, title: "The overseas box office", href: null, status: "coming-soon" },
-      { number: 6, title: "Tamil cinema's other homelands", href: null, status: "coming-soon" },
-      { number: 7, title: "Streaming the diaspora", href: null, status: "coming-soon" },
-      { number: 8, title: "The diaspora on screen", href: null, status: "coming-soon" },
+      { number: 3, title: "British Asian cinema — from Southall to the multiplex", href: "/article/british-asian-cinema-southall-east-is-east", status: "published" },
+      { number: 4, title: "Hollywood's Indians — Irrfan, Dev Patel, Priyanka Chopra", href: "/article/hollywood-indians-dev-patel-priyanka-chopra", status: "published" },
+      { number: 5, title: "The overseas box office", href: "/article/bollywood-overseas-box-office-diaspora-market", status: "published" },
+      { number: 6, title: "Tamil cinema's other homelands", href: "/article/tamil-cinema-diaspora-malaysia-singapore-japan", status: "published" },
+      { number: 7, title: "Streaming the diaspora", href: "/article/streaming-diaspora-never-have-i-ever-netflix", status: "published" },
+      { number: 8, title: "From Apu to authenticity — the diaspora on screen", href: "/article/from-apu-to-authenticity-indian-representation-screen", status: "published" },
     ],
   },
 ];
