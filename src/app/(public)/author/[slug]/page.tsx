@@ -9,7 +9,7 @@ import { personLd, breadcrumbLd } from "@/lib/jsonld";
 // hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
 // Fluid Active CPU). Detail/info pages change rarely; admin edits revalidate on
 // save, and new article slugs render on-demand on first visit.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 // Prebuild author pages as static HTML so they're cached, not rendered per hit.
 export async function generateStaticParams() {

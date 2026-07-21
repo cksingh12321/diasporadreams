@@ -8,7 +8,7 @@ import { SITE_NAME } from "@/lib/site";
 // hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
 // Fluid Active CPU). Detail/info pages change rarely; admin edits revalidate on
 // save, and new article slugs render on-demand on first visit.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: `Terms of Use — ${SITE_NAME}`,

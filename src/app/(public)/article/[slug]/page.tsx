@@ -21,7 +21,7 @@ import { findSeriesContextForArticle } from "@/lib/series";
 // hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
 // Fluid Active CPU). Detail/info pages change rarely; admin edits revalidate on
 // save, and new article slugs render on-demand on first visit.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 // Prebuild every published article as static HTML at build time. This moves the
 // per-article render (markdown → sanitized HTML, related-article lookup) out of

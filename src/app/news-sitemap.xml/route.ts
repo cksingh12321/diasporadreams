@@ -13,7 +13,7 @@
 import { db } from "@/lib/db";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 
-export const revalidate = 600;
+export const revalidate = 1800;
 
 function escapeXml(s: string): string {
   return s

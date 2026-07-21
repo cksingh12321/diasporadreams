@@ -11,7 +11,7 @@ import { SITE_NAME } from "@/lib/site";
 // function ran on every hit and burned Vercel Fluid Active CPU. Admin publishes
 // call revalidatePath for instant updates; this TTL is the safety net for
 // direct-to-Turso script publishes.
-export const revalidate = 300;
+export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: `Hall of Fame — ${SITE_NAME}`,

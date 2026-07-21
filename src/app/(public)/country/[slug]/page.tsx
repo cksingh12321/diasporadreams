@@ -11,7 +11,7 @@ import { getArticlesByCountry, getCountryCounts } from "@/lib/db";
 // Cached render (ISR), same as the region pages — a static URL per country,
 // refreshed at most every 5 min. No query-string filtering, so nothing here
 // forces a per-request server render (which would burn Vercel Fluid CPU).
-export const revalidate = 300;
+export const revalidate = 1800;
 
 // Prebuild only the countries that actually have tagged articles. Empty
 // countries are never linked (the tags gate on count) and 404 via notFound.
