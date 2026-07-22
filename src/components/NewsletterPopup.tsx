@@ -147,6 +147,14 @@ export function NewsletterPopup() {
                 {/* honeypot */}
                 <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
                 <input
+                  type="text"
+                  name="name"
+                  placeholder="First name (optional)"
+                  autoComplete="given-name"
+                  aria-label="First name (optional)"
+                  className="w-full bg-paper border border-rule rounded-full px-4 py-2.5 outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 text-sm"
+                />
+                <input
                   type="email"
                   name="email"
                   required
