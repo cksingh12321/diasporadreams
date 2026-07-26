@@ -1,9 +1,10 @@
 /**
  * build-kanishka-carousel.mjs — branded Instagram CAROUSEL (static PNGs) for the
- * Kanishka Narayan cover. Renders 5 slides of self-contained HTML to 1080x1350
- * PNGs via headless Chrome + a caption.txt, into ~/Downloads/dd-kanishka-carousel/.
- * Copied from build-remittance-carousel.mjs — same brand CSS + render loop.
- * Every fact traces to the published cover article. No ffmpeg, no video.
+ * Kanishka Narayan cover. PHOTO-FIRST: slide 1 is the real portrait with a
+ * headline over a scrim; slide 5 (CTA) is the Palace of Westminster; interiors
+ * are typographic. Renders 1080x1350 PNGs via headless Chrome + caption.txt into
+ * ~/Downloads/dd-kanishka-carousel/. Every fact traces to the published cover.
+ * Photos: DSIT ministerial portrait (CC BY 4.0); Terry Ott / Wikimedia (CC BY 2.0).
  *   node scripts/build-kanishka-carousel.mjs
  */
 import fs from "node:fs";
@@ -11,9 +12,13 @@ import { execSync } from "node:child_process";
 import os from "node:os";
 
 const CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const ROOT='/Users/chandankumarsingh/diasporadream';
 const OUT=`${os.homedir()}/Downloads/dd-kanishka-carousel`;
 fs.mkdirSync(OUT,{recursive:true});
-const seal="data:image/png;base64,"+fs.readFileSync('/Users/chandankumarsingh/diasporadream/public/brand/logo-seal.png').toString('base64');
+const b64=(p)=>"data:image/"+(p.endsWith('png')?'png':'jpeg')+";base64,"+fs.readFileSync(p).toString('base64');
+const seal=b64(`${ROOT}/public/brand/logo-seal.png`);
+const portrait=b64(`${ROOT}/public/article-img/heroes/kanishka-narayan-ai-minister-v2.jpg`);
+const westminster=b64(`${ROOT}/public/article-img/kanishka-reel/westminster.jpg`);
 
 const css=`
 *{margin:0;padding:0;box-sizing:border-box}
@@ -29,23 +34,41 @@ body{background:#f6f1e7;color:#17130f;font-family:Georgia,'Times New Roman',seri
 .eyebrow{font-family:'Helvetica Neue',Arial,sans-serif;font-size:26px;letter-spacing:.22em;
   text-transform:uppercase;font-weight:700;color:#b03a2e;margin-top:64px}
 .grow{flex:1}
-.big{font-weight:700;line-height:.9;letter-spacing:-.02em}
 .h{font-weight:700;line-height:1.02;letter-spacing:-.01em}
 .body{font-size:46px;line-height:1.34;color:#2a241d}
-.muted{color:#6f665a}
 .foot{display:flex;align-items:center;justify-content:space-between;
   font-family:'Helvetica Neue',Arial,sans-serif;font-size:24px;color:#6f665a;letter-spacing:.02em}
 .foot img{height:78px;width:auto;border-radius:12px}
-.src{font-family:'Helvetica Neue',Arial,sans-serif;font-size:24px;color:#8a8073;letter-spacing:.02em}
 .statrow{display:flex;align-items:baseline;justify-content:space-between;
   border-bottom:2px solid #ddd3c2;padding:28px 0}
 .statrow .name{font-size:44px;font-weight:700;font-family:'Helvetica Neue',Arial,sans-serif;
   text-transform:uppercase;letter-spacing:.04em;color:#6f665a}
 .statrow .val{font-size:52px;font-weight:700}
 .wm{font-family:Georgia,serif;font-weight:700;font-size:30px;letter-spacing:.02em}
-.cta{background:#b03a2e;color:#f6f1e7;font-family:'Helvetica Neue',Arial,sans-serif;
-  font-weight:700;font-size:38px;letter-spacing:.01em;padding:34px 44px;border-radius:18px;
-  text-align:center;margin-top:36px}
+
+/* ---- photo cover slides ---- */
+.pstage{position:absolute;inset:0;width:1080px;height:1350px;overflow:hidden;font-family:Georgia,serif}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pscrim-top{position:absolute;top:0;left:0;right:0;height:320px;
+  background:linear-gradient(180deg,rgba(10,8,6,.78),rgba(10,8,6,0))}
+.pscrim-bot{position:absolute;left:0;right:0;bottom:0;height:860px;
+  background:linear-gradient(180deg,rgba(10,8,6,0) 0%,rgba(10,8,6,.5) 40%,rgba(10,8,6,.93) 100%)}
+.pbrand{position:absolute;top:66px;left:72px;right:72px;display:flex;align-items:center;justify-content:space-between}
+.pbl{display:flex;align-items:center;gap:20px}
+.pseal{width:74px;height:74px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.pwm{font-weight:700;font-size:34px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.pwm span{color:#f0d9a8}
+.ptag{font-family:'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.pbot{position:absolute;left:72px;right:72px;bottom:96px}
+.pchip{display:inline-block;font-family:'Helvetica Neue',Arial,sans-serif;font-size:22px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#b03a2e;padding:9px 17px;border-radius:5px;margin-bottom:26px}
+.phead{font-weight:700;line-height:1.05;letter-spacing:-.01em;color:#f4c66a;text-shadow:0 3px 18px rgba(0,0,0,.75)}
+.psub{margin-top:22px;font-size:36px;line-height:1.3;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.pcredit{margin-top:28px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:19px;color:#e8e0d2;opacity:.75}
+.pcta{margin-top:26px;background:#b03a2e;color:#f6f1e7;font-family:'Helvetica Neue',Arial,sans-serif;
+  font-weight:700;font-size:34px;padding:26px 36px;border-radius:16px;text-align:center}
+.phandle{margin-top:20px;font-size:28px;font-weight:700;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.9)}
 `;
 
 const shell=(inner)=>`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head>
@@ -55,20 +78,24 @@ const shell=(inner)=>`<!doctype html><html><head><meta charset="utf-8"><style>${
 ${inner}
 </div></body></html>`;
 
+const photo=(img,inner,credit)=>`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head>
+<body><div class="pstage">
+<img class="pimg" src="${img}" alt="">
+<div class="pscrim-top"></div><div class="pscrim-bot"></div>
+<div class="pbrand"><div class="pbl"><img class="pseal" src="${seal}"><span class="pwm">Diaspora <span>Dreams</span></span></div><span class="ptag">The Cover Story</span></div>
+<div class="pbot">${inner}<div class="pcredit">${credit}</div></div>
+</div></body></html>`;
+
 const foot=(right)=>`<div class="foot"><img src="${seal}" alt=""/><span>${right}</span></div>`;
 
 const slides=[
-// 1 — hook
-shell(`
-<div class="eyebrow">Politics</div>
-<div class="grow" style="display:flex;flex-direction:column;justify-content:center">
-  <div class="big" style="font-size:300px;color:#b03a2e">1st</div>
-  <div class="h" style="font-size:58px;margin-top:20px;max-width:920px">
-    Britain's first-ever <span style="color:#b03a2e">Minister for Artificial Intelligence</span> was born in Muzaffarpur, Bihar.</div>
-</div>
-${foot('Swipe →')}
-`),
-// 2 — the journey
+// 1 — PHOTO cover (portrait)
+photo(portrait,`
+<div class="pchip">Politics · The Cover Story</div>
+<div class="phead" style="font-size:70px">Britain's first Minister<br>for AI was born<br>in Muzaffarpur, Bihar.</div>
+<div class="psub">Kanishka Narayan — sworn into the UK Cabinet, 20 July 2026.</div>
+`,`Photo: Dept. for Science, Innovation &amp; Technology · CC BY 4.0`),
+// 2 — the journey (type)
 shell(`
 <div class="eyebrow">The Journey</div>
 <div class="h" style="font-size:84px;margin-top:30px">Muzaffarpur<br>to the Cabinet.</div>
@@ -82,7 +109,7 @@ shell(`
 <div class="grow"></div>
 ${foot('Source: gov.uk · Diaspora Dreams')}
 `),
-// 3 — why it matters
+// 3 — why it matters (type)
 shell(`
 <div class="eyebrow">Why It Matters</div>
 <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
@@ -91,7 +118,7 @@ shell(`
 </div>
 ${foot('diasporadreams.com')}
 `),
-// 4 — the bigger picture
+// 4 — the bigger picture (type)
 shell(`
 <div class="eyebrow">The Bigger Picture</div>
 <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
@@ -100,15 +127,13 @@ shell(`
 </div>
 ${foot('diasporadreams.com')}
 `),
-// 5 — CTA
-shell(`
-<div class="grow" style="display:flex;flex-direction:column;justify-content:center">
-  <div class="h" style="font-size:78px">From Muzaffarpur<br>to the <span style="color:#b03a2e">UK Cabinet.</span></div>
-  <div class="body" style="margin-top:34px;max-width:900px">The full profile of Britain's first AI minister is on the site.</div>
-  <div class="cta">Read the full story → link in bio</div>
-</div>
-<div class="foot"><img src="${seal}" alt=""/><span class="wm">Diaspora Dreams &nbsp;·&nbsp; @diaspora_dreams_</span></div>
-`),
+// 5 — PHOTO CTA (Westminster)
+photo(westminster,`
+<div class="phead" style="font-size:74px">From Muzaffarpur<br>to the UK Cabinet.</div>
+<div class="psub">The full profile of Britain's first AI minister is on the site.</div>
+<div class="pcta">Read the full story → link in bio</div>
+<div class="phandle">Diaspora Dreams &nbsp;·&nbsp; @diaspora_dreams_</div>
+`,`Photo: Terry Ott / Wikimedia Commons · CC BY 2.0`),
 ];
 
 slides.forEach((html,i)=>{
