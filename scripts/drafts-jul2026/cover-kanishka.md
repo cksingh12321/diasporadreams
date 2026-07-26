@@ -1,4 +1,4 @@
-Kanishka Narayan was 12 when his family left Muzaffarpur for a council estate in Cardiff. On 20 July 2026, at 36, he walked into the British Cabinet as the United Kingdom's first Minister for Artificial Intelligence — a job that did not exist until the new prime minister, Andy Burnham, created it and handed it to him.
+Kanishka Narayan was 12 when his family left Muzaffarpur for Cardiff. On 20 July 2026, at 36, he walked into the British Cabinet as the United Kingdom's first Minister for Artificial Intelligence — a job that did not exist until the new prime minister, Andy Burnham, created it and handed it to him.
 
 The appointment, [confirmed by the government](https://en.wikipedia.org/wiki/Kanishka_Narayan) and [reported by Bloomberg](https://www.bloomberg.com/news/articles/2026-07-20/burnham-names-narayan-as-uk-s-first-ai-minister-to-new-cabinet) on the day Burnham took office, made Narayan the most senior figure in Britain with sole responsibility for artificial intelligence, and one of the youngest people at the Cabinet table. He was sworn into the Privy Council the following day.
 
