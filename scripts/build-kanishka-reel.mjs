@@ -20,7 +20,9 @@ const FFMPEG = "/opt/homebrew/bin/ffmpeg";
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, "public/brand/social");
 const SEAL = `file://${ROOT}/public/brand/logo-seal.png`;
-const PORTRAIT = path.join(ROOT, "public/article-img/heroes/kanishka-narayan-ai-minister-v2.jpg");
+// Vertical (9:16) crop centred on his face — the landscape hero gets his face
+// cut by the reel's centre crop, so the Reel uses a purpose-cut portrait.
+const PORTRAIT = path.join(ROOT, "public/article-img/kanishka-reel/portrait-vertical.jpg");
 const WEST = path.join(ROOT, "public/article-img/kanishka-reel/westminster.jpg");
 const W = 1080, H = 1920, FPS = 30, XF = 0.5;
 fs.mkdirSync(OUT, { recursive: true });
@@ -29,14 +31,16 @@ fs.mkdirSync(OUT, { recursive: true });
 const SEGS = [
   { kind: "photo", img: PORTRAIT, dur: 3.2, kb: "in",
     copy: `<span class="chip">UK &middot; 20 July 2026</span><h1 class="head">Britain's first Minister for AI.</h1><div class="sub">Kanishka Narayan &mdash; born in Muzaffarpur, Bihar.</div>` },
-  { kind: "card", dur: 2.6,
+  { kind: "card", dur: 2.5,
     copy: `<div class="eyebrow">The Cover Story</div><div class="bignum">1st</div><h1 class="chead">Minister for Artificial Intelligence</h1><div class="csub">The first time Britain has held the brief at Cabinet level.</div>` },
   { kind: "photo", img: PORTRAIT, dur: 3.0, kb: "out",
-    copy: `<h1 class="head">Muzaffarpur &rarr; Cardiff at 12.</h1><div class="sub">Eton, Oxford, Stanford &mdash; then Parliament in 2024.</div>` },
-  { kind: "card", dur: 2.6,
-    copy: `<div class="eyebrow">Wales' first ethnic-minority MP</div><div class="bignum">36</div><h1 class="chead">years old, in the Cabinet</h1><div class="csub">In Parliament in 2024. In government two years later.</div>` },
-  { kind: "photo", img: PORTRAIT, dur: 3.0, kb: "in",
-    copy: `<h1 class="head">PMs. Peers. Now a minister for the machines.</h1><div class="sub">Appointed by new Prime Minister Andy Burnham.</div>` },
+    copy: `<h1 class="head">Muzaffarpur &rarr; Cardiff at 12.</h1><div class="sub">Eton, Oxford, Stanford &mdash; then Parliament in 2024, Wales' first ethnic-minority MP.</div>` },
+  { kind: "photo", img: WEST, dur: 3.0, kb: "in",
+    copy: `<h1 class="head">A new PM, a new brief.</h1><div class="sub">Andy Burnham &mdash; Britain's 7th PM in a decade &mdash; made the AI job Cabinet-level.</div>` },
+  { kind: "photo", img: PORTRAIT, dur: 3.0, kb: "out",
+    copy: `<h1 class="head">His first meeting? DeepMind.</h1><div class="sub">Demis Hassabis called it &ldquo;great news for the UK AI ecosystem.&rdquo;</div>` },
+  { kind: "card", dur: 2.5,
+    copy: `<div class="eyebrow">The Precedent</div><div class="bignum">2022</div><h1 class="chead">Rishi Sunak became PM</h1><div class="csub">Narayan &mdash; first-generation &mdash; shows a widening diaspora bench.</div>` },
   { kind: "photo", img: WEST, dur: 3.2, kb: "out",
     copy: `<h1 class="head">The full story &rarr;</h1><div class="cta">diasporadreams.com</div><div class="follow">Follow @diaspora_dreams_ for the diaspora&rsquo;s week.</div>` },
 ];
