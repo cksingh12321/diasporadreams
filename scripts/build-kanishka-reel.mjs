@@ -24,22 +24,28 @@ const SEAL = `file://${ROOT}/public/brand/logo-seal.png`;
 // cut by the reel's centre crop, so the Reel uses a purpose-cut portrait.
 const PORTRAIT = path.join(ROOT, "public/article-img/kanishka-reel/portrait-vertical.jpg");
 const WEST = path.join(ROOT, "public/article-img/kanishka-reel/westminster.jpg");
+const DOWNING = path.join(ROOT, "public/article-img/kanishka-reel/downing-street.jpg");
 const W = 1080, H = 1920, FPS = 30, XF = 0.5;
 fs.mkdirSync(OUT, { recursive: true });
 
 // —— segments. kind: photo (Ken Burns) | card (static). ——
+// One segment per carousel slide, in carousel order (+ the "1st" emphasis card).
+// slide 1 → seg1 ; 1st card → seg2 ; slide 2 → seg3 ; slide 3 → seg4 ;
+// slide 4 → seg5 ; slide 5 → seg6 ; slide 6 → seg7 card ; slide 7 → seg8.
 const SEGS = [
   { kind: "photo", img: PORTRAIT, dur: 3.2, kb: "in",
     copy: `<span class="chip">UK &middot; 20 July 2026</span><h1 class="head">Britain's first Minister for AI.</h1><div class="sub">Kanishka Narayan &mdash; born in Muzaffarpur, Bihar.</div>` },
-  { kind: "card", dur: 2.5,
+  { kind: "card", dur: 2.4,
     copy: `<div class="eyebrow">The Cover Story</div><div class="bignum">1st</div><h1 class="chead">Minister for Artificial Intelligence</h1><div class="csub">The first time Britain has held the brief at Cabinet level.</div>` },
   { kind: "photo", img: PORTRAIT, dur: 3.0, kb: "out",
     copy: `<h1 class="head">Muzaffarpur &rarr; Cardiff at 12.</h1><div class="sub">Eton, Oxford, Stanford &mdash; then Parliament in 2024, Wales' first ethnic-minority MP.</div>` },
   { kind: "photo", img: WEST, dur: 3.0, kb: "in",
+    copy: `<h1 class="head">A Cabinet seat for the machines.</h1><div class="sub">His brief: AI policy, investment, safety and ethics &mdash; and a bid for a &ldquo;sovereign&rdquo; British AI model.</div>` },
+  { kind: "photo", img: DOWNING, dur: 3.0, kb: "out",
     copy: `<h1 class="head">A new PM, a new brief.</h1><div class="sub">Andy Burnham &mdash; Britain's 7th PM in a decade &mdash; made the AI job Cabinet-level.</div>` },
-  { kind: "photo", img: PORTRAIT, dur: 3.0, kb: "out",
+  { kind: "photo", img: PORTRAIT, dur: 3.0, kb: "in",
     copy: `<h1 class="head">His first meeting? DeepMind.</h1><div class="sub">Demis Hassabis called it &ldquo;great news for the UK AI ecosystem.&rdquo;</div>` },
-  { kind: "card", dur: 2.5,
+  { kind: "card", dur: 2.4,
     copy: `<div class="eyebrow">The Precedent</div><div class="bignum">2022</div><h1 class="chead">Rishi Sunak became PM</h1><div class="csub">Narayan &mdash; first-generation &mdash; shows a widening diaspora bench.</div>` },
   { kind: "photo", img: WEST, dur: 3.2, kb: "out",
     copy: `<h1 class="head">The full story &rarr;</h1><div class="cta">diasporadreams.com</div><div class="follow">Follow @diaspora_dreams_ for the diaspora&rsquo;s week.</div>` },
@@ -76,7 +82,7 @@ const CSS = `
 
 const TOPBAR = `<div class="brand"><img class="seal" src="${SEAL}">
   <div><div class="wordmark"><span>DIASPORA</span><span>DREAMS</span></div>
-    <div class="credit">Photos: DSIT &middot; Wikimedia Commons</div></div></div>
+    <div class="credit">Photos: DSIT &middot; Wikimedia &middot; UK MOD</div></div></div>
   <div class="tag"><div class="yr">2026</div><div class="sec">Politics</div></div>`;
 
 function shot(html, out, transparent = true) {
