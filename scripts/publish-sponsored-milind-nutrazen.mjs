@@ -30,7 +30,7 @@ async function ensureAuthor() {
 }
 
 const a = {
-  title: "Milind Soman becomes brand ambassador for Nutrazen's science-led, plant-based nutrition",
+  title: "Milind Soman joins Nutrazen to champion preventive health and healthy ageing",
   slug: "milind-soman-nutrazen-brand-ambassador-2026",
   desk: "business",
   hero_image_url: "/article-img/heroes/milind-soman-nutrazen.jpg",
