@@ -69,6 +69,12 @@ const DESK_CUES: DeskCue[] = [
     cues:
       "The education-axis of diaspora life. Diaspora students at foreign universities (voice + identity). Diaspora kids coming to Indian institutions — Ashoka, JGU, IIT, AIIMS — the reverse-flow beat we own. Honest reporting on the to-be-diaspora pipeline, where consultancy content cannot be honest.",
   },
+  {
+    name: "Young Diasporas",
+    href: "/desk/young-diasporas",
+    cues:
+      "For the next generation and the parents raising them abroad. Festivals explained for children, mother-tongue, folktales, third-culture identity, read-aloud pieces. Warm, accurate, never twee — the story you'd read to a child, or hand a homesick parent.",
+  },
 ];
 
 export default function WriteForUsPage() {
