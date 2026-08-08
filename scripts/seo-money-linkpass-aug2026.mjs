@@ -39,12 +39,21 @@ for (const [slug, line] of Object.entries(links)) {
   console.log("linked ->", slug);
 }
 
-// Query-blind retitle
-const retitle = {
-  slug: "us-remittance-tax-2026-nri-india-who-pays",
-  title: "US remittance tax 2026: what NRIs sending money to India actually pay",
-  excerpt: "A 1% US tax on money sent abroad took effect on 1 January 2026 — but for most NRIs sending money to India, the bill is zero. Here's who the levy actually hits, who's exempt, and how to keep it that way.",
-};
-const r = await run("UPDATE articles SET title=?, excerpt=?, updated_at=? WHERE slug=? RETURNING slug", [retitle.title, retitle.excerpt, now, retitle.slug]);
-console.log(r.rows.length ? "retitled -> " + retitle.slug : "MISSING retitle target");
+// Query-blind / query-blind-prefix retitles → query-matched, answer-first
+const retitles = [
+  {
+    slug: "us-remittance-tax-2026-nri-india-who-pays",
+    title: "US remittance tax 2026: what NRIs sending money to India actually pay",
+    excerpt: "A 1% US tax on money sent abroad took effect on 1 January 2026 — but for most NRIs sending money to India, the bill is zero. Here's who the levy actually hits, who's exempt, and how to keep it that way.",
+  },
+  {
+    slug: "nri-money-guide-investing-equities-mutual-funds",
+    title: "How NRIs can invest in Indian stocks and mutual funds (2026 rules)",
+    excerpt: "An overseas Indian who wants to invest in India's stock market can't just open an account like a cousin in Mumbai. Here's how NRIs actually buy Indian stocks and mutual funds — the accounts you need, the rules, and the tax.",
+  },
+];
+for (const rt of retitles) {
+  const r = await run("UPDATE articles SET title=?, excerpt=?, updated_at=? WHERE slug=? RETURNING slug", [rt.title, rt.excerpt, now, rt.slug]);
+  console.log(r.rows.length ? "retitled -> " + rt.slug : "MISSING retitle target: " + rt.slug);
+}
 console.log("\nDone.");
