@@ -147,6 +147,13 @@ export function MobileNavMenu() {
             {/* Featured destinations — Girmitiya + Hall of Fame + Diaspora Services */}
             <div className="px-5 py-4 border-t border-rule space-y-2">
               <Link
+                href="/festivals"
+                onClick={() => setOpen(false)}
+                className="block w-full text-center px-4 py-3 rounded-full border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-paper transition-colors"
+              >
+                Festivals
+              </Link>
+              <Link
                 href="/girmitiya"
                 onClick={() => setOpen(false)}
                 className="block w-full text-center px-4 py-3 rounded-full border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-paper transition-colors"

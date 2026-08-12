@@ -72,6 +72,12 @@ export function Header() {
             </Link>
           ))}
           <Link
+            href="/festivals"
+            className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper"
+          >
+            Festivals
+          </Link>
+          <Link
             href="/girmitiya"
             className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper"
           >
