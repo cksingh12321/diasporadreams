@@ -14,6 +14,7 @@ export const GGLASC_URL = "https://gglasc.com";
 export const GIRMITIYA = {
   /** Article slugs to feature, in display order. */
   articleSlugs: [
+    "yah-vah-desh-to-nahin-devendra-choubey-mauritius",
     "india-trinidad-archival-agreement-girmitiya-2026",
     "oci-sixth-generation-diaspora-trinidad-2026",
     "urgent-call-to-action-stop-the-dumping-of-plastic-waste-into-our-waterways-and-environment",
