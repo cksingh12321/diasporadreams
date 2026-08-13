@@ -34,3 +34,7 @@ There is a neat irony in the title landing on a publication called Diaspora Drea
 शीर्षक की एक मार्मिक विडंबना भी है: *यह, वह देश तो नहीं।* कल्पना का देश असल देश से टकराकर बहुत कम बचता है — और किसी भी प्रवासी के लिए यह सुनना ज़रूरी है।
 
 *प्रकाशक: आधार प्रकाशन (पंचकूला, हरियाणा), 2026; मूल्य ₹395; आवरण-सज्जा: आमिर हमज़ा।* काला पानी के उस पार की यात्रा में रुचि रखने वाले हर पाठक के लिए यह किताब जानने योग्य है।
+
+---
+
+> **Get the book / किताब ख़रीदें** — *Yah, Vah Desh To Nahin: Mauritius — A Social Journey* by Devendra Choubey (Aadhar Prakashan, 2026 · ₹395). [**Buy on Amazon → / अमेज़न पर ख़रीदें →**](https://amzn.in/d/00J9eZzL)
