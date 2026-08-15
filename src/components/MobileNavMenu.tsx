@@ -149,9 +149,10 @@ export function MobileNavMenu() {
               <Link
                 href="/festivals"
                 onClick={() => setOpen(false)}
-                className="block w-full text-center px-4 py-3 rounded-full border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-paper transition-colors"
+                className="block w-full text-center px-4 py-3 rounded-full font-semibold text-white shadow-sm transition-colors"
+                style={{ background: "linear-gradient(135deg,#f4a91f 0%,#e0561d 48%,#b03a2e 82%,#8e2f8f 100%)" }}
               >
-                Festivals
+                <span aria-hidden className="mr-1">✦</span>Festivals
               </Link>
               <Link
                 href="/girmitiya"
@@ -159,6 +160,13 @@ export function MobileNavMenu() {
                 className="block w-full text-center px-4 py-3 rounded-full border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-paper transition-colors"
               >
                 Girmitiya
+              </Link>
+              <Link
+                href="/books"
+                onClick={() => setOpen(false)}
+                className="block w-full text-center px-4 py-3 rounded-full border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-paper transition-colors"
+              >
+                Book Reviews
               </Link>
               <Link
                 href="/hall-of-fame"
