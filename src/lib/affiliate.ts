@@ -37,7 +37,8 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartner> = {
     name: "Wise",
     blurb: "Mid-market exchange rate with low, transparent fees on India transfers.",
     cta: "Compare on Wise",
-    url: null,
+    // Partnerize tracking link (approved 2026-08-16). Base link → Wise homepage.
+    url: "https://wise.prf.hn/click/camref:1110lK8hR",
   },
   remitly: {
     key: "remitly",
