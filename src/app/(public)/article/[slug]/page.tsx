@@ -262,7 +262,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       )}
 
       {/* Affiliate resources — renders nothing until a partner URL is set */}
-      <AffiliateBox boxKey={affiliateBoxKey} />
+      <AffiliateBox boxKey={affiliateBoxKey} subId={a.slug} />
 
       {sponsored && (
         <aside

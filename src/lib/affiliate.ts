@@ -112,6 +112,30 @@ export function affiliateBoxForArticle(a: { desk: string; slug: string }): strin
 
 export type LiveAffiliateBox = AffiliateBoxDef & { partners: AffiliatePartner[] };
 
+/**
+ * Append per-article sub-id tracking to a partner URL, so network reports show
+ * WHICH article drove each click. For Partnerize (prf.hn) links this is the
+ * documented `/pubref:<value>` path segment (inserted before any /destination:
+ * segment). Non-Partnerize links are returned unchanged. Safe: never mutates a
+ * link it doesn't recognise, and never double-appends.
+ */
+export function trackedAffiliateUrl(url: string, subId?: string | null): string {
+  if (!url || !subId) return url;
+  if (/prf\.hn\/click\/camref:/.test(url) && !/\/pubref:/.test(url)) {
+    const ref = subId
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 120);
+    if (!ref) return url;
+    const di = url.indexOf("/destination:");
+    if (di !== -1) return url.slice(0, di) + "/pubref:" + ref + url.slice(di);
+    return url.replace(/\/+$/, "") + "/pubref:" + ref;
+  }
+  return url;
+}
+
 /** Resolve a box to only its live (configured-url) partners; null if none live. */
 export function getLiveAffiliateBox(key: string | null): LiveAffiliateBox | null {
   if (!key) return null;

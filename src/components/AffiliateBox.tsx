@@ -1,4 +1,4 @@
-import { getLiveAffiliateBox } from "@/lib/affiliate";
+import { getLiveAffiliateBox, trackedAffiliateUrl } from "@/lib/affiliate";
 
 /**
  * A labelled "reader resources" box of affiliate links, with an FTC-style
@@ -8,7 +8,7 @@ import { getLiveAffiliateBox } from "@/lib/affiliate";
  * url (see src/lib/affiliate.ts). Safe to place anywhere — invisible until a
  * real link is configured.
  */
-export function AffiliateBox({ boxKey }: { boxKey: string | null }) {
+export function AffiliateBox({ boxKey, subId }: { boxKey: string | null; subId?: string }) {
   const box = getLiveAffiliateBox(boxKey);
   if (!box) return null;
 
@@ -33,7 +33,7 @@ export function AffiliateBox({ boxKey }: { boxKey: string | null }) {
               <p className="text-sm text-neutral-600 leading-snug">{p.blurb}</p>
             </div>
             <a
-              href={p.url!}
+              href={trackedAffiliateUrl(p.url!, subId)}
               target="_blank"
               rel="sponsored nofollow noopener noreferrer"
               className="shrink-0 bg-ink text-paper text-sm font-semibold px-4 py-2 rounded-md hover:bg-accent transition-colors whitespace-nowrap"
