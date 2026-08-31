@@ -30,8 +30,8 @@ const a = {
   slug: "girmitiyalogy-symposium-indentured-migration-september-2026",
   desk: "heritage",
   regions: ["caribbean-south-america", "africa", "asia-pacific"],
-  hero_image_url: "/article-img/heroes/girmitiyalogy-symposium-indentured-labourers.jpg",
-  hero_caption: "Newly arrived indentured Indian labourers in Trinidad, circa 1897. Between 1834 and around 1920, more than a million Indians were shipped as indentured labour across the British Empire. Photo: public domain / Wikimedia Commons.",
+  hero_image_url: "/article-img/heroes/girmitiyalogy-symposium-poster.jpg",
+  hero_caption: "The official poster for the online international symposium. Conveners: Prof. Shardhanand Harinandan Singh (GIGA, The Netherlands) and Prof. Devendra Kumar Choubey (JNU, India).",
   excerpt: "Scholars from India, Mauritius and the Netherlands convene online, 10–12 September 2026, for an international symposium on India's indentured migration — under a banner they call 'Girmitiyalogy: Text, Theory and Literature.' What the field is, and how to attend.",
 };
 

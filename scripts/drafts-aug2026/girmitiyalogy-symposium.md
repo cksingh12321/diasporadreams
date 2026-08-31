@@ -8,6 +8,11 @@ The word repays unpacking, because it carries the whole argument of the event. *
 
 It is a claim with a growing weight of material behind it. Between 1834, when Britain abolished slavery, and the system's end around 1920, more than a million Indians were shipped as indentured labour to the sugar colonies of the empire — to Mauritius and Fiji, to Trinidad, Guyana and Suriname, to Natal and beyond. Their descendants now number in the millions, scattered across the Caribbean, the Indian Ocean and the Pacific, and over the past century they have produced memoirs, novels, poetry and scholarship that a symposium like this one seeks to read together as a single tradition.
 
+<figure>
+  <img src="/article-img/heroes/girmitiyalogy-symposium-indentured-labourers.jpg" alt="Newly arrived indentured Indian labourers in Trinidad, circa 1897" />
+  <figcaption>Newly arrived indentured Indian labourers in Trinidad, circa 1897 — the human reality behind the archive the symposium sets out to read. Photo: public domain / Wikimedia Commons.</figcaption>
+</figure>
+
 ## A literature already there
 
 The field the symposium proposes is not being built from nothing. The indenture experience has a canon, even if it has rarely been taught as one. It begins with the labourers' own accounts — most famously Totaram Sanadhya's *My Twenty-One Years in the Fiji Islands*, published in 1914, among the first testimonies of the plantation written by a girmitiya himself. It runs through the oral culture the labourers carried across the ocean and remade on the far shore: the folk songs, the Ramlila, the Bhojpuri retentions and the chutney music of the Caribbean, a transplanted world that survived the crossing.
