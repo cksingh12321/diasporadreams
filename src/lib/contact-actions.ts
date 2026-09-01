@@ -39,6 +39,17 @@ export type ContactState = {
   message?: string;
 };
 
+// Content-based spam filter for the "Dear <your-site> Owner" contact-form spam
+// wave. These bots leave the honeypot empty but inject a URL into the NAME field
+// and use a templated "Dear … Owner/Administrator/Webmaster" subject. Real people
+// never put a URL in their name. We deliberately do NOT scan the message body —
+// legitimate press/advertising enquiries routinely include links there.
+function looksLikeSpam(name: string | null, subject: string | null): boolean {
+  if (name && /(https?:\/\/|www\.[a-z0-9-]+\.)/i.test(name)) return true;
+  if (subject && /\bdear\b[\s\S]{0,80}\b(owner|administrator|webmaster)\b/i.test(subject)) return true;
+  return false;
+}
+
 export async function submitInquiry(
   _prev: ContactState | undefined,
   formData: FormData
@@ -62,6 +73,11 @@ export async function submitInquiry(
 
   // Honeypot tripped — pretend it worked, don't insert
   if (data.website && data.website.length > 0) {
+    return { ok: true, message: "Thanks — we'll be in touch." };
+  }
+
+  // Content-based spam filter — silently drop, same behaviour as the honeypot
+  if (looksLikeSpam(data.name || null, data.subject || null)) {
     return { ok: true, message: "Thanks — we'll be in touch." };
   }
 
