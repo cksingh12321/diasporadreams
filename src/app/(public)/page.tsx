@@ -301,6 +301,39 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Diaspora Voices — invite readers to contribute their own stories */}
+      <section
+        aria-label="Share your diaspora story"
+        className="mt-8 relative overflow-hidden border border-rule rounded-xl px-6 py-8 md:px-10 md:py-10"
+        style={{
+          backgroundImage:
+            "radial-gradient(70% 90% at 15% 0%, rgba(176,58,46,0.10) 0%, transparent 70%), linear-gradient(180deg, #fbf6ec 0%, #f6efe1 100%)",
+        }}
+      >
+        <span aria-hidden className="absolute top-5 right-7 text-accent text-3xl opacity-25 select-none">✦</span>
+        <div className="grid md:grid-cols-12 gap-6 items-center relative">
+          <div className="md:col-span-8">
+            <p className="eyebrow text-accent">Diaspora Voices</p>
+            <h2 className="font-display font-black text-2xl md:text-3xl mt-1 leading-tight">
+              Every family has a crossing. Tell us yours.
+            </h2>
+            <p className="mt-3 text-neutral-700 leading-relaxed text-[15px]">
+              Diaspora Voices is our new home for readers&rsquo; own stories — the journey out, the
+              object carried across, the first festival far from home. You don&rsquo;t need to be a
+              writer; tell it plainly and our editors help shape it. We publish the best, with your name.
+            </p>
+          </div>
+          <div className="md:col-span-4 flex md:justify-end">
+            <Link
+              href="/diaspora-voices"
+              className="inline-block text-center bg-accent text-paper px-6 py-3 font-sans-ui font-semibold hover:bg-ink transition-colors rounded-full shadow-sm"
+            >
+              Share your story →
+            </Link>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }
