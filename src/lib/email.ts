@@ -31,14 +31,22 @@ export async function sendInquiryNotification(opts: {
     auth: { user, pass },
   });
 
-  const subjectLine = `New ${opts.category} enquiry${opts.subject ? `: ${opts.subject}` : ""} — Diaspora Dreams`;
+  // Diaspora Voices reader-story submissions get a distinct, actionable alert
+  // so they don't read as generic "enquiries" in the newsroom inbox.
+  const isStory = opts.category === "diaspora-voices";
+  const subjectLine = isStory
+    ? `New Diaspora Voices story${opts.subject ? `: ${opts.subject}` : ""} — from ${opts.name || "a reader"}`
+    : `New ${opts.category} enquiry${opts.subject ? `: ${opts.subject}` : ""} — Diaspora Dreams`;
   const body = [
+    isStory ? "A reader has shared a story for DIASPORA VOICES — read it below." : null,
+    isStory ? "To run it: edit it, publish as an article, then add its slug to src/lib/diaspora-voices.ts." : null,
+    isStory ? "————————————————" : null,
     `Category: ${opts.category}`,
     `Name:     ${opts.name || "—"}`,
     `Email:    ${opts.email}`,
     opts.subject ? `Subject:  ${opts.subject}` : null,
     "",
-    "Message:",
+    isStory ? "Story:" : "Message:",
     opts.message,
     "",
     "————————————————",
