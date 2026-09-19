@@ -13,7 +13,7 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
   ]),
   allowedAttributes: {
     ...sanitizeHtml.defaults.allowedAttributes,
-    a: ["href", "name", "target", "rel", "title"],
+    a: ["href", "name", "target", "rel", "title", "class"],
     img: ["src", "alt", "title", "width", "height", "loading"],
     iframe: ["src", "width", "height", "frameborder", "scrolling", "allowtransparency", "loading", "title"],
     code: ["class"],

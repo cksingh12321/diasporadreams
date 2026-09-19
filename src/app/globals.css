@@ -102,3 +102,98 @@ mark { background: #fef3a4; padding: 0 2px; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+/* Instagram "follow" cards — placed in article body_md as
+   <a class="ig-card"> … </a>. The markdown sanitizer permits class on
+   <a>/<span>; only the classes below are styled. Signals Instagram with its
+   brand gradient (camera drawn in CSS), not the trademarked logo. */
+.ig-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 11px 14px;
+  max-width: 460px;
+  border: 1px solid #e4ddd0;
+  border-radius: 14px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.ig-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .09);
+  transform: translateY(-1px);
+}
+/* Inside article prose, `.prose-article a` sets an underline that wins on
+   specificity over `.ig-card` — kill it so the card reads as a card, not a
+   link, and its inner handle/name text stay clean. */
+.prose-article a.ig-card,
+.prose-article a.ig-card:hover { text-decoration: none; }
+/* Real portrait avatar (free-licensed) when available; falls back to the
+   CSS camera glyph (.ig-card-cam) for people without a free photo. */
+.ig-card img {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+}
+.ig-card .ig-card-cam {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(45deg, #f9ce34 0%, #ee2a7b 48%, #6228d7 100%);
+}
+.ig-card .ig-card-cam::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px solid #fff;
+  border-radius: 7px;
+}
+.ig-card .ig-card-cam::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.ig-card .ig-card-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+  line-height: 1.25;
+}
+.ig-card .ig-card-handle {
+  font-weight: 700;
+  font-size: 15px;
+  color: #1a1a1a;
+  /* The handle is the whole point — never truncate it. Let long handles
+     wrap onto a second line on narrow screens rather than ellipsis away. */
+  overflow-wrap: anywhere;
+}
+.ig-card .ig-card-name {
+  font-size: 12px;
+  color: #8a8a8a;
+}
+.ig-card .ig-card-btn {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: #b03a2e;
+  padding: 7px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ig-card:hover .ig-card-btn { background: #1a1a1a; }
