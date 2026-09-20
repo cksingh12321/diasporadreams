@@ -247,6 +247,20 @@ for cross-border families. Avoid clickbait and tabloid ad formats.
 5. `/admin/hall-of-fame/new` → add inductees (use `display_order` to control sorting)
 6. `/admin/subscribers` → see who signed up to The Monthly, export CSV
 
+## Deploys
+
+Production deploys from a **`git push` to `main`** (Vercel auto-builds and rebuilds
+the SSG/ISR pages from Turso). This is the primary, always-working path.
+
+- Public article/region/country pages are **ISR-cached**; a direct-to-Turso edit
+  surfaces on the next revalidate window **or** on the next build. To push a
+  content-only change (e.g. a re-date, a cover flip) live immediately when there
+  are no file changes to commit, use an **empty commit**: `git commit --allow-empty`.
+- The `vercel` CLI (`vercel deploy --prod`) also works, **but only once logged in** —
+  if it errors with *"Could not retrieve Project Settings"*, run `vercel whoami`; a
+  *"Not authorized"* means the token expired. Fix with `vercel login` (do **not**
+  delete `.vercel/` — the project link there is valid).
+
 ## License
 
 Proprietary. All rights reserved.
