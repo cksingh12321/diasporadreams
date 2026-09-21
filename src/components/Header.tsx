@@ -74,7 +74,7 @@ export function Header() {
           <Link
             href="/festivals"
             className="px-3 py-1 rounded-full font-semibold text-white shadow-sm hover:brightness-110 hover:shadow-md transition"
-            style={{ background: "linear-gradient(135deg,#f4a91f 0%,#e0561d 48%,#b03a2e 82%,#8e2f8f 100%)" }}
+            style={{ background: "linear-gradient(135deg,#f4a91f 0%,#e0561d 48%,#c62f20 82%,#8e2f8f 100%)" }}
           >
             <span aria-hidden className="mr-1">✦</span>Festivals
           </Link>

@@ -1,19 +1,18 @@
+import Image from "next/image";
+
 /**
- * SmartImage — renders an article photo inside a fixed-aspect frame.
+ * SmartImage — renders an article photo inside a fixed-aspect frame, via
+ * next/image so every photo is served as AVIF/WebP, with a responsive srcset
+ * and retina-crisp sizing (the raw-<img> version had none of that).
  *
- * Two modes:
- *   fit="cover"  (default) — the photo fills the frame edge-to-edge, cropped to
- *     the frame's aspect (centred). This is the clean, international-newsroom look
- *     used on cards and grids — no grey matte, no letterbox bars. Our heroes are
- *     standardised to 1600×900 landscape, so the crop only ever trims a sliver.
- *   fit="contain" — the photo shows *whole*, never cropped, with a blurred zoomed
- *     copy of itself filling the leftover space so there are no blank bars. Use
- *     this only where cropping would be harmful (e.g. a tall portrait lead image).
+ *   fit="cover"  (default) — the photo fills the frame, cropped to the frame's
+ *     aspect (centred). Clean international-newsroom look — no matte, no bars.
+ *   fit="contain" — the photo shows *whole*, never cropped, over a blurred zoomed
+ *     copy of itself. Use where cropping would be harmful (e.g. a tall portrait).
  *
- * Depends only on the original image URL (no external transform service), so a
- * photo can never go missing or get cropped wrong.
- *
- *   <SmartImage src={url} alt={title} className="aspect-[16/10] rounded-md" />
+ * The frame's size comes from the aspect utility in `className` (e.g.
+ * `aspect-[4/3]`); Image uses `fill`, so the frame must be sized — every call
+ * site passes an aspect class. `sizes` tunes which srcset width the browser picks.
  */
 export function SmartImage({
   src,
@@ -22,6 +21,8 @@ export function SmartImage({
   fit = "cover",
   className = "",
   imgClassName = "",
+  sizes = "(max-width: 768px) 100vw, 720px",
+  priority = false,
 }: {
   src: string;
   alt: string;
@@ -30,11 +31,13 @@ export function SmartImage({
   fit?: "cover" | "contain";
   className?: string;
   imgClassName?: string;
+  sizes?: string;
+  priority?: boolean;
 }) {
   if (fit === "contain") {
     return (
       <div className={`relative overflow-hidden bg-stone-100 ${className}`}>
-        {/* Blurred, zoomed fill so the frame never shows blank bars. */}
+        {/* Blurred, zoomed fill so the frame never shows blank bars (decorative). */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
@@ -43,11 +46,13 @@ export function SmartImage({
           className="absolute inset-0 h-full w-full object-cover scale-110 blur-2xl opacity-50"
         />
         {/* The whole photo, never cropped. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={src}
           alt={alt}
-          className={`relative h-full w-full object-contain ${imgClassName}`}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={`object-contain ${imgClassName}`}
         />
       </div>
     );
@@ -56,11 +61,13 @@ export function SmartImage({
   // Default: edge-to-edge cover crop, centred. No matte, no bars.
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={src}
         alt={alt}
-        className={`h-full w-full object-cover ${imgClassName}`}
+        fill
+        sizes={sizes}
+        priority={priority}
+        className={`object-cover ${imgClassName}`}
       />
     </div>
   );

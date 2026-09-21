@@ -122,7 +122,7 @@ export async function sendWelcomeEmail(opts: {
     <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#fbf9f5;border:1px solid #e3ddd1;border-radius:12px;overflow:hidden;">
       <tr><td style="padding:32px 36px 20px;text-align:center;border-bottom:1px solid #e3ddd1;">
         <div style="font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:900;letter-spacing:-0.5px;color:#1a1a1a;">${SITE_NAME}</div>
-        <div style="color:#b03a2e;font-size:13px;font-weight:600;margin-top:4px;">${SITE_TAGLINE}</div>
+        <div style="color:#c62f20;font-size:13px;font-weight:600;margin-top:4px;">${SITE_TAGLINE}</div>
       </td></tr>
       <tr><td style="padding:32px 36px;font-size:16px;line-height:1.65;color:#2b2b2b;">
         <p style="margin:0 0 16px;">${greeting}</p>
@@ -131,16 +131,16 @@ export async function sendWelcomeEmail(opts: {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3ead8;border:1px solid #e3ddd1;border-radius:10px;margin:0 0 20px;"><tr><td style="padding:20px 22px;">
           <div style="font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:19px;color:#1a1a1a;line-height:1.2;">${LEAD_MAGNET.title}</div>
           <p style="margin:8px 0 16px;font-size:14px;line-height:1.55;color:#4a4034;">A 14-page field guide to buying property, tax, inheritance, returning, and educating a child in India — distilled from our reporting and sourced to the primary law.</p>
-          <a href="${handbookUrl}" style="display:inline-block;background:#b03a2e;color:#fbf9f5;text-decoration:none;font-weight:700;font-size:15px;padding:12px 26px;border-radius:8px;">Download the handbook (PDF) &darr;</a>
+          <a href="${handbookUrl}" style="display:inline-block;background:#c62f20;color:#fbf9f5;text-decoration:none;font-weight:700;font-size:15px;padding:12px 26px;border-radius:8px;">Download the handbook (PDF) &darr;</a>
         </td></tr></table>
         <p style="margin:0 0 16px;">Then, once a month, <strong>The Monthly</strong> brings you three things you won't find on the site: <strong>The Letter</strong>, a short editor's essay written only for subscribers; <strong>the five-minute Brief</strong>, what actually mattered for people like you and what to ignore; and <strong>Deadline Watch</strong>, the visa, OCI, tax and remittance changes that affect you — flagged before you miss them. One email a month, no spam, unsubscribe any time.</p>
         <p style="margin:20px 0 0;">
-          <a href="${SITE_URL}" style="color:#b03a2e;text-decoration:underline;font-weight:600;font-size:15px;">Explore the site while you wait &rarr;</a>
+          <a href="${SITE_URL}" style="color:#c62f20;text-decoration:underline;font-weight:600;font-size:15px;">Explore the site while you wait &rarr;</a>
         </p>
         <p style="margin:20px 0 0;color:#2b2b2b;">Warmly,<br>The Editor<br><span style="color:#6b6b6b;">${SITE_NAME}</span></p>
       </td></tr>
       <tr><td style="padding:18px 36px 28px;border-top:1px solid #e3ddd1;font-size:12px;line-height:1.5;color:#8a8378;">
-        You're receiving this because you subscribed at <a href="${SITE_URL}" style="color:#b03a2e;">${SITE_URL.replace(/^https?:\/\//, "")}</a>. To unsubscribe, just reply to this email and say the word.
+        You're receiving this because you subscribed at <a href="${SITE_URL}" style="color:#c62f20;">${SITE_URL.replace(/^https?:\/\//, "")}</a>. To unsubscribe, just reply to this email and say the word.
       </td></tr>
     </table>
   </td></tr></table>

@@ -14,7 +14,7 @@ export function NewsletterBanner({ source = "homepage" }: { source?: string }) {
       className="relative my-14 py-16 -mx-4 px-4 overflow-hidden rounded-2xl"
       style={{
         backgroundImage:
-          "radial-gradient(60% 80% at 20% 0%, rgba(176,58,46,0.10) 0%, transparent 70%), radial-gradient(60% 80% at 90% 100%, rgba(20,83,45,0.08) 0%, transparent 70%), linear-gradient(180deg, #fbf6ec 0%, #f3ead8 100%)",
+          "radial-gradient(60% 80% at 20% 0%, rgba(198,47,32,0.10) 0%, transparent 70%), radial-gradient(60% 80% at 90% 100%, rgba(20,83,45,0.08) 0%, transparent 70%), linear-gradient(180deg, #fbf6ec 0%, #f3ead8 100%)",
       }}
     >
       {/* Decorative star */}

@@ -29,7 +29,7 @@ export async function POST(req: Request) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#1a1a1a;--paper:#fbf9f5;--accent:#b03a2e;--rule:#e3ddd1;}
+  :root{--ink:#1a1a1a;--paper:#fbf9f5;--accent:#c62f20;--rule:#e3ddd1;}
   *{box-sizing:border-box;}
   body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;}
   .banner{position:sticky;top:0;background:#fef3c7;border-bottom:1px solid #fcd34d;color:#92400e;font-size:13px;padding:9px 16px;text-align:center;font-weight:600;}

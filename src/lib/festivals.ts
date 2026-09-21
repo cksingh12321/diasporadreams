@@ -214,7 +214,7 @@ export const FESTIVALS: FestivalSeason[] = [
   {
     season: "Autumn · October–November",
     blurb: "The goddess, the lamps, and the sun — India's festival high season.",
-    color: "#b03a2e",
+    color: "#c62f20",
     festivals: [
       {
         name: "Navratri, Durga Puja & Dussehra",

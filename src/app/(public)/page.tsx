@@ -92,7 +92,7 @@ export default async function HomePage() {
             <div className="md:col-span-7">
               <Link href={`/article/${cover.slug}`} className="block group">
                 {cover.hero_image_url ? (
-                  <SmartImage src={cover.hero_image_url} alt={cover.title} ar="4:3" className="aspect-[4/3] rounded-sm" />
+                  <SmartImage src={cover.hero_image_url} alt={cover.title} ar="4:3" priority sizes="(max-width: 768px) 100vw, 560px" className="aspect-[4/3] rounded-sm" />
                 ) : (
                   <PhotoFrame aspect="4/3" label="Cover Photo" />
                 )}
@@ -156,7 +156,7 @@ export default async function HomePage() {
         className="relative overflow-hidden border border-rule rounded-xl px-6 py-8 md:px-10 md:py-10"
         style={{
           backgroundImage:
-            "radial-gradient(70% 90% at 15% 0%, rgba(176,58,46,0.10) 0%, transparent 70%), linear-gradient(180deg, #fbf6ec 0%, #f6efe1 100%)",
+            "radial-gradient(70% 90% at 15% 0%, rgba(198,47,32,0.10) 0%, transparent 70%), linear-gradient(180deg, #fbf6ec 0%, #f6efe1 100%)",
         }}
       >
         <span aria-hidden className="absolute top-5 right-7 text-accent text-3xl opacity-25 select-none">✦</span>

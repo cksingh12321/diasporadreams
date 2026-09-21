@@ -232,6 +232,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               src={a.hero_image_url}
               alt={a.title}
               fit="contain"
+              priority
+              sizes="(max-width: 768px) 100vw, 760px"
               className="w-full aspect-[16/9] max-h-[600px] rounded-sm"
             />
           )

@@ -150,7 +150,7 @@ export function MobileNavMenu() {
                 href="/festivals"
                 onClick={() => setOpen(false)}
                 className="block w-full text-center px-4 py-3 rounded-full font-semibold text-white shadow-sm transition-colors"
-                style={{ background: "linear-gradient(135deg,#f4a91f 0%,#e0561d 48%,#b03a2e 82%,#8e2f8f 100%)" }}
+                style={{ background: "linear-gradient(135deg,#f4a91f 0%,#e0561d 48%,#c62f20 82%,#8e2f8f 100%)" }}
               >
                 <span aria-hidden className="mr-1">✦</span>Festivals
               </Link>

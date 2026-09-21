@@ -30,7 +30,7 @@ export default function FestivalsPage() {
       {/* Hero — festive gradient */}
       <header
         className="rounded-xl px-6 md:px-12 py-10 md:py-14 mb-12 text-white"
-        style={{ background: "linear-gradient(135deg,#f4a91f 0%,#e0561d 42%,#b03a2e 78%,#8e2f8f 100%)" }}
+        style={{ background: "linear-gradient(135deg,#f4a91f 0%,#e0561d 42%,#c62f20 78%,#8e2f8f 100%)" }}
       >
         <p className="font-sans-ui text-[10px] uppercase tracking-[0.25em] font-semibold text-white/80">
           A Diaspora Dreams guide · Young Diasporas

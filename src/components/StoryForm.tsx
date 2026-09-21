@@ -218,7 +218,7 @@ export function StoryForm() {
         <input
           type="checkbox"
           required
-          className="mt-1 h-4 w-4 shrink-0 accent-[#b03a2e]"
+          className="mt-1 h-4 w-4 shrink-0 accent-[#c62f20]"
         />
         <span className="text-sm text-neutral-700">
           <span className="text-accent">*</span> This is my own story, and the photos are mine to share.
@@ -233,7 +233,7 @@ export function StoryForm() {
           type="checkbox"
           name="subscribe"
           value="on"
-          className="mt-1 h-4 w-4 shrink-0 accent-[#b03a2e]"
+          className="mt-1 h-4 w-4 shrink-0 accent-[#c62f20]"
         />
         <span className="text-sm text-neutral-700">
           Also add me to <em>The Monthly</em> — one email a month with the cover story,

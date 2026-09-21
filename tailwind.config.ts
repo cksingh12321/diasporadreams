@@ -11,9 +11,9 @@ const config: Config = {
       },
       colors: {
         ink: "#1a1a1a",
-        paper: "#fbf9f5",
-        rule: "#e4ddd0",
-        accent: "#b03a2e",
+        paper: "#fdfdfc",
+        rule: "#e6e3dd",
+        accent: "#c62f20",
       },
       maxWidth: {
         prose: "68ch",
