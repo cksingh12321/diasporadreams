@@ -51,13 +51,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                   className="mt-1 text-neutral-700 leading-relaxed"
                   dangerouslySetInnerHTML={{ __html: h.snippet }}
                 />
-                {h.published_at && (
-                  <p className="mt-1 text-xs font-sans-ui text-neutral-500">
-                    <time dateTime={h.published_at}>
-                      {new Date(h.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
-                    </time>
-                  </p>
-                )}
+                {/* Date hidden on search results (Economist-style listings);
+                    preserved in the article's structured data for SEO. */}
               </li>
             ))}
           </ul>

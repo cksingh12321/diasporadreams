@@ -40,13 +40,6 @@ export function FromTheDesks({ articles }: { articles: ArticleWithAuthor[] }) {
         {populatedDesks.map((desk) => {
           const article = articlesByDesk[desk.slug];
           const meta = DESK_BY_SLUG[desk.slug];
-          const dateLabel = article.published_at
-            ? new Date(article.published_at).toLocaleDateString("en-GB", {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              })
-            : "";
           return (
             <li key={desk.slug}>
               <Link
@@ -79,10 +72,9 @@ export function FromTheDesks({ articles }: { articles: ArticleWithAuthor[] }) {
                   <h3 className="font-display font-bold text-[16px] leading-[1.2] text-ink group-hover:text-accent transition-colors line-clamp-3 mb-3">
                     {article.title}
                   </h3>
-                  <div className="mt-auto pt-2 flex items-baseline justify-between gap-2">
-                    <span className="font-sans-ui text-[11px] text-neutral-500">
-                      {dateLabel}
-                    </span>
+                  {/* Date hidden on listing cards (Economist-style); preserved
+                      in the article's structured data for SEO. */}
+                  <div className="mt-auto pt-2 flex items-baseline justify-end gap-2">
                     <span className="font-sans-ui text-[10px] uppercase tracking-wider font-semibold text-accent group-hover:text-ink transition-colors">
                       Read →
                     </span>

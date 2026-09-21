@@ -86,14 +86,9 @@ export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size
                 )}
               </>
             )}
-            {a.published_at && (
-              <>
-                {a.author_name && <span aria-hidden>·</span>}
-                <time dateTime={a.published_at}>
-                  {new Date(a.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                </time>
-              </>
-            )}
+            {/* Publication date is intentionally hidden on listing cards
+                (Economist-style timeless teasers). The date is preserved in the
+                article page's JSON-LD, OpenGraph and the news sitemap for SEO. */}
           </>
         )}
       </div>

@@ -129,14 +129,9 @@ export default async function HomePage() {
                     )}
                   </>
                 )}
-                {cover.published_at && (
-                  <>
-                    {cover.author_name && " · "}
-                    <time dateTime={cover.published_at}>
-                      {new Date(cover.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
-                    </time>
-                  </>
-                )}
+                {/* Cover publication date hidden on the homepage (Economist-style
+                    timeless teaser); preserved in the article's JSON-LD, OpenGraph
+                    and the news sitemap for SEO. */}
               </p>
               </div>
             </div>
