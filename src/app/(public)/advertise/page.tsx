@@ -11,9 +11,18 @@ import { SITE_NAME } from "@/lib/site";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Advertise with us — media kit",
+  title: "Advertise to the Indian diaspora — NRI & OCI audience",
   description:
-    "Reach the global Indian diaspora — NRIs, OCIs and students abroad — through sponsored posts, series sponsorships and partnerships on Diaspora Dreams. Placements are permanent, clearly labelled, indexed by Google, and built for the AI-search era.",
+    "Advertise to the global Indian diaspora — NRIs, OCIs and students abroad. Sponsored posts, series sponsorships and brand partnerships on Diaspora Dreams: permanent, clearly labelled 'Paid Post' placements, Google-indexed and built for AI search. See our rates and media kit.",
+  keywords: [
+    "advertise to the Indian diaspora",
+    "NRI advertising",
+    "OCI audience",
+    "Indian diaspora sponsored content",
+    "reach NRIs",
+    "Indian diaspora media kit",
+    "sponsored post India diaspora",
+  ],
   alternates: { canonical: "/advertise" },
 };
 
