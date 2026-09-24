@@ -56,6 +56,21 @@ export default async function FoundersRollPage() {
         </p>
       </header>
 
+      {/* Inaugural Class teaser — the formal unveiling of the Roll's founding
+          cohort. No year fixed. */}
+      <div className="border border-stone-200 bg-stone-50 rounded-xl px-6 md:px-10 py-8 md:py-9 mb-12 text-center">
+        <p className="font-sans-ui text-[10px] uppercase tracking-[0.25em] font-semibold text-accent">
+          Coming soon
+        </p>
+        <h2 className="font-display font-black text-2xl md:text-3xl mt-2 text-ink">
+          The Inaugural Class
+        </h2>
+        <p className="mt-3 text-sm text-neutral-600 max-w-xl mx-auto leading-relaxed">
+          The founding cohort of the Founders&apos; Roll will be unveiled in full
+          shortly.
+        </p>
+      </div>
+
       {roll.length === 0 ? (
         <div className="border border-dashed border-rule rounded-md py-12 text-center">
           <p className="font-display font-bold text-xl text-neutral-700">
