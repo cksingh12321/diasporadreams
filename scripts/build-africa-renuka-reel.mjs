@@ -11,7 +11,8 @@
  *   node scripts/build-africa-renuka-reel.mjs
  *
  * Source PNGs: ~/Downloads/dd-africa-renuka-carousel/slide1..8.png
- * Output: public/brand/social/africa-renuka-reel.mp4  (gitignored)
+ * Output: ~/Downloads/dd-africa-renuka-carousel/africa-renuka-reel.mp4
+ *   (same folder as the carousel — all deliverables together for the user)
  */
 import { execSync } from "node:child_process";
 import fs from "node:fs";
@@ -20,7 +21,9 @@ import os from "node:os";
 
 const FFMPEG = "/opt/homebrew/bin/ffmpeg";
 const SRC = `${os.homedir()}/Downloads/dd-africa-renuka-carousel`;
-const OUT = path.join(process.cwd(), "public/brand/social");
+// Reel lands in the SAME Downloads folder as the carousel PNGs + caption, so all
+// deliverables (slides, caption, reel) sit together for the user to grab.
+const OUT = SRC;
 fs.mkdirSync(OUT, { recursive: true });
 
 const W = 1080, H = 1920, FPS = 30, XF = 0.5;
