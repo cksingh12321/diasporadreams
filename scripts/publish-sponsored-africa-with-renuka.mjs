@@ -36,7 +36,7 @@ const a = {
   desk: "business",
   hero_image_url: "/article-img/heroes/africa-with-renuka-safari.jpg",
   hero_caption: "Renuka Natu (in green) with Maasai community members on one of her African journeys. Photo: Africa with Renuka.",
-  excerpt: "Renuka Natu, the Mumbai-born founder of luxury travel company Africa with Renuka, on why — in an age of AI itineraries — true luxury is human expertise and time well spent. A sponsored feature.",
+  excerpt: "Renuka Natu, founder of luxury travel company Africa with Renuka — born in Wai, in the hills below Panchgani — on why, in an age of AI itineraries, true luxury is human expertise and time well spent.",
   sponsor_name: "Africa with Renuka",
   sponsor_url: null, // TODO: set the client's official URL when confirmed
 };
