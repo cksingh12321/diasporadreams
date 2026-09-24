@@ -44,8 +44,11 @@ export default async function HallOfFameIndex() {
         ])}
       />
 
-      {/* Hero — distinct from the rest of the site (dark, vertical, museum-plaque feel) */}
-      <header className="bg-ink text-paper rounded-xl px-6 md:px-12 py-10 md:py-14 mb-12">
+      {/* Hero — warm brand-red gradient (matches the Series section flags) */}
+      <header
+        className="text-paper rounded-xl px-6 md:px-12 py-10 md:py-14 mb-12"
+        style={{ background: "linear-gradient(135deg,#c62f20 0%,#5e1c14 100%)" }}
+      >
         <p className="font-sans-ui text-[10px] uppercase tracking-[0.25em] font-semibold text-paper/70">
           A Diaspora Dreams editorial honour
         </p>
