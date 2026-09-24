@@ -52,7 +52,10 @@ export default function SeriesIndexPage() {
                 href={`/series/${series.slug}`}
                 className="group block border border-rule rounded-xl overflow-hidden hover:border-ink transition-colors"
               >
-                <div className="bg-ink text-paper px-6 md:px-8 py-5">
+                <div
+                  className="text-paper px-6 md:px-8 py-5"
+                  style={{ background: "linear-gradient(135deg,#c62f20 0%,#5e1c14 100%)" }}
+                >
                   <div className="flex items-baseline justify-between flex-wrap gap-2">
                     <p className="font-sans-ui text-[10px] uppercase tracking-[0.25em] font-semibold text-paper/70">
                       A Diaspora Dreams series
@@ -61,7 +64,7 @@ export default function SeriesIndexPage() {
                       {isRolling ? "Launching soon" : `${published} of ${total} published`}
                     </p>
                   </div>
-                  <h2 className="font-display font-black text-2xl md:text-3xl mt-2 leading-tight group-hover:text-accent transition-colors">
+                  <h2 className="font-display font-black text-2xl md:text-3xl mt-2 leading-tight group-hover:text-[#f9d9a0] transition-colors">
                     {series.name}
                   </h2>
                 </div>
