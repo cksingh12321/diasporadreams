@@ -31,14 +31,14 @@ async function ensureAuthor() {
 }
 
 const a = {
-  title: "Africa with Renuka: human expertise in an age of AI travel",
+  title: "In the AI age, an Indian Africa specialist bets on human expertise",
   slug: "africa-with-renuka-luxury-safari-2026",
   desk: "business",
   hero_image_url: "/article-img/heroes/africa-with-renuka-safari.jpg",
   hero_caption: "Renuka Natu (in green) with Maasai community members on one of her African journeys. Photo: Africa with Renuka.",
   excerpt: "Renuka Natu, founder of luxury travel company Africa with Renuka — born in Wai, in the hills below Panchgani — on why, in an age of AI itineraries, true luxury is human expertise and time well spent.",
-  sponsor_name: "Africa with Renuka",
-  sponsor_url: null, // TODO: set the client's official URL when confirmed
+  sponsor_name: null, // NOT paid — runs as an editorial feature, no Paid Post label
+  sponsor_url: null,
 };
 
 const authorId = await ensureAuthor();
@@ -57,9 +57,9 @@ await run(
      sponsor_url=excluded.sponsor_url, updated_at=excluded.updated_at`,
   [
     a.title, a.slug, a.desk, authorId, a.hero_image_url, a.hero_caption, a.excerpt,
-    body_md, "published", 0, 0, 1, 0,
+    body_md, "published", 0, 0, 0, 0,
     a.sponsor_name, a.sponsor_url, null, now, now, now,
   ]
 );
-console.log("✓ PAID POST", a.slug, "(" + body_md.split(/\s+/).length + " words)");
+console.log("✓ FEATURE (not sponsored)", a.slug, "(" + body_md.split(/\s+/).length + " words)");
 console.log("https://diasporadreams.com/article/" + a.slug);

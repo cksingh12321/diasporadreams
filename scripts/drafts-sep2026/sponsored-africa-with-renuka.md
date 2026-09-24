@@ -2,7 +2,7 @@ There is a particular kind of Indian traveller emerging — one for whom the sca
 
 Renuka Natu is the founder of **Africa with Renuka**, a boutique travel company she launched in May 2022 after more than three decades in the industry. Born in Wai, a scenic village in the hills below Panchgani, and a geography graduate from the University of Mumbai — a rank holder and college topper, according to her profile — Natu also holds a diploma in French from L'Alliance Française. She spent years in senior roles at Kuoni India and the Switzerland Tourism Board before striking out on her own. The company says she has helped develop India as a source market for African destinations including Botswana, Zimbabwe, Zambia, Namibia, Rwanda and Uganda, while drawing attention to lesser-explored corners of Kenya, Tanzania and South Africa. In 2017, her profile notes, she summited Mount Kilimanjaro.
 
-## First-hand, not brochure-deep
+## Tested first-hand
 
 Africa with Renuka describes itself as a premium, custom-designed safari and journey specialist. Since 2022, the company says, it has curated trips for more than 400 travellers across 12 African countries — Kenya, Tanzania, Uganda, Rwanda, Botswana, Zimbabwe, Zambia, Namibia, Madagascar, Morocco, Ethiopia and South Africa.
 
