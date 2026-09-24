@@ -162,6 +162,13 @@ export function MobileNavMenu() {
                 Girmitiya
               </Link>
               <Link
+                href="/series"
+                onClick={() => setOpen(false)}
+                className="block w-full text-center px-4 py-3 rounded-full border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-paper transition-colors"
+              >
+                Series
+              </Link>
+              <Link
                 href="/books"
                 onClick={() => setOpen(false)}
                 className="block w-full text-center px-4 py-3 rounded-full border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-paper transition-colors"

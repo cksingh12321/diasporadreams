@@ -85,6 +85,12 @@ export function Header() {
             Girmitiya
           </Link>
           <Link
+            href="/series"
+            className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper"
+          >
+            Series
+          </Link>
+          <Link
             href="/books"
             className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper"
           >
