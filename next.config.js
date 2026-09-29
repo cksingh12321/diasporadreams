@@ -21,6 +21,15 @@ const nextConfig = {
 
       // Renamed desk: study-abroad → education
       { source: "/desk/study-abroad", destination: "/desk/education", permanent: true },
+
+      // Consolidated 7 thin OCI-overhaul briefs → one authoritative 2026 guide
+      { source: "/article/oci-application-india-rc-rp-removed-july-2026",   destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
+      { source: "/article/e-oci-card-launch-2026-digital-25-dollar-fine",   destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
+      { source: "/article/india-eoci-card-fully-digital-2026",             destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
+      { source: "/article/oci-programme-overhaul-2026-digital-eligibility", destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
+      { source: "/article/e-oci-citizenship-amendment-rules-2026-digital",  destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
+      { source: "/article/india-launches-digital-eoci-system-may-2026",     destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
+      { source: "/article/oci-six-month-stay-requirement-removed-2026",     destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
     ];
   },
 };

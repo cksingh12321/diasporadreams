@@ -47,7 +47,7 @@ export const SERIES: Series[] = [
     description: [
       "Most diaspora-facing journalism on India treats the country as a destination — a place to visit, a place a parent retired to, a place the next family wedding is in. The OCI cardholder's relationship with India is something else: a place where one can own property, send children to school, file tax returns, inherit assets, and eventually return to live. Each of those is a system, with its own rules, its own paperwork, its own pitfalls.",
       "This series is the Diaspora Dreams newsroom's attempt at one careful reference piece on each of the major OCI-India systems. Every part is reported from primary government sources, cross-checked against current practitioner guidance, and anchored by an annexure of citations a reader can follow. The standard is journalism, not advice — but the standard is rigorous, and the citations are real.",
-      "Five parts. All five now published — property, premier institutes, tax, inheritance, and the return. Designed to be read together by the family considering the move and the family that has just made it.",
+      "Six parts, all published — the card and its 2026 rules, property, premier institutes, tax, inheritance, and the return. Designed to be read together by the family considering the move and the family that has just made it.",
     ],
     desk: "visas-law",
     parts: [
@@ -79,6 +79,12 @@ export const SERIES: Series[] = [
         number: 5,
         title: "Returning to India — the OCI's relocation guide",
         href: "/article/oci-returning-to-india-2026-guide",
+        status: "published",
+      },
+      {
+        number: 6,
+        title: "OCI new rules 2026 — the e-OCI digital card",
+        href: "/article/oci-new-rules-2026-e-oci-digital-card-guide",
         status: "published",
       },
     ],
