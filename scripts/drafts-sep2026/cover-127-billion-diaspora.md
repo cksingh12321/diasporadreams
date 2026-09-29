@@ -22,6 +22,12 @@ Step back and the scale is striking. India's diaspora already sends home more mo
 
 It is a form of soft power that shows up in no ranking. When 35 million people abroad can, within a single quarter, hand the old country a nine-figure buffer against a currency crisis, the relationship between India and its diaspora stops looking sentimental and starts looking strategic. Governments notice. So, increasingly, do the banks that court NRI money as a matter of routine.
 
+## This has happened before — but never like this
+
+India has reached for its diaspora in a crunch before. In 1991, as the country nearly ran out of foreign exchange, the State Bank of India raised about **$1.6 billion** through India Development Bonds. In 1998, after the Pokhran nuclear tests brought Western sanctions, the Resurgent India Bonds pulled in roughly **$4.2 billion** at 7.75%. In 2000, the India Millennium Deposits added about **$5.5 billion** at 8.5%. Each was pitched, in effect, at a small "patriotic discount" — the diaspora accepting a shade less than the open market might have paid, because the borrower was home.
+
+Set against those, the summer of 2026 is a different order of magnitude. The FCNR haul was not a few billion but more than a hundred — larger, by itself, than all three of those historic bond drives combined, several times over. Some of that is the sheer growth of the diaspora and its wealth since 2000; some is the RBI's swap sweetener, which stripped out the currency risk that made earlier savers hesitate. But the through-line is unbroken: for thirty-five years, whenever India has needed hard currency in a hurry, it has asked more or less the same people — and they have said yes.
+
 ## The other side of the ledger
 
 None of this is charity, and it is worth saying plainly. FCNR depositors were paid well — that was the point — and they took essentially no currency risk, which is precisely why the money came. For the diaspora saver, it was a good, safe return in dollars. For India, it was cheaper and faster than the alternatives. Both sides got what they wanted; that is why it worked.
