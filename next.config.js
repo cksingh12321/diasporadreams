@@ -30,6 +30,9 @@ const nextConfig = {
       { source: "/article/e-oci-citizenship-amendment-rules-2026-digital",  destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
       { source: "/article/india-launches-digital-eoci-system-may-2026",     destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
       { source: "/article/oci-six-month-stay-requirement-removed-2026",     destination: "/article/oci-new-rules-2026-e-oci-digital-card-guide", permanent: true },
+
+      // Removed off-brand paid post (donut launch, not diaspora-relevant)
+      { source: "/article/mad-over-donuts-savoury-pops-launch-2026", destination: "/", permanent: true },
     ];
   },
 };
