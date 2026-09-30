@@ -75,6 +75,13 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartner> = {
     cta: "Get an India eSIM",
     url: null,
   },
+  bookmyforex: {
+    key: "bookmyforex",
+    name: "BookMyForex",
+    blurb: "Live-rate forex transfers and cards for outbound education and travel remittances.",
+    cta: "Compare on BookMyForex",
+    url: null,
+  },
 };
 
 // —— Boxes ——  (a heading + which partners belong together)
@@ -97,11 +104,18 @@ export const AFFILIATE_BOXES: Record<string, AffiliateBoxDef> = {
     subheading: "Sort your connectivity before you land.",
     partnerKeys: ["airalo"],
   },
+  "study-payment": {
+    key: "study-payment",
+    heading: "Paying a university abroad?",
+    subheading: "Compare the exchange rate before you send a large fee.",
+    partnerKeys: ["wise", "bookmyforex"],
+  },
 };
 
 /** Which box (if any) fits an article, from its slug + desk. */
 export function affiliateBoxForArticle(a: { desk: string; slug: string }): string | null {
   const s = a.slug;
+  if (/foreign-remittance|fees-abroad|tuition-abroad|lrs-tcs/.test(s)) return "study-payment";
   if (/remit|nri-money|money-guide|repatriat|nre-nro|fcnr|gift-city/.test(s)) return "money-transfer";
   if (/the-crossing|study-abroad|student-visa|oci-students|financing-study|four-doors/.test(s)) return "study-funding";
   if (/temples-diaspora|homestays|travel/.test(s)) return "travel-india";
