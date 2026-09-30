@@ -33,6 +33,13 @@ const nextConfig = {
 
       // Removed off-brand paid post (donut launch, not diaspora-relevant)
       { source: "/article/mad-over-donuts-savoury-pops-launch-2026", destination: "/", permanent: true },
+
+      // Consolidated thin student-visa briefs into two evergreen anchors
+      { source: "/article/indian-students-us-decline-2026-four-year-rule",          destination: "/article/us-four-year-student-visa-rule-2026-indian-students", permanent: true },
+      { source: "/article/us-250-visa-integrity-fee-students-2026",                destination: "/article/us-four-year-student-visa-rule-2026-indian-students", permanent: true },
+      { source: "/article/f1-visa-refusal-rate-indian-students-2026-study-abroad-shift", destination: "/article/indian-students-study-abroad-2026-four-doors", permanent: true },
+      { source: "/article/indian-students-abroad-fall-31-percent-2026",            destination: "/article/indian-students-study-abroad-2026-four-doors", permanent: true },
+      { source: "/article/australia-canada-uk-student-visa-tighten-2026",          destination: "/article/indian-students-study-abroad-2026-four-doors", permanent: true },
     ];
   },
 };
