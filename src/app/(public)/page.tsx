@@ -51,26 +51,24 @@ export default async function HomePage() {
   // together. Matched by slug.
   const pullQuoteSlug = CURRENT_PULL_QUOTE.href.replace(/^\/article\//, "");
 
-  // Running dedup set. The cover and former covers are claimed first; the
-  // In Conversation box and the Trending strip then both draw from what's left
-  // (a fresh interview can appear in both), and From the Desks / Latest exclude
-  // everything already shown above.
+  // Running dedup set, so no article appears in more than one homepage module.
+  // Priority: cover → Trending → In Conversation → From the Desks → Latest.
+  // A fresh interview surfaces in Trending FIRST; it drops into the In
+  // Conversation box only once newer stories push it out of Trending. (It always
+  // stays in the /in-conversation archive, which isn't deduped.)
   const seen = new Set<number>();
   if (typeof cover?.id === "number") seen.add(cover.id);
   // Former covers get their own rail; claim them so they don't also surface
   // in Trending / From the desks / Latest.
   for (const c of recentCovers) seen.add(c.id);
 
-  // In Conversation box: exclude only the cover / recent covers.
-  const conversationsDeduped = conversations.filter((c) => !seen.has(c.id));
-
-  // Trending = the latest pieces, excluding only the cover and recent covers —
-  // so a fresh In Conversation interview can also surface in the Trending strip.
+  // Trending = the latest pieces (excluding only the cover + recent covers).
   const trending = trendingRaw.filter((a) => !seen.has(a.id)).slice(0, 4);
-
-  // Claim both for the lower-priority modules (From the Desks / Latest).
-  for (const c of conversationsDeduped) seen.add(c.id);
   for (const a of trending) seen.add(a.id);
+
+  // In Conversation box: the latest interviews NOT already shown in Trending.
+  const conversationsDeduped = conversations.filter((c) => !seen.has(c.id));
+  for (const c of conversationsDeduped) seen.add(c.id);
 
   const perDesk = perDeskRaw.filter(
     (a) => !seen.has(a.id) && a.slug !== pullQuoteSlug
