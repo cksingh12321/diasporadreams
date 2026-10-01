@@ -50,8 +50,8 @@ We put a set of questions to Adrian and to his father, Joseph. Their answers, li
 Whatever happens with the record, we hope the journey gives him four things: a grounded sense of self, and of where he comes from, that isn't shaken by the ups and downs of the music industry; the creative freedom to break boundaries without being boxed into a single genre; the resilience and discipline that mastering two musical traditions demands; and the joy and connection of a lifelong passion that keeps him close to his family, his heritage, and the people who hear their own story in his music.
 
 <figure>
-  <img src="/article-img/inline/adrian-abraham-outdoor-acoustic.jpg" alt="Adrian Abraham sitting outdoors with an acoustic guitar beside his bicycle" />
-  <figcaption>Still nine: Adrian with an acoustic guitar near home in Greater Manchester. Photo: Courtesy the Abraham family.</figcaption>
+  <img src="/article-img/heroes/adrian-abraham-guitar-grade8.jpg" alt="Adrian Abraham smiling with his electric guitar at home" />
+  <figcaption>At home with the electric guitar he is taking to Grade 8. Photo: Courtesy the Abraham family.</figcaption>
 </figure>
 
 *Interview conducted in writing with Adrian Abraham and his father, Joseph; answers lightly edited for length and clarity. Photographs are courtesy the Abraham family, published with permission. Adrian performs as @adrian_jaams, and this article will be updated with the result of his Grade 8 attempt. More young diaspora talent reaching the world's stages: [the Indian-origin names up for the 2026 Grammys](/article/indian-diaspora-singers-grammy-2026-cultural-moment).*

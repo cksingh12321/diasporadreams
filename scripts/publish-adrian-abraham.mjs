@@ -32,8 +32,8 @@ const a = {
   title: "Adrian Abraham: the 9-year-old British-Indian guitarist chasing a world record",
   slug: "adrian-abraham-9-year-old-guitarist-world-record-grade-8",
   desk: "young-diasporas",
-  hero_image_url: "/article-img/heroes/adrian-abraham-guitar-grade8.jpg",
-  hero_caption: "Adrian Abraham, nine, at home in Greater Manchester. He is attempting the Trinity Grade 8 electric guitar exam before his tenth birthday in November. Photo: Courtesy the Abraham family.",
+  hero_image_url: "/article-img/heroes/adrian-abraham-park-acoustic-hero.jpg",
+  hero_caption: "Adrian Abraham, nine, with an acoustic guitar near his home in Greater Manchester. He is attempting the Trinity Grade 8 electric guitar exam in October, before his tenth birthday. Photo: Courtesy the Abraham family.",
   excerpt: "At nine, Adrian Abraham is weeks from attempting the Trinity Grade 8 electric guitar exam — a pass would make him among the youngest ever, and the family has applied to Guinness for a world record. The British-Indian metalhead from Greater Manchester on Iron Maiden, A.R. Rahman, and the amplifier that makes his nerves disappear.",
   regions: ["uk-europe"],
 };
