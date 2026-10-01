@@ -51,6 +51,6 @@ await run(
      hero_caption=excluded.hero_caption, excerpt=excluded.excerpt, body_md=excluded.body_md,
      status=excluded.status, regions=excluded.regions, updated_at=excluded.updated_at`,
   [a.title, a.slug, a.desk, authorId, a.hero_image_url, a.hero_caption, a.excerpt,
-   body_md, "published", 0, 0, 0, 0, JSON.stringify(a.regions), now, now, now]
+   body_md, "published", 0, 1, 0, 0, JSON.stringify(a.regions), now, now, now]
 );
 console.log("✓", a.slug, "(" + body_md.split(/\s+/).length + " words)");
