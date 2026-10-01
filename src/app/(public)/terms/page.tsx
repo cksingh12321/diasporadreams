@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const EFFECTIVE_DATE = "4 June 2026";
-const PRIVACY_EMAIL = "diasporadream24@gmail.com";
+const PRIVACY_EMAIL = "editor@diasporadreams.com";
 
 export default function TermsPage() {
   return (

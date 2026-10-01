@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 // Effective date — update whenever the policy materially changes.
 const EFFECTIVE_DATE = "27 June 2026";
-const PRIVACY_EMAIL = "diasporadream24@gmail.com";
+const PRIVACY_EMAIL = "editor@diasporadreams.com";
 
 export default function PrivacyPage() {
   return (

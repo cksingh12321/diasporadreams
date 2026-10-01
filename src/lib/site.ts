@@ -3,7 +3,7 @@ export const SITE_NAME = process.env.SITE_NAME || "Diaspora Dreams";
 export const SITE_TAGLINE = "Building Bridges Across Nations";
 
 /** Primary contact inbox — shown on Contact, Privacy, and Terms. */
-export const CONTACT_EMAIL = "diasporadream24@gmail.com";
+export const CONTACT_EMAIL = "editor@diasporadreams.com";
 
 /**
  * The subscriber lead magnet — a 14-page distilled PDF of the OCI's Guide
