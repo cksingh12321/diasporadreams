@@ -36,7 +36,7 @@ export default async function HomePage() {
   const [cover, conversations, hof, foundersRoll, trendingRaw, sponsored, perDeskRaw, recentCovers] =
     await Promise.all([
       getCoverStory(),
-      getInConversation(3),
+      getInConversation(6), // over-fetch; Trending may claim the newest → sliced to 3 below
       getHallOfFameSlice(6),
       getFoundersRoll(),
       getLatestArticles(8), // over-fetch; deduped + sliced to 4 below
@@ -66,8 +66,9 @@ export default async function HomePage() {
   const trending = trendingRaw.filter((a) => !seen.has(a.id)).slice(0, 4);
   for (const a of trending) seen.add(a.id);
 
-  // In Conversation box: the latest interviews NOT already shown in Trending.
-  const conversationsDeduped = conversations.filter((c) => !seen.has(c.id));
+  // In Conversation box: the latest interviews NOT already shown in Trending,
+  // filled to 3 (we over-fetch so a Trending-claimed interview doesn't leave a gap).
+  const conversationsDeduped = conversations.filter((c) => !seen.has(c.id)).slice(0, 3);
   for (const c of conversationsDeduped) seen.add(c.id);
 
   const perDesk = perDeskRaw.filter(
