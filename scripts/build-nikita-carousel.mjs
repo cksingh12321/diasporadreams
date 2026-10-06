@@ -186,7 +186,7 @@ Follow @diaspora_dreams_ for sourced stories on the diaspora.
 Photos courtesy Nikita Thakrar / DNC Studio; stage photo TEDxTruro.
 .
 .
-#NikitaThakrar #Kathak #IndianDiaspora #BritishIndian #IndianDance #TEDx #Dharma #DesiAbroad #IndiansAbroad #IndianClassicalDance #NRI #Diaspora #WomenWhoAchieve #DiasporaDreams`;
+#DiasporaDreams #NikitaThakrar #Kathak #IndianDiaspora #BritishIndian #IndianDance #TEDx #Dharma #DesiAbroad #IndiansAbroad #IndianClassicalDance #NRI #Diaspora #WomenWhoAchieve`;
 fs.writeFileSync(`${OUT}/caption.txt`,caption);
 console.log("✓ caption.txt");
 console.log("\nOutput:",OUT);
