@@ -90,7 +90,7 @@ const foot=(right)=>`<div class="foot"><img src="${seal}" alt=""/><span>${right}
 
 const slides=[
 // 1 — PHOTO cover (crown profile)
-photo(cover,`
+photo(event,`
 <div class="pchip">In Conversation · Culture</div>
 <div class="phead" style="font-size:70px">Three countries.<br>One crown.</div>
 <div class="psub">Ashina Singh — Mrs Indian<br>Ocean Globe 2026/27.</div>
@@ -127,7 +127,7 @@ photo(seated,`
 `,`Courtesy: Ashina Singh`),
 
 // 5 — PHOTO event: a voice
-photo(event,`
+photo(cover,`
 <div class="phead" style="font-size:62px">A voice for the<br>silenced.</div>
 <div class="psub">"We can be the voice to those women who are scared and silenced — role models to young women who lack self-esteem."</div>
 `,`Courtesy: Ashina Singh`),
@@ -153,7 +153,7 @@ ${foot('diasporadreams.com')}
 `),
 
 // 7 — PHOTO CTA (crown profile, bookend)
-photo(cover,`
+photo(event,`
 <div class="phead" style="font-size:58px">&ldquo;We are powerful<br>and limitless.&rdquo;</div>
 <div class="psub">The full interview is on the site.</div>
 <div class="pcta">Read the full story → link in bio</div>
@@ -185,7 +185,7 @@ Follow @diaspora_dreams_ for sourced stories on the diaspora.
 Photos courtesy Ashina Singh.
 .
 .
-#AshinaSingh #MrsGlobe #MrsIndianOceanGlobe #IndianDiaspora #SouthAfricanIndian #NewZealand #Pageant #WomenEmpowerment #DesiAbroad #IndiansAbroad #Durban #NRI #Diaspora #DiasporaDreams`;
+#DiasporaDreams #AshinaSingh #MrsGlobe #MrsIndianOceanGlobe #IndianDiaspora #SouthAfricanIndian #NewZealand #Pageant #WomenEmpowerment #DesiAbroad #IndiansAbroad #Durban #NRI #Diaspora`;
 fs.writeFileSync(`${OUT}/caption.txt`,caption);
 console.log("✓ caption.txt");
 console.log("\nOutput:",OUT);
