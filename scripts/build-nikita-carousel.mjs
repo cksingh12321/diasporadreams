@@ -171,7 +171,9 @@ slides.forEach((html,i)=>{
   console.log(`✓ slide${n}.png`);
 });
 
-const caption=`She was a schoolgirl in Slough who didn't know where she came from. She became a Kathak dancer, a TEDx speaker — and the author of her own "journey from karma to dharma." 🇬🇧🇮🇳
+const caption=`#DiasporaDreams
+
+She was a schoolgirl in Slough who didn't know where she came from. She became a Kathak dancer, a TEDx speaker — and the author of her own "journey from karma to dharma." 🇬🇧🇮🇳
 
 Nikita Thakrar grew up British-Indian, changed her name at 16, and at 18 flew to Mumbai alone instead of going to university. She trained for ten years in Kathak under guru Shila Mehta, then built an award-winning dance and yoga studio in Berkshire that she ran for two decades.
 
