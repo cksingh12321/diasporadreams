@@ -203,9 +203,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               )}
             </>
           )}
-          {a.published_at && (
+          {a.interviewer && (
             <>
               {a.author_name && " · "}
+              Interview by {a.interviewer}
+            </>
+          )}
+          {a.published_at && (
+            <>
+              {(a.author_name || a.interviewer) && " · "}
               <time dateTime={a.published_at}>
                 {new Date(a.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
               </time>

@@ -42,19 +42,23 @@ const a = {
   regions: ["United Kingdom", "India"],
 };
 
+// one-time: ensure the interviewer column exists (no-op if already added)
+try { await run("ALTER TABLE articles ADD COLUMN interviewer TEXT"); }
+catch (e) { if (!/duplicate column/i.test(e.message)) throw e; }
+
 await run(
   `INSERT INTO articles
      (title, slug, desk, author_id, hero_image_url, hero_caption, excerpt,
       body_md, status, is_cover, is_in_conversation, is_sponsored, is_brief,
-      regions, published_at, created_at, updated_at)
-   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      regions, interviewer, published_at, created_at, updated_at)
+   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
    ON CONFLICT(slug) DO UPDATE SET
      title=excluded.title, desk=excluded.desk, hero_image_url=excluded.hero_image_url,
      hero_caption=excluded.hero_caption, excerpt=excluded.excerpt, body_md=excluded.body_md,
      status=excluded.status, is_in_conversation=excluded.is_in_conversation,
-     regions=excluded.regions, updated_at=excluded.updated_at`,
+     regions=excluded.regions, interviewer=excluded.interviewer, updated_at=excluded.updated_at`,
   [a.title, a.slug, a.desk, authorId, a.hero, a.caption, a.excerpt, read(a.file),
-   "published", 0, 1, 0, 0, JSON.stringify(a.regions), now, now, now]
+   "published", 0, 1, 0, 0, JSON.stringify(a.regions), "Chandan Kumar Singh", now, now, now]
 );
 console.log("✓ published " + a.slug + " (" + read(a.file).split(/\s+/).length + "w)");
 console.log("https://diasporadreams.com/article/" + a.slug);

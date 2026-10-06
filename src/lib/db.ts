@@ -75,6 +75,7 @@ export type Article = {
   status: "draft" | "published";
   is_cover: number;
   is_in_conversation: number;
+  interviewer: string | null;
   published_at: string | null;
   cover_at: string | null;
   created_at: string;

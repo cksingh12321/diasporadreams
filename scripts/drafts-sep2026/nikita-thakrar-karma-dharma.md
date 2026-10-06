@@ -4,8 +4,6 @@ What she found there became a life. Over the next decade she trained in Kathak u
 
 We spoke to her about identity, inheritance, and a journey she calls — in the title of a book due next year — one "from karma to dharma."
 
-*This interview was conducted for Diaspora Dreams by Chandan Kumar Singh.*
-
 <figure><img src="/article-img/nikita-thakrar-tedx-dance.jpg" alt="Nikita Thakrar dancing barefoot during her TEDxTruro talk, in a red dress, with the illuminated TEDx letters behind her"/><figcaption>Thakrar during her talk, "Dance with your dharma," at TEDxTruro in June 2026. Photo: TEDxTruro.</figcaption></figure>
 
 **You were born and raised in the UK. When did India stop being an inheritance and start being yours?**
