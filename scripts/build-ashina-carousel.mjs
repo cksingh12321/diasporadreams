@@ -18,6 +18,7 @@ const b64=(p)=>"data:image/"+(p.endsWith('png')?'png':'jpeg')+";base64,"+fs.read
 const seal=b64(`${ROOT}/public/brand/logo-seal.png`);
 const cover=b64(`${ROOT}/public/article-img/ashina-social/cover.jpg`);
 const seated=b64(`${ROOT}/public/article-img/ashina-social/seated.jpg`);
+const event=b64(`${ROOT}/public/article-img/ashina-social/event.jpg`);
 
 const css=`
 *{margin:0;padding:0;box-sizing:border-box}
@@ -125,7 +126,13 @@ photo(seated,`
 <div class="psub">"Pageantry is about your intellect,<br>your purpose, your drive for<br>your community."</div>
 `,`Courtesy: Ashina Singh`),
 
-// 5 — TYPE: the cause
+// 5 — PHOTO event: a voice
+photo(event,`
+<div class="phead" style="font-size:62px">A voice for the<br>silenced.</div>
+<div class="psub">"We can be the voice to those women who are scared and silenced — role models to young women who lack self-esteem."</div>
+`,`Courtesy: Ashina Singh`),
+
+// 6 — TYPE: the cause
 shell(`
 <div class="eyebrow">The Cause</div>
 <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
