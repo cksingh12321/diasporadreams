@@ -6,7 +6,16 @@ import { SmartImage } from "./SmartImage";
 
 type Size = "lead" | "medium" | "small";
 
-export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size?: Size }) {
+export function ArticleCard({
+  a,
+  size = "medium",
+  imgAspect,
+}: {
+  a: ArticleWithAuthor;
+  size?: Size;
+  /** Override the photo frame's aspect (e.g. "aspect-square" for a taller card). */
+  imgAspect?: string;
+}) {
   const sponsored = !!a.is_sponsored;
   const brief = !!a.is_brief;
 
@@ -18,6 +27,7 @@ export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size
       : "font-display font-bold text-lg leading-[1.15]";
 
   const aspect = size === "small" ? "4/3" : "16/10";
+  const imgAspectClass = imgAspect ?? (aspect === "4/3" ? "aspect-[4/3]" : "aspect-[16/10]");
 
   return (
     <article className="group relative">
@@ -35,7 +45,7 @@ export function ArticleCard({ a, size = "medium" }: { a: ArticleWithAuthor; size
               src={a.hero_image_url}
               alt={a.title}
               ar={aspect === "4/3" ? "4:3" : "16:10"}
-              className={aspect === "4/3" ? "aspect-[4/3]" : "aspect-[16/10]"}
+              className={imgAspectClass}
               imgClassName="group-hover:scale-[1.03] transition-transform duration-500"
             />
           ) : (
