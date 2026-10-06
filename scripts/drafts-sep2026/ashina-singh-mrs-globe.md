@@ -10,7 +10,7 @@ That layered belonging has deep roots. Durban is home to one of the largest popu
 
 By her own account, the Mrs Indian Ocean Globe sash is the latest of several. Singh lists Mrs World New Zealand 2021, Mrs Universe Charity Ambassador 2021 and Mrs Elegance 2021 among her earlier titles, followed in 2024 by Mrs Empowerment International, Mrs Bollywood International and Mrs Photogenic. The newest — and, she says, the most prestigious — is the Indian Ocean Globe crown that sends her to the world stage next year.
 
-<figure><img src="/article-img/ashina-singh-gown.jpg" alt="Ashina Singh seated, wearing her emerald-and-gold crown and a cream sequinned gown"/><figcaption>Ashina Singh, Mrs Indian Ocean Globe 2026/27. Photo: Courtesy of Ashina Singh.</figcaption></figure>
+<figure><img src="/article-img/ashina-singh-portrait.jpg" alt="Ashina Singh in her emerald-and-gold crown and cream sequinned gown"/><figcaption>Ashina Singh, Mrs Indian Ocean Globe 2026/27. Photo: Courtesy of Ashina Singh.</figcaption></figure>
 
 For readers who file beauty pageants under spectacle, Singh's pitch is that the spectacle is the least of it. "These crowns we wear so graciously serve a greater purpose," she says. "We can be the voice to those women who are scared and silenced, become role models to young women who lack self-esteem — and most importantly teach that pageantry is not limited to your physical traits. It's about your intellect, your purpose and drive for your community."
 

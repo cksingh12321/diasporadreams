@@ -36,7 +36,7 @@ const a = {
   title: "Ashina Singh: three countries, one crown",
   slug: "ashina-singh-mrs-indian-ocean-globe",
   desk: "culture",
-  hero: "/article-img/heroes/ashina-singh-mrs-globe.jpg",
+  hero: "/article-img/heroes/ashina-singh-mrs-globe-v2.jpg",
   caption: "Ashina Singh, crowned Mrs Indian Ocean Globe 2026/27. Photo: Courtesy of Ashina Singh.",
   excerpt: "Born in Durban, raised in New Zealand from the age of 15, and Indian by heritage — Ashina Singh now wears the Mrs Indian Ocean Globe 2026/27 crown, and heads to a world final in the United States next June. She talks to Diaspora Dreams about identity, resilience, and why, she says, there is “an entire journey behind the crown.”",
   regions: ["New Zealand", "South Africa", "India"],
