@@ -4,7 +4,7 @@ What she found there became a life. Over the next decade she trained in Kathak u
 
 We spoke to her about identity, inheritance, and a journey she calls — in the title of a book due next year — one "from karma to dharma."
 
-*Interview by Chandan Kumar Singh.*
+*This interview was conducted for Diaspora Dreams by Chandan Kumar Singh.*
 
 <figure><img src="/article-img/nikita-thakrar-tedx-dance.jpg" alt="Nikita Thakrar dancing barefoot during her TEDxTruro talk, in a red dress, with the illuminated TEDx letters behind her"/><figcaption>Thakrar during her talk, "Dance with your dharma," at TEDxTruro in June 2026. Photo: TEDxTruro.</figcaption></figure>
 
@@ -56,4 +56,4 @@ We spoke to her about identity, inheritance, and a journey she calls — in the 
 
 *Nikita Thakrar's book, "Journey from Karma to Dharma," is due to be published in January 2027. Her TEDxTruro talk is available on YouTube.*
 
-*This interview was conducted for Diaspora Dreams by Chandan Kumar Singh over email and has been edited for length and clarity. Biographical details — her training under Shila Mehta, the founding of her Berkshire studio, her 2024 Women Who Achieves Award and her June 2026 TEDxTruro talk — were verified against public records and UK press reporting.*
+*The interview was conducted over email and has been edited for length and clarity. Biographical details — her training under Shila Mehta, the founding of her Berkshire studio, her 2024 Women Who Achieves Award and her June 2026 TEDxTruro talk — were verified against public records and UK press reporting.*
