@@ -30,6 +30,6 @@ For a diaspora woman who has had to rebuild herself once already, in a new count
 
 Asked what she wants readers to take from her story, Singh does not reach for her titles. "I want to leave behind a legacy that we women are not limited to the roles given by society or our past," she says. "We are powerful and limitless — with the right platform."
 
-Next June, that platform will be a stage in the United States, and the woman standing on it will be carrying three countries with her.
+Next June, that platform will be a stage in the United States, at the Mrs Globe world final, and the woman standing on it — born in Durban, raised in Auckland, Indian by heritage — will be carrying all three countries with her.
 
 *This profile was built from an interview with Ashina Singh for Diaspora Dreams and has been edited for length and clarity. Her pageant titles are as described by Singh; details of the Mrs Globe Organization, the Women in Need (W.I.N.) Foundation, its founder Dr Tracy Kemble and the "Reclaiming Me" programme were verified against the organisation's own published material (mrsglobe.com).*
