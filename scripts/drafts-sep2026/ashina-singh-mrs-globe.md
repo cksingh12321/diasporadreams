@@ -16,6 +16,8 @@ For readers who file beauty pageants under spectacle, Singh's pitch is that the 
 
 That conviction — that a sash is really a megaphone — runs through everything she says about the work. "I believe these platforms are so important for women," she adds. "It is a place where women can make dreams come true, especially if she is one for community initiatives. The right platform gives a voice, and reaches the audience and the organisations." It is a view of pageantry less as competition than as access: a way for a woman with something to say to be handed a stage and an audience already assembled.
 
+<figure><img src="/article-img/ashina-social/event.jpg" alt="Ashina Singh in a leopard-print kaftan at a public event, a crowd behind her"/><figcaption>Ashina Singh at a public appearance. Photo: Courtesy of Ashina Singh.</figcaption></figure>
+
 ## The cause behind the crown
 
 The platform she is competing under gives that claim some ballast. The Mrs Globe Organization's official charity is the Women in Need Foundation International — the W.I.N. Foundation — founded in 1996 by Dr Tracy Kemble. Its cornerstone initiative, the "Reclaiming Me" recovery programme, has run weekly workshops for women recovering from abuse and trauma for close to three decades; by the foundation's own account, more than 25,000 women have graduated from it. Singh says her own purpose "aligns a hundred percent" with that mission, and with Kemble's work helping women in vulnerable situations build, in Singh's words, "self-love, the non-negotiables in a relationship, and most importantly their courage."
