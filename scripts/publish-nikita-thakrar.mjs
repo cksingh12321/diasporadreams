@@ -38,7 +38,7 @@ const a = {
   desk: "culture",
   hero: "/article-img/heroes/nikita-thakrar-karma-dharma.jpg",
   caption: "Nikita Thakrar, the British-Indian Kathak dancer, teacher and author. Photo: Courtesy of Nikita Thakrar / DNC Studio.",
-  excerpt: "She was told to “go back” to a country she’d never lived in — so at eighteen she flew to Mumbai alone, and spent two decades turning a borrowed heritage into a life in Kathak. The British-Indian dancer, teacher and TEDx speaker on identity, the school she built and gave away, and her journey “from karma to dharma.”",
+  excerpt: "At eighteen she flew to Mumbai alone to claim a heritage she had only ever looked like — and spent two decades turning it into a life in Kathak. The British-Indian dancer, teacher and TEDx speaker on identity, the school she built and gave away, and her journey “from karma to dharma.”",
   regions: ["United Kingdom", "India"],
 };
 

@@ -1,8 +1,10 @@
-At sixteen, in Slough, a British-Indian schoolgirl changed her name to Nikita. She had been told more than once to "go back to where you came from," and the trouble, as she remembers it, was that she did not really know where that was. India was a family inheritance she had never quite stepped into — something she looked like, but did not feel. Two years later, instead of going to university, she boarded a plane to Mumbai, alone, to find out what it meant.
+At eighteen, instead of taking up the expected place at university, Nikita Thakrar flew to Mumbai alone. She had grown up in Slough, in a British-Indian family — looking Indian, but living a largely British life — and India, for all that it was her heritage, was a country she had never quite stepped into. She went to find out what it meant to her.
 
-What she found there became a life. Over the next decade Nikita Thakrar trained in Kathak under a Mumbai guru, travelling back and forth between India and Berkshire, and in 2005 she started a dance company in Slough that grew, over roughly twenty years, into an award-winning dance and yoga studio. She taught thousands of students, was named a winner at the 2024 Women Who Achieves Awards, and this June stood barefoot on a TEDx stage in Cornwall to talk about why she walked away from all of it.
+What she found there became a life. Over the next decade she trained in Kathak under a Mumbai guru, travelling back and forth between India and Berkshire, and in 2005 she started a dance company in Slough that grew, over roughly twenty years, into an award-winning dance and yoga studio. She taught thousands of students, was named a winner at the 2024 Women Who Achieves Awards, and this June stood barefoot on a TEDx stage in Cornwall to talk about why she walked away from all of it.
 
 We spoke to her about identity, inheritance, and a journey she calls — in the title of a book due next year — one "from karma to dharma."
+
+*Interview by Chandan Kumar Singh.*
 
 <figure><img src="/article-img/nikita-thakrar-tedx-dance.jpg" alt="Nikita Thakrar dancing barefoot during her TEDxTruro talk, in a red dress, with the illuminated TEDx letters behind her"/><figcaption>Thakrar during her talk, "Dance with your dharma," at TEDxTruro in June 2026. Photo: TEDxTruro.</figcaption></figure>
 
@@ -54,4 +56,4 @@ We spoke to her about identity, inheritance, and a journey she calls — in the 
 
 *Nikita Thakrar's book, "Journey from Karma to Dharma," is due to be published in January 2027. Her TEDxTruro talk is available on YouTube.*
 
-*This interview was conducted by Diaspora Dreams over email and has been edited for length and clarity. Biographical details — her training under Shila Mehta, the founding of her Berkshire studio, her 2024 Women Who Achieves Award and her June 2026 TEDxTruro talk — were verified against public records and UK press reporting.*
+*This interview was conducted for Diaspora Dreams by Chandan Kumar Singh over email and has been edited for length and clarity. Biographical details — her training under Shila Mehta, the founding of her Berkshire studio, her 2024 Women Who Achieves Award and her June 2026 TEDxTruro talk — were verified against public records and UK press reporting.*
