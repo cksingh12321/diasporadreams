@@ -38,9 +38,9 @@ const now = new Date().toISOString();
 const a = {
   file: "robin-still-human-aghori-varanasi.md",
   title: "Robin Leo Hoffmann: the German who went looking for an Aghori — and found a way to live",
-  slug: "robin-leo-hoffmann-aghori-varanasi-still-human",
+  slug: "robin-leo-hoffmann-aghori-varanasi",
   desk: "culture",
-  hero: "/article-img/heroes/robin-still-human-aghori.jpg",
+  hero: "https://kpxsemri9y0p3xxa.public.blob.vercel-storage.com/editorial/robin-still-human-aghori-hero-5BEa1w5z8oipcRo5AF6cbpf8WxPNY8.jpg",
   caption: "Robin Leo Hoffmann, the German writer and host of the Still Human podcast. Photo: Courtesy of Robin Leo Hoffmann / Still Human.",
   excerpt: "He first touched India at two and a half, went back alone at eighteen, and returned a decade later to sit with an Aghori monk in the lanes of Varanasi. Robin Leo Hoffmann of the Still Human podcast on sadhana, seva, samadhi — and the monk who told him a better world is simply ours to build.",
   regions: ["Germany", "India"],

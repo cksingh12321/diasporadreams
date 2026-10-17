@@ -5,7 +5,7 @@ The Aghoris are among the most misread figures in Indian spiritual life: the cre
 We spoke to him — Robin Leo Hoffmann, a German writer and the voice behind the *Still Human* podcast — for our In Conversation series. Not because he is Indian (he is a German, raised, as he puts it, in a Christian country) but because he is, in the way this publication cares about, *Indian in essence*: an outsider who went deep enough into a tradition to carry it back out into the world.
 
 <figure>
-  <img src="/article-img/robin/robin-sadhuji-varanasi.jpg" alt="Robin Leo Hoffmann with Sadhu Ji at the Aghor Foundation's ashram in Varanasi" />
+  <img src="https://kpxsemri9y0p3xxa.public.blob.vercel-storage.com/editorial/robin-sadhuji-varanasi-61H3AQQinoVrSObXgiKipETUhzVYSw.jpg" alt="Robin Leo Hoffmann with Sadhu Ji at the Aghor Foundation's ashram in Varanasi" />
   <figcaption>Robin with Sadhu Ji at the Aghor Foundation's ashram in Varanasi. Courtesy Robin Leo Hoffmann / Still Human.</figcaption>
 </figure>
 
