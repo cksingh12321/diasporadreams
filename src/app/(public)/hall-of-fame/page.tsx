@@ -79,7 +79,7 @@ export default async function HallOfFameIndex() {
       {working.length === 0 ? (
         <section className="border border-dashed border-rule rounded-md py-14 text-center mb-12">
           <p className="font-display font-bold text-2xl text-neutral-700">
-            Inaugural Class of 2026 — coming soon.
+            Inaugural Class of 2027 — coming soon.
           </p>
           <p className="mt-3 text-sm font-sans-ui text-neutral-500 max-w-xl mx-auto leading-relaxed">
             The first cohort of inductees is being researched. The class will be

@@ -32,7 +32,7 @@ export function HallOfFameRail({ inductees }: { inductees: HallOfFame[] }) {
       {inductees.length === 0 ? (
         <div className="border border-dashed border-rule rounded-md py-8 px-6 text-center">
           <p className="font-display font-bold text-lg text-neutral-700">
-            Inaugural Class of 2026 — coming soon.
+            Inaugural Class of 2027 — coming soon.
           </p>
           <p className="mt-2 text-xs font-sans-ui text-neutral-500 max-w-md mx-auto leading-relaxed">
             The first cohort of inductees is being researched. The class will be
