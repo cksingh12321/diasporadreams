@@ -27,7 +27,7 @@ export function TrendingStrip({ articles }: { articles: ArticleWithAuthor[] }) {
       <div className="grid grid-flow-col auto-cols-[78%] sm:auto-cols-[44%] lg:grid-flow-row lg:grid-cols-4 gap-x-6 gap-y-8 overflow-x-auto lg:overflow-visible pb-2 snap-x snap-mandatory lg:snap-none">
         {articles.map((a) => (
           <div key={a.id} className="snap-start">
-            <ArticleCard a={a} size="small" imgAspect="aspect-square" />
+            <ArticleCard a={a} size="small" imgAspect="aspect-[4/5]" />
           </div>
         ))}
       </div>
