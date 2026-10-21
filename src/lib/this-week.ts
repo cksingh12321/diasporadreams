@@ -21,37 +21,45 @@ export type DigestItem = {
 
 export const THIS_WEEK: DigestItem[] = [
   {
+    category: "Business",
+    headline:
+      "Rohit Prasad, the man who built Alexa, is named CEO of Boston Dynamics",
+    href: "/article/rohit-prasad-boston-dynamics-ceo-physical-ai-2026",
+    date: "7 Oct",
+  },
+  {
     category: "Politics",
     headline:
-      "Nila Vikhe Patil elected to Sweden’s Riksdag — among the first of Indian descent",
-    href: "/article/nila-vikhe-patil-indian-origin-sweden-riksdag-mp-2026",
-    date: "20 Sep",
+      "Navi Pillay, granddaughter of indentured labourers, wins the Nobel Peace Prize",
+    href: "/article/navi-pillay-girmitiya-nobel-peace-prize-2026",
+    date: "9 Oct",
+  },
+  {
+    category: "Tech",
+    headline:
+      "Uday Ruddarraju to run OpenAI’s data centres and compute",
+    href: "/article/uday-ruddarraju-openai-compute-data-centre-chief-2026",
+    date: "14 Oct",
   },
   {
     category: "Visas",
     headline:
-      "Trump’s new H-1B order makes employer layoffs a factor in visa approvals",
-    href: "/article/h1b-layoff-scrutiny-executive-order-2026-indians",
-    date: "20 Sep",
+      "Green cards reopen for Indians in the October US visa bulletin",
+    href: "/article/october-2026-visa-bulletin-eb2-eb5-india-reopen",
+    date: "4 Oct",
   },
   {
-    category: "Money",
-    headline: "EB-5 grandfathering deadline nears for Indian H-1B holders",
-    href: "/article/eb5-grandfathering-deadline-september-30-2026-indians",
-    date: "30 Sep",
-  },
-  {
-    category: "Business",
+    category: "Culture",
     headline:
-      "Adobe names Anil Chakravarthy CEO — one Indian-origin leader succeeds another",
-    href: "/article/shantanu-narayen-adobe-ceo-transition-2026",
-    date: "3 Sep",
+      "A German traveller on the Aghori who changed how he lives",
+    href: "/article/robin-leo-hoffmann-aghori-varanasi",
+    date: "17 Oct",
   },
   {
-    category: "Science",
+    category: "History",
     headline:
-      "Jainendra Jain — first person of Indian origin to win the Wolf Prize in Physics",
-    href: "/hall-of-fame/jainendra-k-jain",
-    date: "Roll",
+      "Noor Inayat Khan — the Indian-descended SOE agent executed at Dachau",
+    href: "/article/noor-inayat-khan-soe-agent-dachau-george-cross",
+    date: "Archive",
   },
 ];
