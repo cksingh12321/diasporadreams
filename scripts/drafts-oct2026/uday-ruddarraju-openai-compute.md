@@ -12,6 +12,11 @@ His last job before OpenAI was the one that made his name inside the industry. A
 
 For most of computing history, infrastructure was plumbing — important, invisible, nobody's idea of the glamorous work. The AI boom inverted that. Training and running the largest models consumes electricity, water and advanced chips on a scale that has turned data centres into geopolitical objects, the subject of national energy plans and multi-billion-dollar supply deals. The companies competing to build artificial general intelligence are, in practice, competing to secure power and silicon, and the engineers who can actually make that hardware work at scale are among the most fought-over people in the business.
 
+<figure>
+  <img src="/article-img/heroes/uday-ruddarraju-datacentre.jpg" alt="The electrical substation feeding a Google data centre in The Dalles, Oregon" />
+  <figcaption>The electrical substation feeding a Google data centre in The Dalles, Oregon — the kind of power-hungry infrastructure Ruddarraju now has to build at OpenAI's scale. Photo: Visitor7 / Wikimedia Commons (CC BY-SA 3.0).</figcaption>
+</figure>
+
 That is the context for a run of recent appointments that have quietly placed Indian-origin engineers at the centre of the AI build-out. It is also why the job matters more than its obscurity suggests: whatever OpenAI promises its users and investors about the next model, the promise is only deliverable if someone can lay the physical foundation underneath it fast enough. Ruddarraju is now that someone.
 
 ## The infrastructure generation
