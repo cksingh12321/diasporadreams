@@ -18,7 +18,7 @@ const { auth } = NextAuth(authConfig);
 const CANONICAL_HOST = "diasporadreams.com";
 const LEGACY_HOSTS = new Set([
   "www.diasporadreams.com",
-  "diasporadreams.vercel.app",
+  "diasporadreams-three.vercel.app",
 ]);
 
 // Short, memorable links for social-share cards (where a long /article/<slug>
