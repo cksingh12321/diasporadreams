@@ -4,23 +4,19 @@ import { authConfig } from "@/lib/auth.config";
 
 const { auth } = NextAuth(authConfig);
 
-// Production lives at the canonical apex diasporadreams.com. Every other host
-// that serves this deployment — the old diasporadream.com domain (kept alive as
-// a redirect through Nov 2026), the www variants, and the legacy *.vercel.app
-// fallback — is 308-redirected to the canonical domain so search engines,
-// bookmarks, and stray inbound links all consolidate on one address.
+// Production lives at the canonical apex diasporadreams.com. The remaining hosts
+// that can still reach this deployment — the www variant and the legacy
+// *.vercel.app fallback — are 301-redirected to the canonical domain so search
+// engines, bookmarks, and stray inbound links all consolidate on one address.
 //
-// NOTE: keeping the old domain here is only correct while it is still attached
-// to the Vercel project. To fully sever it, remove diasporadream.com from the
-// Vercel project's Domains AND drop its DNS records at the registrar; do that
-// first, THEN these two host entries can be deleted as dead code.
+// The old diasporadream.com domain was retired on 2026-10-25: it detached when
+// its (old) Vercel project was deleted — it now 404s at the edge and its DNS is
+// left to lapse — so its host entries have been removed from the set below.
 //
 // Preview deployments (diasporadreams-<branch>-<hash>.vercel.app) are NOT
 // affected — only the exact hosts listed below are rewritten.
 const CANONICAL_HOST = "diasporadreams.com";
 const LEGACY_HOSTS = new Set([
-  "diasporadream.com",
-  "www.diasporadream.com",
   "www.diasporadreams.com",
   "diasporadreams.vercel.app",
 ]);
@@ -48,8 +44,7 @@ export default auth((req) => {
   const shortTarget = SHORT_LINKS[req.nextUrl.pathname.replace(/\/+$/, "")];
   if (shortTarget) {
     const url = req.nextUrl.clone();
-    // Pin to the canonical host so the short link never hops through the
-    // legacy domain (which is only alive until Nov 2026).
+    // Pin to the canonical host so a short link never depends on a legacy host.
     url.host = CANONICAL_HOST;
     url.protocol = "https:";
     url.port = "";
