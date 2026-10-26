@@ -21,6 +21,13 @@ export type DigestItem = {
 
 export const THIS_WEEK: DigestItem[] = [
   {
+    category: "Science",
+    headline:
+      "Five of Indian origin elected to the US National Academy of Medicine",
+    href: "/article/indian-origin-national-academy-of-medicine-class-2026",
+    date: "19 Oct",
+  },
+  {
     category: "Business",
     headline:
       "Rohit Prasad, the man who built Alexa, is named CEO of Boston Dynamics",
@@ -40,13 +47,6 @@ export const THIS_WEEK: DigestItem[] = [
       "Uday Ruddarraju to run OpenAI’s data centres and compute",
     href: "/article/uday-ruddarraju-openai-compute-data-centre-chief-2026",
     date: "14 Oct",
-  },
-  {
-    category: "Visas",
-    headline:
-      "Green cards reopen for Indians in the October US visa bulletin",
-    href: "/article/october-2026-visa-bulletin-eb2-eb5-india-reopen",
-    date: "4 Oct",
   },
   {
     category: "Culture",
