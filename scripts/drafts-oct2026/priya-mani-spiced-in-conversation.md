@@ -38,4 +38,9 @@ Oh, a spice box is absolutely a portable homeland! Many of us who live away from
 
 Perhaps that our culinary traditions are far more intertwined than we realise — and that this web of connections only makes them more distinctive. The history of spices is about how botanicals and people have moved, but what interests me most is what people *did* with those ingredients. A spice can travel thousands of kilometres, but a cook still has to decide whether it belongs in something sweet or savoury, whether to toast it or pound it, how much to use. Those decisions seem ordinary, yet much of what we call culinary heritage was shaped by exactly that kind of judgment, repeated and refined over generations. I hope *Spiced* leaves readers a little more curious about the ingredients in their own kitchens — and about the people, places and histories that brought them there.
 
+<figure>
+  <img src="/article-img/spiced-book-cover.jpg" alt="The cover of Spiced: Recipes Celebrating Spices from Around the World by Priya Mani, published by Phaidon" />
+  <figcaption>Priya Mani's <em>Spiced</em>, out now from Phaidon — 50 spices and hundreds of recipes from more than 100 countries. Photo: Phaidon.</figcaption>
+</figure>
+
 *Priya Mani's* Spiced: Recipes Celebrating Spices from Around the World *is published by Phaidon. Her ongoing* A Visual Encyclopedia of Indian Foods *won the British Guild of Food Writers and IACP awards in 2022. This interview was conducted over email and edited for length; her answers are her own.*
