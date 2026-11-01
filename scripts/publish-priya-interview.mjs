@@ -15,10 +15,10 @@ async function run(sql, args) {
   for (let i = 0; i < 6; i++) { try { return await db.execute({ sql, args }); } catch (e) { if (i === 5) throw e; await new Promise(r => setTimeout(r, 3000)); } }
 }
 async function ensureAuthor() {
-  const ex = await run("SELECT id FROM authors WHERE slug=?", ["diasporadreams-newsroom"]);
+  const ex = await run("SELECT id FROM authors WHERE slug=?", ["chandan-kumar-singh"]);
   if (ex.rows.length) return Number(ex.rows[0].id);
   const r = await run("INSERT INTO authors (name, slug, bio) VALUES (?,?,?) RETURNING id",
-    ["Diaspora Dreams Newsroom", "diasporadreams-newsroom", "The editorial collective at Diaspora Dreams."]);
+    ["Chandan Kumar Singh", "chandan-kumar-singh", "Chandan Kumar Singh is the editor of Diaspora Dreams."]);
   return Number(r.rows[0].id);
 }
 const authorId = await ensureAuthor();
@@ -42,7 +42,8 @@ await run(
       regions, published_at, created_at, updated_at)
    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
    ON CONFLICT(slug) DO UPDATE SET
-     title=excluded.title, desk=excluded.desk, hero_image_url=excluded.hero_image_url,
+     title=excluded.title, desk=excluded.desk, author_id=excluded.author_id,
+     hero_image_url=excluded.hero_image_url,
      hero_caption=excluded.hero_caption, excerpt=excluded.excerpt, body_md=excluded.body_md,
      status=excluded.status, is_in_conversation=excluded.is_in_conversation,
      regions=excluded.regions, updated_at=excluded.updated_at`,
