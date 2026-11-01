@@ -29,7 +29,7 @@ const a = {
   title: "Priya Mani: ‘A spice box is absolutely a portable homeland’",
   slug: "priya-mani-spiced-in-conversation",
   desk: "culture",
-  hero: "/article-img/heroes/priya-mani-portrait.jpg",
+  hero: "/article-img/heroes/priya-mani-portrait-v2.jpg",
   caption: "Priya Mani, the Copenhagen-based food historian and author of Spiced (Phaidon). Courtesy Priya Mani.",
   excerpt: "The food historian Priya Mani grew up in India and studies its food from Copenhagen. On her new book Spiced, the migration of spices, and why the diaspora’s spice box is the most portable homeland there is.",
   regions: ["uk-europe"],
