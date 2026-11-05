@@ -24,11 +24,12 @@ const COVER = "indian-origin-candidates-2026-us-midterm-elections";
 const body = read("midterm-results-2026.md");
 const title = "Two firsts and two defeats: the Indian diaspora's 2026 US midterm";
 const excerpt = "The results are in. The four Indian-American incumbents in the US House all held their seats, two newcomers — Pia Dandiya in Florida and Pooja Sethi in Texas — made history, and Vivek Ramaswamy lost the Ohio governor's race while a diaspora mayoral bid fell in Silicon Valley. One big-city mayoralty is still being counted.";
-const caption = "The US Capitol. In the 2026 midterms the diaspora's House bloc held and grew — with two historic firsts — even as its biggest statewide and local bids fell short. Photo: Martin Falbisoner / Wikimedia Commons (CC BY-SA 3.0).";
+const hero = "/article-img/heroes/midterm-pooja-sethi-hero.jpg";
+const caption = "Pooja Sethi outside the Texas State Capitol. In the 2026 midterms she became the first Hindu and first Indian-American woman elected to the Texas Legislature — one of two historic firsts for the diaspora, even as its biggest statewide and local bids fell short. Photo: Pooja Sethi campaign.";
 
 const r = await run(
-  "UPDATE articles SET title=?, excerpt=?, hero_caption=?, body_md=?, is_cover=1, cover_at=?, updated_at=? WHERE slug=? AND status='published'",
-  [title, excerpt, caption, body, now, now, COVER]
+  "UPDATE articles SET title=?, excerpt=?, hero_image_url=?, hero_caption=?, body_md=?, is_cover=1, cover_at=?, updated_at=? WHERE slug=? AND status='published'",
+  [title, excerpt, hero, caption, body, now, now, COVER]
 );
 console.log("✓ cover updated:", COVER, "(rows:", r.rowsAffected + ",", body.split(/\s+/).length + "w)");
 

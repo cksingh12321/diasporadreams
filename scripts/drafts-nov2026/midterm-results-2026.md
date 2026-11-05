@@ -24,11 +24,6 @@ In Florida, **Pia Dandiya** won the newly redrawn 22nd Congressional District, d
 
 In Texas, **Pooja Sethi** took state House District 47, an open seat in the Austin area, beating Republican Jennifer Mushtaler. Sethi becomes the first Hindu and the first Indian-American woman elected to the Texas Legislature — a breakthrough that matters precisely because it happened in a large, conservative state legislature rather than a coastal one. The deeper story of a community's political arrival is not only how high it reaches but how widely it spreads, and a first in Austin is a different kind of milestone from another seat in California.
 
-<figure>
-  <img src="/article-img/midterm-pooja-sethi.jpg" alt="Pooja Sethi" />
-  <figcaption>Pooja Sethi, the first Hindu and first Indian-American woman elected to the Texas Legislature. Photo: Pooja Sethi campaign.</figcaption>
-</figure>
-
 ## The bids that fell
 
 For all the gains, the two most prominent swings of the cycle both missed.
