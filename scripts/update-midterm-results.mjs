@@ -23,7 +23,7 @@ const now = new Date().toISOString();
 const COVER = "indian-origin-candidates-2026-us-midterm-elections";
 const body = read("midterm-results-2026.md");
 const title = "Two firsts and two defeats: the Indian diaspora's 2026 US midterm";
-const excerpt = "The results are in. The four Indian-American incumbents in the US House all held their seats, two newcomers — Pia Dandiya in Florida and Pooja Sethi in Texas — made history, and Vivek Ramaswamy lost the Ohio governor's race while a diaspora mayoral bid fell in Silicon Valley. One big-city mayoralty is still being counted.";
+const excerpt = "The results are in. The four Indian-American incumbents in the US House held their seats; Pia Dandiya (Florida) and Pooja Sethi (Texas) made history; Vivek Ramaswamy lost the Ohio governor's race and a diaspora mayoral bid fell in Silicon Valley — and in the biggest result of all, Nithya Raman was projected to become the first Indian-origin, first Asian-American mayor of Los Angeles.";
 const hero = "/article-img/heroes/midterm-pooja-sethi-hero-v2.jpg";
 const caption = "Pooja Sethi outside the Texas State Capitol. In the 2026 midterms she became the first Hindu and first Indian-American woman elected to the Texas Legislature — one of two historic firsts for the diaspora, even as its biggest statewide and local bids fell short. Photo: Pooja Sethi campaign.";
 
