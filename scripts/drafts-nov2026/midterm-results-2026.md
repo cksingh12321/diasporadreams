@@ -4,6 +4,11 @@ When America finished voting on 3 November, the question for the Indian diaspora
 
 The four incumbent Indian-American Democrats in the US House are all returning. **Ro Khanna** won a sixth term in California's 17th District, and he did it against a man from the same diaspora: his Republican challenger, **Ritesh Tandon**, is himself of Indian origin, and the one race in the country where two children of the community faced each other broke decisively — Khanna by better than two to one. **Pramila Jayapal** held Washington's 7th, **Ami Bera** — the longest-serving Indian-American in Congress — held his California seat, and **Suhas Subramanyam**, among the most recent arrivals, held Virginia's 10th.
 
+<figure>
+  <img src="/article-img/midterm-ro-khanna.jpg" alt="Ro Khanna" />
+  <figcaption>Ro Khanna, re-elected to a sixth term in California's 17th District, defeating a fellow Indian-origin challenger. Photo: U.S. House of Representatives (public domain).</figcaption>
+</figure>
+
 It is worth pausing on how unremarkable that sentence has become. A decade ago there was essentially one person of Indian origin in Congress. The "Samosa Caucus" now re-elects itself as a matter of course — the surest sign that the diaspora's presence in the House has stopped being a novelty and turned into a fixture.
 
 ## Two firsts
@@ -12,7 +17,17 @@ The newcomers are where the night made history.
 
 In Florida, **Pia Dandiya** won the newly redrawn 22nd Congressional District, defeating Republican businessman Casey Askar with about 52 percent of the vote. Dandiya, thirty-nine, was born and raised in Palm Beach County to parents who immigrated from India, and came to politics from a classroom — a former teacher and high-school principal who ran on education, affordability and economic opportunity. Her win makes her the first Indian American elected to the US House from Florida, and the tenth to sit in Congress.
 
+<figure style="max-width:230px;margin:2rem auto">
+  <img src="/article-img/midterm-pia-dandiya.png" alt="Pia Dandiya" style="width:100%" />
+  <figcaption>Pia Dandiya, the first Indian American elected to the US House from Florida. Photo: White House Fellows (public domain).</figcaption>
+</figure>
+
 In Texas, **Pooja Sethi** took state House District 47, an open seat in the Austin area, beating Republican Jennifer Mushtaler. Sethi becomes the first Hindu and the first Indian-American woman elected to the Texas Legislature — a breakthrough that matters precisely because it happened in a large, conservative state legislature rather than a coastal one. The deeper story of a community's political arrival is not only how high it reaches but how widely it spreads, and a first in Austin is a different kind of milestone from another seat in California.
+
+<figure>
+  <img src="/article-img/midterm-pooja-sethi.jpg" alt="Pooja Sethi" />
+  <figcaption>Pooja Sethi, the first Hindu and first Indian-American woman elected to the Texas Legislature. Photo: Pooja Sethi campaign.</figcaption>
+</figure>
 
 ## The bids that fell
 
@@ -20,11 +35,21 @@ For all the gains, the two most prominent swings of the cycle both missed.
 
 **Vivek Ramaswamy**, the biotech entrepreneur and former presidential contender, lost the race for governor of Ohio to Democrat **Amy Acton**, a physician and former state health director making her first run for office, by roughly 52 percent to 45. Ramaswamy had cleared the Republican field with an early endorsement from Donald Trump and was the diaspora's highest-profile statewide candidate in years; the loss is the clearest reminder that a prominent name and a friendly map are not the same as a win.
 
+<figure>
+  <img src="/article-img/midterm-vivek-ramaswamy.jpg" alt="Vivek Ramaswamy" />
+  <figcaption>Vivek Ramaswamy, who lost the Ohio governor's race to Democrat Amy Acton. Photo: Gage Skidmore / Wikimedia Commons (CC BY-SA 3.0).</figcaption>
+</figure>
+
 Closer to the ground, **Santosh Sahu**, the Odia-origin technology professional we wrote about on election day, fell short in his bid to be mayor of Milpitas, the Silicon Valley city of some eighty thousand. He finished third in a field led by two other candidates separated by a hair as the count concluded. His candidacy was always the unglamorous frontier of diaspora politics — a mid-sized city, a local executive office — and the result is a reminder that turning up on the ballot is its own achievement, separate from winning.
 
 ## Still counting
 
 One of the most consequential races for the community has not been called. In Los Angeles, city councilmember **Nithya Raman** is narrowly ahead of incumbent mayor Karen Bass, leading by around two points with roughly two-thirds of the ballots counted when this was written. If that lead holds, an Indian-origin official would have unseated the sitting mayor of the second-largest city in the country — a result that would belong in the first rank of the diaspora's political firsts. But California counts slowly, the Associated Press has not called it, and it would be irresponsible to declare a winner before the state does. We will update this piece the moment the race is settled.
+
+<figure>
+  <img src="/article-img/midterm-nithya-raman.jpg" alt="Nithya Raman" />
+  <figcaption>Nithya Raman, narrowly ahead of incumbent Karen Bass in the Los Angeles mayoral race, which remained uncalled. Photo: Los Angeles City Council (public domain).</figcaption>
+</figure>
 
 ## The shape of it
 
