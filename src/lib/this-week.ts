@@ -21,6 +21,34 @@ export type DigestItem = {
 
 export const THIS_WEEK: DigestItem[] = [
   {
+    category: "Politics",
+    headline:
+      "Nithya Raman elected Los Angeles’s first Asian-American mayor in the 2026 midterms",
+    href: "/article/indian-origin-candidates-2026-us-midterm-elections",
+    date: "4 Nov",
+  },
+  {
+    category: "Heritage",
+    headline:
+      "On National Unity Day, a Sardar Patel bust unveiled in Atlanta",
+    href: "/article/sardar-patel-atlanta-bust-national-unity-day-diaspora-2026",
+    date: "31 Oct",
+  },
+  {
+    category: "Culture",
+    headline:
+      "In Conversation: Priya Mani and the world inside a spice box",
+    href: "/article/priya-mani-spiced-in-conversation",
+    date: "In Conversation",
+  },
+  {
+    category: "Visas & Law",
+    headline:
+      "Do you need to re-issue your OCI card? The 2026 rules",
+    href: "/article/oci-re-issue-rules-2026-new-passport-guide",
+    date: "Guide",
+  },
+  {
     category: "Science",
     headline:
       "Five of Indian origin elected to the US National Academy of Medicine",
@@ -33,33 +61,5 @@ export const THIS_WEEK: DigestItem[] = [
       "Rohit Prasad, the man who built Alexa, is named CEO of Boston Dynamics",
     href: "/article/rohit-prasad-boston-dynamics-ceo-physical-ai-2026",
     date: "7 Oct",
-  },
-  {
-    category: "Politics",
-    headline:
-      "Navi Pillay, granddaughter of indentured labourers, wins the Nobel Peace Prize",
-    href: "/article/navi-pillay-girmitiya-nobel-peace-prize-2026",
-    date: "9 Oct",
-  },
-  {
-    category: "Tech",
-    headline:
-      "Uday Ruddarraju to run OpenAI’s data centres and compute",
-    href: "/article/uday-ruddarraju-openai-compute-data-centre-chief-2026",
-    date: "14 Oct",
-  },
-  {
-    category: "Culture",
-    headline:
-      "A German traveller on the Aghori who changed how he lives",
-    href: "/article/robin-leo-hoffmann-aghori-varanasi",
-    date: "17 Oct",
-  },
-  {
-    category: "History",
-    headline:
-      "Noor Inayat Khan — the Indian-descended SOE agent executed at Dachau",
-    href: "/article/noor-inayat-khan-soe-agent-dachau-george-cross",
-    date: "Archive",
   },
 ];
