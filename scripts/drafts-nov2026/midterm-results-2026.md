@@ -1,4 +1,4 @@
-When America finished voting on 3 November, the question for the Indian diaspora was never whether it would be on the ballot — it was on ballots in a dozen states, from a governor's race to a city hall — but how it would do once the counting began. A day later the answer is in, and it reads like the community's politics in miniature: a settled core that held firm, two breakthroughs that made history, and two of the cycle's most visible bids that came up short. A handful of races are still being tallied, but the shape of the night is clear.
+When America finished voting on 3 November, the question for the Indian diaspora was never whether it would be on the ballot — it was on ballots in a dozen states, from a governor's race to a city hall — but how it would do once the counting began. A day later the answer is in, and it reads like the community's politics in miniature: a settled core that held firm, a string of history-making firsts, and two of the cycle's most visible bids that came up short. A handful of races are still being tallied, but the shape of the night is clear.
 
 ## The caucus holds
 
@@ -11,7 +11,7 @@ The four incumbent Indian-American Democrats in the US House are all returning. 
 
 It is worth pausing on how unremarkable that sentence has become. A decade ago there was essentially one person of Indian origin in Congress. The "Samosa Caucus" now re-elects itself as a matter of course — the surest sign that the diaspora's presence in the House has stopped being a novelty and turned into a fixture.
 
-## Two firsts
+## The firsts
 
 The newcomers are where the night made history.
 
@@ -23,6 +23,13 @@ In Florida, **Pia Dandiya** won the newly redrawn 22nd Congressional District, d
 </figure>
 
 In Texas, **Pooja Sethi** took state House District 47, an open seat in the Austin area, beating Republican Jennifer Mushtaler. Sethi becomes the first Hindu and the first Indian-American woman elected to the Texas Legislature — a breakthrough that matters precisely because it happened in a large, conservative state legislature rather than a coastal one. The deeper story of a community's political arrival is not only how high it reaches but how widely it spreads, and a first in Austin is a different kind of milestone from another seat in California.
+
+And in Georgia, **Jyot Singh** — a twenty-seven-year-old Yale graduate and the son of Sikh immigrants — won state House District 97 with about 68 percent of the vote, defeating Republican Yassin Moghazy. Singh becomes the first Sikh, and the first Indian American, elected to the Georgia General Assembly, carrying a turbaned Sikh presence into a Deep South statehouse. He grew up working-class in Norcross and ran on affordability, healthcare and housing.
+
+<figure>
+  <img src="/article-img/midterm-jyot-singh.jpg" alt="Jyot Singh" />
+  <figcaption>Jyot Singh, the first Sikh and first Indian American elected to the Georgia General Assembly. Photo: Jyot Singh campaign.</figcaption>
+</figure>
 
 ## The bids that fell
 
@@ -52,6 +59,6 @@ Set the wins beside the losses and a pattern emerges. The Democratic names, the 
 
 It would be a mistake, though, to read the night as partisan destiny. The community is not monolithic: both parties fielded candidates of Indian origin this cycle, and the Republican ones ran real races even where they lost. The slate had also thinned before election day — **Raja Krishnamoorthi** lost a Democratic Senate primary in Illinois, and **Shri Thanedar** was defeated in a House primary in Michigan — the ordinary attrition that comes with a mature political presence rather than a procession of firsts.
 
-What the results measure, in the end, is not any single office but a trajectory. A community that within living memory had almost no presence in American elected life now re-elects its incumbents without drama, sends a schoolteacher from Florida and a first Hindu woman from Texas into legislatures, contests a governorship, and takes the mayoralty of its second-largest city outright. Firsts and defeats both belong to the same story: the slow, uneven, unmistakable settling of the Indian diaspora into the ordinary machinery of American politics — not as a guest, but as a part of it.
+What the results measure, in the end, is not any single office but a trajectory. A community that within living memory had almost no presence in American elected life now re-elects its incumbents without drama, sends a schoolteacher from Florida, a first Hindu woman from Texas and a turbaned Sikh from Georgia into legislatures, contests a governorship, and takes the mayoralty of its second-largest city outright. Firsts and defeats both belong to the same story: the slow, uneven, unmistakable settling of the Indian diaspora into the ordinary machinery of American politics — not as a guest, but as a part of it.
 
-*Sources: results of the 2026 US midterm elections for the Indian-origin candidates — the re-election of incumbent House Democrats Ro Khanna (California's 17th, defeating Ritesh Tandon), Pramila Jayapal (Washington's 7th), Ami Bera (California) and Suhas Subramanyam (Virginia's 10th); the first-time wins of Pia Dandiya (Florida's 22nd, defeating Casey Askar) and Pooja Sethi (Texas House District 47, defeating Jennifer Mushtaler); Vivek Ramaswamy's loss to Amy Acton in the Ohio governor's race; and Santosh Sahu's third-place finish in the Milpitas mayoral race — per NBC News, CBS News, Ballotpedia, official county results and Indian mainstream coverage (WION, India TV). The Los Angeles mayoral race between Nithya Raman and Karen Bass was projected for Raman — the first Asian-American mayor of Los Angeles, born in Kerala — by Decision Desk HQ and major outlets (The Hill, The Hollywood Reporter, The 19th), by about 52 to 48 percent; Los Angeles County's official count was continuing at the time of writing. Voting-bloc analysis per the Carnegie Endowment for International Peace's 2026 survey of Indian American voters. Vote shares are as reported while counting continued.*
+*Sources: results of the 2026 US midterm elections for the Indian-origin candidates — the re-election of incumbent House Democrats Ro Khanna (California's 17th, defeating Ritesh Tandon), Pramila Jayapal (Washington's 7th), Ami Bera (California) and Suhas Subramanyam (Virginia's 10th); the first-time wins of Pia Dandiya (Florida's 22nd, defeating Casey Askar), Pooja Sethi (Texas House District 47, defeating Jennifer Mushtaler) and Jyot Singh (Georgia House District 97, defeating Yassin Moghazy — the first Sikh and first Indian American elected to the Georgia General Assembly, per The Quint, NW Asian Weekly and DNA India); Vivek Ramaswamy's loss to Amy Acton in the Ohio governor's race; and Santosh Sahu's third-place finish in the Milpitas mayoral race — per NBC News, CBS News, Ballotpedia, official county results and Indian mainstream coverage (WION, India TV). The Los Angeles mayoral race between Nithya Raman and Karen Bass was projected for Raman — the first Asian-American mayor of Los Angeles, born in Kerala — by Decision Desk HQ and major outlets (The Hill, The Hollywood Reporter, The 19th), by about 52 to 48 percent; Los Angeles County's official count was continuing at the time of writing. Voting-bloc analysis per the Carnegie Endowment for International Peace's 2026 survey of Indian American voters. Vote shares are as reported while counting continued.*
