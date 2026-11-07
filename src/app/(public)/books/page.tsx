@@ -8,7 +8,7 @@ import { BOOKS } from "@/lib/books";
 import { SITE_NAME } from "@/lib/site";
 
 // Cached render (ISR): generated once, refreshed at most every 30 min.
-export const revalidate = 1800;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: `Book Reviews — ${SITE_NAME}`,

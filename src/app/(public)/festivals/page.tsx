@@ -6,7 +6,7 @@ import { FESTIVAL_INTRO, FESTIVALS, OTHER_FAITHS } from "@/lib/festivals";
 import { SITE_NAME } from "@/lib/site";
 
 // Static topic page (ISR safety net); content is config-driven, no DB calls.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: `Festivals of India: a diaspora guide — ${SITE_NAME}`,

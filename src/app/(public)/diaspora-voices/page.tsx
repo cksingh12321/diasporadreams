@@ -9,7 +9,7 @@ import { DIASPORA_VOICES } from "@/lib/diaspora-voices";
 import { SITE_NAME } from "@/lib/site";
 
 // Cached render (ISR): refreshed at most every 30 min.
-export const revalidate = 1800;
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: `Diaspora Voices — share your story — ${SITE_NAME}`,

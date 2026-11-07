@@ -9,7 +9,7 @@ import { absoluteUrl } from "@/lib/site";
 // Cache the sitemap for an hour. Long enough that crawlers (including
 // Googlebot) get a fast, predictable response even on cold-start; short
 // enough that newly-published articles surface in the sitemap quickly.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
