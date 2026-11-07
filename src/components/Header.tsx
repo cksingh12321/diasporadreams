@@ -10,7 +10,15 @@ export function Header() {
       <div className="border-b border-rule">
         <div className="max-w-6xl mx-auto px-4 py-1 flex items-center justify-between gap-3 text-xs font-sans-ui text-neutral-600">
           <span>{new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
-          <SocialLinks size="sm" />
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:flex items-center gap-3">
+              <Link href="/write-for-us" className="font-medium hover:text-accent">Write for us</Link>
+              <span aria-hidden className="text-neutral-300">·</span>
+              <Link href="/contact" className="font-medium hover:text-accent">Contact</Link>
+              <span aria-hidden className="w-px h-3 bg-rule" />
+            </span>
+            <SocialLinks size="sm" />
+          </div>
         </div>
       </div>
 
