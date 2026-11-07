@@ -32,7 +32,7 @@ const a = {
   title: "A Hanuman Chalisa in the Oval Office: the diaspora at Trump's White House Diwali",
   slug: SLUG,
   desk: "politics",
-  hero: "/article-img/heroes/trump-white-house-diwali-2017.jpg",
+  hero: "/article-img/heroes/trump-white-house-diwali-2017-v2.jpg",
   caption: "A ceremonial diya is lit at a White House Diwali celebration — a file photo from an earlier observance (2017). Photo: The White House / D. Myles Cullen (public domain).",
   excerpt: "Trump marked Diwali at the White House this week with a diya-lighting and a Hanuman Chalisa pressed into his hands in the Oval Office — and a guest list, from an IBM chief executive to the FBI director, that maps just how far the Indian diaspora has climbed in American life.",
   regions: ["United States"],
