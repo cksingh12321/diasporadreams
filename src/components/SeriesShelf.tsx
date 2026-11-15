@@ -75,11 +75,20 @@ export function SeriesShelf() {
                   className="block group"
                   tabIndex={isClone ? -1 : undefined}
                 >
-                  <div className="w-20 h-20 rounded-full bg-stone-100 border border-stone-300 group-hover:border-ink transition flex items-center justify-center mx-auto">
-                    <span className="font-display font-black text-3xl text-neutral-400 group-hover:text-accent transition leading-none">
-                      {initialOf(s.name)}
-                    </span>
-                  </div>
+                  {s.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={s.image}
+                      alt={s.name}
+                      className="w-20 h-20 rounded-full object-cover mx-auto border border-stone-300 group-hover:border-ink transition"
+                    />
+                  ) : (
+                    <div className="w-20 h-20 rounded-full bg-stone-100 border border-stone-300 group-hover:border-ink transition flex items-center justify-center mx-auto">
+                      <span className="font-display font-black text-3xl text-neutral-400 group-hover:text-accent transition leading-none">
+                        {initialOf(s.name)}
+                      </span>
+                    </div>
+                  )}
                   <p className="font-display font-bold mt-2 leading-tight text-sm group-hover:text-accent line-clamp-2">
                     {s.name}
                   </p>

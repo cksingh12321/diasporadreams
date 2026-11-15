@@ -35,12 +35,15 @@ export type Series = {
    * published part's hero image.
    */
   coverImage?: string;
+  /** Square medallion image for the homepage Series Shelf (circular crop). */
+  image?: string;
   parts: SeriesPart[];
 };
 
 export const SERIES: Series[] = [
   {
     slug: "ocis-guide-to-india",
+    image: "/article-img/series/ocis-guide-to-india.jpg",
     name: "The OCI's Guide to India",
     tagline:
       "A reference series for the Indian diaspora navigating life back home — the rules, the routes, the practical work.",
@@ -91,6 +94,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "the-yoga-conversation",
+    image: "/article-img/series/the-yoga-conversation.jpg",
     name: "The Yoga Conversation",
     tagline:
       "Diaspora Dreams interviews the teachers, scholars, and practitioners shaping how the yoga tradition lives outside India.",
@@ -129,6 +133,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "masters-who-crossed-the-ocean",
+    image: "/article-img/series/masters-who-crossed-the-ocean.jpg",
     name: "The Masters Who Crossed the Ocean",
     tagline:
       "Twelve Indian masters of the long twentieth century who carried yoga and Indian spirituality across the world — published one a day.",
@@ -160,6 +165,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "children-of-the-girmit",
+    image: "/article-img/series/children-of-the-girmit.jpg",
     name: "Children of the Girmit",
     tagline: "The Girmitiya diaspora, one country at a time — how the descendants of indenture built nations across the old plantation world.",
     description: [
@@ -178,6 +184,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "the-living-gurus",
+    image: "/article-img/series/the-living-gurus.jpg",
     name: "The Living Gurus",
     tagline: "The present-tense companion to The Masters Who Crossed the Ocean — today's Indian spiritual leaders and the global movements they command.",
     description: [
@@ -197,6 +204,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "the-diaspora-plate",
+    image: "/article-img/series/the-diaspora-plate.jpg",
     name: "The Diaspora Plate",
     tagline: "How Indian food remade itself abroad — the dishes migration invented, from the British curry house to the Trinidadian roti shop.",
     description: [
@@ -215,6 +223,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "power-abroad",
+    image: "/article-img/series/power-abroad.jpg",
     name: "Power Abroad",
     tagline: "The Indian diaspora's rise to political power — the prime ministers, presidents and leaders of Indian descent across the world.",
     description: [
@@ -233,6 +242,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "mother-tongues",
+    image: "/article-img/series/mother-tongues.jpg",
     name: "Mother Tongues",
     tagline: "What happened to Indian languages abroad — the tongues the diaspora kept, lost, and remade.",
     description: [
@@ -251,6 +261,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "temples-of-the-diaspora",
+    image: "/article-img/series/temples-of-the-diaspora.jpg",
     name: "Temples of the Diaspora",
     tagline: "A diaspora announces its permanence in stone — the great temples the Indian world built abroad, and what they mean.",
     description: [
@@ -269,6 +280,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "the-nri-money-guide",
+    image: "/article-img/series/the-nri-money-guide.jpg",
     name: "The NRI Money Guide",
     tagline: "The money companion to the OCI's Guide — one careful explainer on each financial system an overseas Indian has to navigate back home.",
     description: [
@@ -287,6 +299,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "the-crossing",
+    image: "/article-img/series/the-crossing.jpg",
     name: "The Crossing",
     tagline: "The Indian student's journey abroad, end to end — choosing the country, clearing the visa, finding the money, and weighing the return.",
     description: [
@@ -304,6 +317,7 @@ export const SERIES: Series[] = [
   },
   {
     slug: "the-diaspora-screen",
+    image: "/article-img/series/the-diaspora-screen.jpg",
     name: "The Diaspora Screen",
     tagline:
       "Indian cinema and the diaspora — the films made for us abroad, the film-makers we produced, and the stories the screen tells about leaving.",
