@@ -1,163 +1,97 @@
 /**
- * SeriesShelf — the homepage editorial-series module (compact).
+ * SeriesShelf — the homepage editorial-series module.
  *
- * One "The Series Shelf" container with a single masthead. The flagship series
- * (The OCI's Guide to India) shows as a small card; its full contents list is
- * tucked behind a native <details> disclosure so the module stays short on the
- * homepage and visitors can click to see inside. Every other series sits below
- * as a compact ledger.
+ * Styled to match the Founders' Roll: a single-line auto-scrolling marquee of
+ * circular medallions (stone-toned, archival feel), one per series. The track
+ * holds two copies of the series; CSS animates translateX(-50%) for a seamless
+ * infinite loop, hovering pauses it, and prefers-reduced-motion users get a
+ * static rail (all handled by the shared .marquee-rail / .marquee-track classes
+ * in globals.css). Each medallion carries the series' initial; the name and
+ * published/total count sit beneath. Click a medallion to open that series.
  *
  * Renders nothing if no series is configured.
  */
 import Link from "next/link";
-import { getHomepageSeries, getOtherSeries } from "@/lib/series";
+import { getHomepageSeries, getOtherSeries, type Series } from "@/lib/series";
 
 export function SeriesShelf() {
-  const featured = getHomepageSeries();
-  const others = getOtherSeries();
-  if (!featured && others.length === 0) return null;
+  const flagship = getHomepageSeries();
+  const all: Series[] = [flagship, ...getOtherSeries()].filter(
+    (s): s is Series => !!s
+  );
+  if (all.length === 0) return null;
 
-  const featPublished = featured
-    ? featured.parts.filter((p) => p.status === "published").length
-    : 0;
-  const featTotal = featured ? featured.parts.length : 0;
+  // Two copies so the translateX(-50%) animation loops without a visual jump.
+  const doubled = [...all, ...all];
+
+  // The significant initial — "The OCI's Guide to India" → "O" — so the roll of
+  // medallions doesn't read as a column of identical "T"s.
+  const initialOf = (name: string) =>
+    name.replace(/^The\s+/i, "").trim().charAt(0).toUpperCase();
 
   return (
     <section
-      aria-label="Diaspora Dreams editorial series"
-      className="border border-ink rounded-xl overflow-hidden"
+      aria-label="The Series Shelf"
+      className="bg-stone-50 border border-stone-200 rounded-xl px-5 py-6"
     >
-      {/* Single unified masthead */}
-      <div className="bg-ink text-paper px-5 md:px-8 py-3 flex items-baseline justify-between gap-3">
-        <h2 className="font-display font-black text-lg tracking-tight flex items-baseline gap-2">
-          The Series Shelf
-          <span aria-hidden className="text-accent text-sm">✦</span>
-        </h2>
+      <div className="flex items-baseline justify-between flex-wrap gap-3 pb-3 mb-5 border-b border-stone-200">
+        <div>
+          <p className="font-sans-ui text-[10px] uppercase tracking-[0.22em] font-semibold text-stone-600">
+            The Shelf
+          </p>
+          <h2 className="font-display font-black text-2xl mt-1">
+            The Series Shelf
+          </h2>
+          <p className="font-sans-ui text-[11px] text-stone-600 mt-0.5 italic">
+            Our editorial collections — each read end to end · hover to pause
+          </p>
+        </div>
         <Link
           href="/series"
-          className="font-sans-ui text-[10px] uppercase tracking-[0.2em] font-semibold text-paper/70 hover:text-paper transition-colors whitespace-nowrap"
+          className="font-sans-ui text-[10px] uppercase tracking-wider font-semibold text-stone-700 hover:text-accent shrink-0"
         >
           All series →
         </Link>
       </div>
 
-      {/* Flagship — compact card, contents behind a click */}
-      {featured && (
-        <div className="bg-paper px-5 md:px-8 py-4">
-          <div className="flex items-baseline justify-between flex-wrap gap-x-3 gap-y-0.5">
-            <p className="font-sans-ui text-[10px] uppercase tracking-[0.22em] font-semibold text-accent">
-              The flagship series
-            </p>
-            <p className="font-sans-ui text-xs text-neutral-500">
-              {featPublished} of {featTotal} published
-            </p>
-          </div>
-          <h3 className="font-display font-black text-xl md:text-2xl mt-0.5 leading-tight">
-            <Link href={`/series/${featured.slug}`} className="hover:text-accent transition-colors">
-              {featured.name}
-            </Link>
-          </h3>
-          <p className="mt-1 text-neutral-700 leading-snug max-w-2xl text-sm">
-            {featured.tagline}
-          </p>
-
-          {/* Collapsible contents — short by default, expands inline on click */}
-          <details className="group mt-2.5">
-            <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none inline-flex items-center gap-1.5 font-sans-ui text-[10px] uppercase tracking-wider font-semibold text-accent hover:text-ink transition-colors">
-              <span className="group-open:hidden">See all {featTotal} parts</span>
-              <span className="hidden group-open:inline">Hide the parts</span>
-              <span aria-hidden className="transition-transform duration-200 group-open:rotate-90">›</span>
-            </summary>
-            <ol className="divide-y divide-rule border border-rule rounded-lg mt-3 overflow-hidden">
-              {featured.parts.map((part) => {
-                const isPublished = part.status === "published" && !!part.href;
-                const partNumber = String(part.number).padStart(2, "0");
-                const row = (
-                  <div className="flex items-center gap-3 px-3.5 md:px-4 py-2.5">
-                    <span
-                      className={`font-display font-black text-base tabular-nums w-6 flex-shrink-0 ${
-                        isPublished ? "text-accent" : "text-neutral-300"
-                      }`}
-                      aria-hidden
-                    >
-                      {partNumber}
-                    </span>
-                    <p
-                      className={`flex-1 min-w-0 font-display font-bold text-sm md:text-[15px] leading-tight ${
-                        isPublished
-                          ? "text-ink group-hover/row:text-accent transition-colors"
-                          : "text-neutral-500"
-                      }`}
-                    >
-                      {part.title}
-                    </p>
-                    <span className="font-sans-ui text-[10px] uppercase tracking-wider font-semibold flex-shrink-0">
-                      {isPublished ? (
-                        <span className="text-accent">Read →</span>
-                      ) : part.status === "in-progress" ? (
-                        <span className="text-neutral-500">In progress</span>
-                      ) : (
-                        <span className="text-neutral-400">Soon</span>
-                      )}
+      {/* Single-line auto-scroll marquee. Overflow-hidden clips the off-screen
+          half of the loop; marquee-track animates translateX(-50%); the
+          duplicated children keep the loop seamless. */}
+      <div className="marquee-rail overflow-hidden">
+        <ul className="marquee-track flex items-start gap-6 pb-1">
+          {doubled.map((s, i) => {
+            const published = s.parts.filter((p) => p.status === "published").length;
+            const total = s.parts.length;
+            const count = total === 0 ? "Soon" : `${published}/${total}`;
+            const isClone = i >= all.length;
+            return (
+              <li
+                key={`${s.slug}-${i}`}
+                className="shrink-0 w-[120px] text-center"
+                aria-hidden={isClone ? true : undefined}
+              >
+                <Link
+                  href={`/series/${s.slug}`}
+                  className="block group"
+                  tabIndex={isClone ? -1 : undefined}
+                >
+                  <div className="w-20 h-20 rounded-full bg-stone-100 border border-stone-300 group-hover:border-ink transition flex items-center justify-center mx-auto">
+                    <span className="font-display font-black text-3xl text-neutral-400 group-hover:text-accent transition leading-none">
+                      {initialOf(s.name)}
                     </span>
                   </div>
-                );
-                return (
-                  <li key={part.number}>
-                    {isPublished ? (
-                      <Link href={part.href!} className="group/row block hover:bg-stone-50 transition-colors">
-                        {row}
-                      </Link>
-                    ) : (
-                      <div className="block">{row}</div>
-                    )}
-                  </li>
-                );
-              })}
-            </ol>
-            <Link
-              href={`/series/${featured.slug}`}
-              className="mt-2.5 inline-block font-sans-ui text-[10px] uppercase tracking-wider font-semibold text-accent hover:text-ink transition-colors"
-            >
-              About the series →
-            </Link>
-          </details>
-        </div>
-      )}
-
-      {/* The rest of the shelf — compact ledger */}
-      {others.length > 0 && (
-        <div className="bg-stone-50 border-t border-ink">
-          <p className="px-5 md:px-8 pt-3 pb-0.5 font-sans-ui text-[10px] uppercase tracking-[0.22em] font-semibold text-neutral-500">
-            Also on the shelf
-          </p>
-          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 px-3 pb-2.5">
-            {others.map((series) => {
-              const published = series.parts.filter((p) => p.status === "published").length;
-              const total = series.parts.length;
-              const count = total === 0 ? "Soon" : `${published}/${total}`;
-              return (
-                <li key={series.slug} className="border-b border-rule/70 last:border-b-0">
-                  <Link href={`/series/${series.slug}`} className="group flex items-baseline gap-2.5 px-3 py-2">
-                    <span aria-hidden className="text-accent text-[10px] translate-y-[-1px]">✦</span>
-                    <span className="flex-1 min-w-0">
-                      <span className="block font-display font-bold text-sm leading-tight text-ink group-hover:text-accent transition-colors truncate">
-                        {series.name}
-                      </span>
-                      <span className="block font-sans-ui text-[11px] text-neutral-500 truncate">
-                        {series.tagline}
-                      </span>
-                    </span>
-                    <span className="shrink-0 font-sans-ui text-[10px] tabular-nums text-neutral-400 group-hover:text-accent transition-colors">
-                      {count}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+                  <p className="font-display font-bold mt-2 leading-tight text-sm group-hover:text-accent line-clamp-2">
+                    {s.name}
+                  </p>
+                  <p className="text-[10px] font-sans-ui text-stone-600 mt-0.5 leading-tight tabular-nums">
+                    {count}
+                  </p>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
