@@ -5,7 +5,6 @@ import { HallOfFameRail } from "@/components/HallOfFameRail";
 import { NewsletterBanner } from "@/components/NewsletterSignup";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { TrendingStrip } from "@/components/TrendingStrip";
-import { ThisWeek } from "@/components/ThisWeek";
 import { DeskBadge } from "@/components/DeskBadge";
 import { PartnersRail } from "@/components/PartnersRail";
 import { SeriesShelf } from "@/components/SeriesShelf";
@@ -148,10 +147,6 @@ export default async function HomePage() {
           <p className="mt-2 text-neutral-600 font-sans-ui">Set one from <Link href="/admin" className="underline">/admin</Link>.</p>
         </section>
       )}
-
-      {/* This Week in the Diaspora — hand-curated cross-category digest, just
-          below the cover. The one homepage surface that shows dates. */}
-      <ThisWeek />
 
       {/* Diaspora Voices — reader-story invitation, placed right after the cover
           so readers meet it high on the homepage. (space-y-14 handles spacing.) */}
