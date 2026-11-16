@@ -130,7 +130,7 @@ export function MobileNavMenu() {
             <nav className="px-5 py-4">
               <p className="eyebrow mb-3">Desks</p>
               <ul className="space-y-1">
-                {DESKS.map((d) => (
+                {DESKS.filter((d) => d.slug !== "book-reviews").map((d) => (
                   <li key={d.slug}>
                     <Link
                       href={`/desk/${d.slug}`}

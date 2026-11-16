@@ -70,7 +70,7 @@ export function Header() {
           and the inline search. */}
       <nav className="hidden md:block rule-top rule-bottom bg-paper sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
         <div className="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center gap-x-1 gap-y-2 justify-center font-sans-ui text-sm">
-          {DESKS.map((d) => (
+          {DESKS.filter((d) => d.slug !== "book-reviews").map((d) => (
             <Link
               key={d.slug}
               href={`/desk/${d.slug}`}
