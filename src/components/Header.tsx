@@ -102,7 +102,7 @@ export function Header() {
             href="/books"
             className="px-3 py-1 rounded-full font-semibold text-accent hover:bg-accent hover:text-paper"
           >
-            Book Reviews
+            Books
           </Link>
           <Link
             href="/diaspora-voices"

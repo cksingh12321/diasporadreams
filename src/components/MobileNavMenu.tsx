@@ -173,7 +173,7 @@ export function MobileNavMenu() {
                 onClick={() => setOpen(false)}
                 className="block w-full text-center px-4 py-3 rounded-full border-2 border-accent font-semibold text-accent hover:bg-accent hover:text-paper transition-colors"
               >
-                Book Reviews
+                Books
               </Link>
               <Link
                 href="/diaspora-voices"
