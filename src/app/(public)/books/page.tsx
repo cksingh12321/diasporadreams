@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/jsonld";
-import { getArticlesBySlugs } from "@/lib/db";
+import { getArticlesByDesk } from "@/lib/db";
 import { BOOKS } from "@/lib/books";
 import { SITE_NAME } from "@/lib/site";
 
@@ -18,10 +18,8 @@ export const metadata: Metadata = {
 };
 
 export default async function BooksPage() {
-  const raw = await getArticlesBySlugs(BOOKS.articleSlugs);
-  const articles = BOOKS.articleSlugs
-    .map((s) => raw.find((a) => a.slug === s))
-    .filter((a): a is NonNullable<typeof a> => !!a);
+  // All articles filed under the Book Reviews desk — the single home for reviews.
+  const articles = await getArticlesByDesk("book-reviews", 40);
 
   return (
     <div className="max-w-5xl mx-auto">

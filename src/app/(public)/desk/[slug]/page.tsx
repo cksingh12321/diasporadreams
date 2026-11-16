@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { ArticleCard } from "@/components/ArticleCard";
 import { JsonLd } from "@/components/JsonLd";
@@ -14,7 +14,8 @@ import { getArticlesByDesk } from "@/lib/db";
 export const revalidate = 86400;
 
 export function generateStaticParams() {
-  return DESKS.map((d) => ({ slug: d.slug }));
+  // Book Reviews lives at /books; its desk page redirects there, so skip it here.
+  return DESKS.filter((d) => d.slug !== "book-reviews").map((d) => ({ slug: d.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function DeskPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug === "book-reviews") redirect("/books");
   if (!isValidDesk(slug)) notFound();
   const desk = getDesk(slug)!;
   const articles = await getArticlesByDesk(slug, 40);
