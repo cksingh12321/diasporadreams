@@ -18,10 +18,13 @@ import { absoluteUrl } from "@/lib/site";
 import { findSeriesContextForArticle } from "@/lib/series";
 
 // Cached render (ISR): generated once, served as static HTML, refreshed at most
-// hourly. Was force-dynamic (a server function ran on every hit, burning Vercel
-// Fluid Active CPU). Detail/info pages change rarely; admin edits revalidate on
-// save, and new article slugs render on-demand on first visit.
-export const revalidate = 86400;
+// weekly. Was force-dynamic (a server function ran on every hit, burning Vercel
+// Fluid Active CPU). An article body is a static archive once published, so a long
+// 7-day window stops crawler traffic from re-rendering 250+ pages every day — the
+// main Fluid-CPU driver. Listings and sitemaps stay on 24h (below) so newly
+// published articles still surface. Admin edits revalidate on save, and new
+// article slugs render on-demand on first visit.
+export const revalidate = 604800;
 
 // Prebuild every published article as static HTML at build time. This moves the
 // per-article render (markdown → sanitized HTML, related-article lookup) out of
